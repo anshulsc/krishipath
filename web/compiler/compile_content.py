@@ -72,6 +72,21 @@ from agri_exhaustive import (
 from mains_tnau_icar_deep import (
     MAINS_LEAF_ELABORATIONS,
 )
+from deep_p01_p02 import DEEP_P01_P02
+from deep_p03_p04 import DEEP_P03_P04
+from deep_u01_u05 import DEEP_U01_U05
+from deep_u06_u10 import DEEP_U06_U10
+from deep_u11_u15 import DEEP_U11_U15
+from deep_u16_u20 import DEEP_U16_U20
+
+DEEP_CHAPTER_ELABORATIONS: Dict[str, str] = {
+    **DEEP_P01_P02,
+    **DEEP_P03_P04,
+    **DEEP_U01_U05,
+    **DEEP_U06_U10,
+    **DEEP_U11_U15,
+    **DEEP_U16_U20,
+}
 
 P01_EXHAUSTIVE_TOPIC_PLAN = [
     {
@@ -509,8 +524,11 @@ class Compiler:
             if leaf_id:
                 self.extract_bilingual_terms(b, leaf_id, unit_id)
 
-            if b.startswith(("### ", "#### ")):
-                level = 3 if b.startswith("### ") else 4
+            if b.startswith(("### ", "#### ", "##### ")):
+                if b.startswith("### ") or b.startswith("#### Deep"):
+                    level = 3
+                else:
+                    level = 4
                 raw = b.lstrip("#").strip()
                 out.append({
                     "type": "heading",
@@ -694,6 +712,11 @@ class Compiler:
                     split_blocks(ALL_LEAF_ELABORATIONS[lid]), uid, lid, chapter_figs
                 )
                 parsed_blocks.extend(elab_blocks)
+            if lid in DEEP_CHAPTER_ELABORATIONS:
+                deep_blocks = self.parse_flow_blocks(
+                    split_blocks(DEEP_CHAPTER_ELABORATIONS[lid]), uid, lid, chapter_figs
+                )
+                parsed_blocks.extend(deep_blocks)
             leaf_figs = [b for b in parsed_blocks if b["type"] == "figure"]
             # Estimate reading minutes (~170 wpm for technical material; include table words)
             wc = 0
@@ -705,7 +728,10 @@ class Compiler:
                     wc += len(plain_text(tbl_txt).split())
                 else:
                     wc += len(plain_text(b.get("content", "") or b.get("text", "")).split())
-            est_min = max(3 if lid in ALL_LEAF_ELABORATIONS else 2, min(22, math.ceil(wc / 170)))
+            est_min = max(
+                3 if (lid in ALL_LEAF_ELABORATIONS or lid in DEEP_CHAPTER_ELABORATIONS) else 2,
+                min(32, math.ceil(wc / 170)),
+            )
 
             # Attach Prelims exercises for this leaf if any
             leaf_ex = []
@@ -781,7 +807,7 @@ class Compiler:
                 "title": current_leaf_meta["title"],
                 "hindi": current_leaf_meta.get("hindi", ""),
                 "keywords": " ".join(self.leaf_map[lid]["searchTerms"]),
-                "body": searchable_prose[:6000],
+                "body": searchable_prose[:9000],
             })
             current_leaf_blocks = []
             current_leaf_meta = None
@@ -885,6 +911,11 @@ class Compiler:
             for lid, spec in extra_spec_dict.items():
                 raw_blocks = split_blocks(spec["markdown"])
                 parsed_blocks = self.parse_flow_blocks(raw_blocks, uid, lid, chapter_figs)
+                if lid in DEEP_CHAPTER_ELABORATIONS:
+                    deep_blocks = self.parse_flow_blocks(
+                        split_blocks(DEEP_CHAPTER_ELABORATIONS[lid]), uid, lid, chapter_figs
+                    )
+                    parsed_blocks.extend(deep_blocks)
                 wc = 0
                 for b in parsed_blocks:
                     if b["type"] == "table":
@@ -894,7 +925,7 @@ class Compiler:
                         wc += len(plain_text(tbl_txt).split())
                     else:
                         wc += len(plain_text(b.get("content", "") or b.get("text", "")).split())
-                est_min = max(3, min(22, math.ceil(wc / 170)))
+                est_min = max(3, min(32, math.ceil(wc / 170)))
                 by_id[lid] = {
                     "id": lid,
                     "sectionNum": "",
@@ -985,7 +1016,7 @@ class Compiler:
                             "title": lf["title"],
                             "hindi": lf.get("hindi", ""),
                             "keywords": " ".join(extra_spec_dict[lid].get("searchTerms", [])),
-                            "body": searchable_prose[:6000],
+                            "body": searchable_prose[:9000],
                         })
                     else:
                         for sd in self.search_docs:
