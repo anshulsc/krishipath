@@ -1,0 +1,21 @@
+# Local source corpus, virtualenvs & scratch files (never upload to GitHub)
+book_build/
+syllabus/
+.venv/
+.a16_review/
+.a29_render/
+*.pdf
+*.opus
+*.wav
+-.jpg
+-.png
+.DS_Store
+
+# Node & Vite build artifacts
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+web/.env
+web/.env.local
+**/__pycache__/
+*.pyc

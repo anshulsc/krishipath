@@ -1,0 +1,257 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+:root,
+[data-theme="paper"] {
+  --bg-desk: #ECE9E1;
+  --bg-desk-grad: radial-gradient(circle at 20% 0%, #F4F1E8 0%, #ECE9E1 55%, #E6E2D8 100%);
+  --bg-canvas: #FFFEFA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4F1E8;
+  --bg-elevated: #FFFFFF;
+  --border-subtle: #E5DFD2;
+  --border-strong: #CCC4B2;
+  --ink-primary: #161513;
+  --ink-secondary: #38352E;
+  --ink-muted: #625D52;
+  --accent-default: #1F6B45;
+  --accent-tint: #E6F4EC;
+  --table-head-bg: #F2EFE6;
+  --table-zebra: rgba(244, 241, 232, 0.52);
+  --trap-border: #C42B1C;
+  --trap-bg: #FFF3F2;
+  --trap-ink: #7A271A;
+  --memo-border: #B54708;
+  --memo-bg: #FFF9E6;
+  --memo-ink: #75300C;
+  --deeper-border: #3A4A9C;
+  --deeper-bg: #F1F4FD;
+  --note-border: #57534E;
+  --note-bg: #F5F3EE;
+  --shadow-soft: 0 1px 3px rgba(22, 21, 19, 0.05), 0 4px 14px rgba(22, 21, 19, 0.04);
+  --shadow-book: 0 2px 14px rgba(22, 21, 19, 0.055), 0 14px 38px rgba(22, 21, 19, 0.06);
+  --shadow-float: 0 12px 34px rgba(22, 21, 19, 0.13);
+}
+
+[data-theme="sepia"] {
+  --bg-desk: #E6DBC2;
+  --bg-desk-grad: radial-gradient(circle at 20% 0%, #EFE5CE 0%, #E6DBC2 60%, #DDD0B4 100%);
+  --bg-canvas: #F8F1E0;
+  --bg-surface: #FDF8EC;
+  --bg-subtle: #EDE3CB;
+  --bg-elevated: #FFFBF2;
+  --border-subtle: #DDD0B2;
+  --border-strong: #C2B08D;
+  --ink-primary: #211A10;
+  --ink-secondary: #423524;
+  --ink-muted: #6B5B44;
+  --accent-default: #1F6B45;
+  --accent-tint: #E3EDE0;
+  --table-head-bg: #EBE0C6;
+  --table-zebra: rgba(235, 224, 198, 0.48);
+  --trap-border: #A8281D;
+  --trap-bg: #F9E5DE;
+  --trap-ink: #6D2118;
+  --memo-border: #9E4A08;
+  --memo-bg: #F7EAC8;
+  --memo-ink: #652E0A;
+  --deeper-border: #3A4A9C;
+  --deeper-bg: #E8ECF5;
+  --note-border: #6B5E4C;
+  --note-bg: #EDE3CB;
+  --shadow-soft: 0 1px 3px rgba(33, 26, 16, 0.06), 0 4px 12px rgba(33, 26, 16, 0.05);
+  --shadow-book: 0 2px 14px rgba(33, 26, 16, 0.08), 0 14px 32px rgba(33, 26, 16, 0.07);
+  --shadow-float: 0 12px 32px rgba(33, 26, 16, 0.15);
+}
+
+[data-theme="slate"] {
+  --bg-desk: #0B0F15;
+  --bg-desk-grad: radial-gradient(circle at 20% 0%, #131B26 0%, #0B0F15 65%, #070A0F 100%);
+  --bg-canvas: #121821;
+  --bg-surface: #18202C;
+  --bg-subtle: #1F2937;
+  --bg-elevated: #222D3D;
+  --border-subtle: #2A3546;
+  --border-strong: #3C4B61;
+  --ink-primary: #F1F5F9;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+  --accent-default: #4ADE80;
+  --accent-tint: #172B21;
+  --table-head-bg: #1B2736;
+  --table-zebra: rgba(31, 41, 55, 0.55);
+  --trap-border: #F87171;
+  --trap-bg: #2A1619;
+  --trap-ink: #FECACA;
+  --memo-border: #FBBF24;
+  --memo-bg: #292012;
+  --memo-ink: #FDE68A;
+  --deeper-border: #818CF8;
+  --deeper-bg: #1A1F36;
+  --note-border: #64748B;
+  --note-bg: #1B2330;
+  --shadow-soft: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --shadow-book: 0 4px 24px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.desk-surface {
+  background: var(--bg-desk-grad);
+}
+
+.font-editorial {
+  font-family: 'Literata', 'Noto Sans Devanagari', Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.font-sans-ui {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+
+.font-hindi {
+  font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Automatic bright contrast for dark chapter accents in Night mode */
+[data-theme="slate"] .accent-readable {
+  filter: brightness(1.68) saturate(1.18);
+}
+
+/* Reading measure typography — tuned for effortless long-session study */
+.reader-prose {
+  line-height: 1.82;
+  letter-spacing: -0.004em;
+  color: var(--ink-primary);
+}
+.reader-prose p {
+  margin: 0 0 1.05rem 0;
+}
+.reader-prose p:last-child {
+  margin-bottom: 0;
+}
+.reader-prose ul, .reader-prose ol {
+  margin: 0.45rem 0 1.15rem 0;
+  padding-left: 1.45rem;
+}
+.reader-prose li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.2rem;
+}
+.reader-prose li::marker {
+  color: var(--chapter-accent, var(--accent-default));
+  font-weight: 700;
+}
+[data-theme="slate"] .reader-prose li::marker {
+  color: var(--accent-default);
+}
+.reader-prose strong {
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.reader-prose em {
+  color: var(--ink-secondary);
+}
+
+.reader-size-sm { font-size: 0.97rem; }
+.reader-size-md { font-size: 1.075rem; }
+.reader-size-lg { font-size: 1.175rem; }
+.reader-size-xl { font-size: 1.28rem; }
+
+/* Table header adaptive contrast across Paper / Sepia / Night */
+.book-table-head {
+  background-color: var(--table-head-bg);
+}
+.book-table tbody tr:nth-child(even) {
+  background-color: var(--table-zebra);
+}
+
+/* KaTeX overflow safety */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.45rem 0;
+  margin: 0.75rem 0 !important;
+}
+.katex {
+  font-size: 1.04em;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Voice orb subtle pulse */
+@keyframes voicePulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.18); opacity: 0.25; }
+}
+.animate-voice-pulse {
+  animation: voicePulse 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Hindi hover badge when hindiMode === 'hover' */
+.hindi-hover-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 1px dotted var(--ink-muted);
+  cursor: help;
+}
+.hindi-hover-chip .hindi-tooltip {
+  display: none;
+  position: absolute;
+  bottom: 115%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--ink-primary);
+  color: var(--bg-canvas);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  z-index: 40;
+  pointer-events: none;
+  box-shadow: var(--shadow-float);
+}
+.hindi-hover-chip:hover .hindi-tooltip,
+.hindi-hover-chip:focus .hindi-tooltip {
+  display: block;
+}
+
+/* Print rapid revision cleanly */
+@media print {
+  header, aside, nav, .no-print { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
