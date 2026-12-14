@@ -12,8 +12,8 @@ from typing import Any, Dict, List
 MAINS_DEEP_LEAVES: Dict[str, Dict[str, Any]] = {
     "U05": {
         "id": "U05.T00.S01",
-        "topicTitle": "Topper Deep-Dive: Soil Science Master Comparison Tables",
-        "title": "Soil Science Master Compendium — 8 Indian Soils, Soil Orders, Clay Minerals, Problem Soils & NPK Fertilizers",
+        "topicTitle": "Soil Science Reference Tables",
+        "title": "Soil Science Overview — Indian Soils, Soil Orders, Clay Minerals, Problem Soils and Fertilizers",
         "hindi": "मृदा विज्ञान मास्टर सारणी — भारतीय मृदाएँ, क्ले खनिज, समस्याग्रस्त मृदा सुधार एवं उर्वरक",
         "visual": False,
         "searchTerms": [
@@ -24,7 +24,7 @@ MAINS_DEEP_LEAVES: Dict[str, Dict[str, Any]] = {
             "मृदा विज्ञान लवणीय क्षारीय मृदा सुधार उर्वरक",
         ],
         "markdown": r"""
-Soil Science (`U05`) carries heavy Paper-II Mains weightage because its numerical thresholds (**pH, EC, ESP, CEC, fertilizer N–P–K%**) are favorite direct MCQs. Master these four master grids before revising individual sections.
+Soil Science (`U05`) carries strong Paper-II Mains weightage because its numerical thresholds (**pH, EC, ESP, CEC, fertilizer N–P–K%**) are frequent direct questions. Review these four summary tables before studying individual sections.
 
 #### 1. Soil Texture Classes, Clay Minerals & Cation Exchange Capacity (CEC)
 
@@ -65,8 +65,8 @@ Soil Science (`U05`) carries heavy Paper-II Mains weightage because its numerica
 
     "U09": {
         "id": "U09.T00.S01",
-        "topicTitle": "Topper Deep-Dive: Agricultural Engineering Formula & Machinery Vault",
-        "title": "Agricultural Engineering Master Sheet — 2-Stroke vs 4-Stroke, Tillage Implements, Sprayers, Power & Renewable Energy",
+        "topicTitle": "Agricultural Engineering Formulas and Machinery",
+        "title": "Agricultural Engineering Overview — Engines, Tillage Implements, Sprayers, Farm Power and Biogas",
         "hindi": "कृषि अभियांत्रिकी मास्टर सारणी — इंजन, भू-परिष्करण यंत्र, स्प्रेयर एवं नवीकरणीय ऊर्जा",
         "visual": False,
         "searchTerms": [
@@ -105,8 +105,8 @@ Agricultural Engineering (`U09`) yields rapid, clean marks in Paper-II when you 
 
     "U10": {
         "id": "U10.T00.S01",
-        "topicTitle": "Topper Deep-Dive: Cell Biology & Genetics Ratios Master Sheet",
-        "title": "Cell Biology & Genetics Master Vault — Mitosis vs Meiosis, Mendelian Ratios, Gene Interactions & Chromosomal Aberrations",
+        "topicTitle": "Cell Biology and Genetics Reference Tables",
+        "title": "Cell Biology and Genetics Overview — Mitosis vs Meiosis, Mendelian Ratios, Gene Interactions and Chromosomes",
         "hindi": "कोशिका विज्ञान एवं आनुवंशिकी मास्टर सारणी — समसूत्री-अर्धसूत्री विभाजन, मेंडल अनुपात एवं जीन अंतःक्रिया",
         "visual": False,
         "searchTerms": [
@@ -154,8 +154,8 @@ Cell Biology & Genetics (`U10`) is one of the highest-scoring Paper-II chapters 
 
     "U11": {
         "id": "U11.T00.S01",
-        "topicTitle": "Topper Deep-Dive: Plant Breeding Methods & Male Sterility Vault",
-        "title": "Plant Breeding Master Compendium — Self vs Cross-Pollinated Methods, Male Sterility (CGMS), Heterosis & Marker-Assisted Selection",
+        "topicTitle": "Plant Breeding Methods and Male Sterility",
+        "title": "Plant Breeding Overview — Self and Cross-Pollinated Methods, Male Sterility (CGMS), Heterosis and Markers",
         "hindi": "पादप प्रजनन मास्टर सारणी — प्रजनन विधियाँ, नर बंध्यता (CMS/CGMS), संकर ओज एवं आणविक प्रजनन",
         "visual": False,
         "searchTerms": [
@@ -181,7 +181,7 @@ Plant Breeding (`U11`) has 22 compact syllabus leaves in Paper-II—this master 
 | **Recurrent Selection** *(Simple, GCA, SCA, Reciprocal)* | **Cross-pollinated** | Repeated cycles of selection + intermating to raise frequency of favourable alleles while keeping genetic variability alive. |
 | **Synthetic vs Composite Variety** | **Cross-pollinated** | **Synthetic** = open-pollinated mix of lines **tested for GCA**; **Composite** = mix of lines **NOT tested for GCA** (farmers can save composite seed!). |
 
-#### 2. Male Sterility Systems & The `A · B · R` Hybrid Seed Engine (High-Yield Mains!)
+#### 2. Male Sterility Systems and the `A · B · R` Hybrid Seed System
 - **GMS (Genetic Male Sterility):** Controlled by nuclear genes (usually recessive $msms$); requires roguing 50% fertile plants; **TGMS / PGMS** (Thermo-/Photo-sensitive) powers **two-line hybrid rice**!
 - **CMS (Cytoplasmic Male Sterility):** Controlled ONLY by **mitochondrial cytoplasm** — useful for **vegetative/ornamental crops** (e.g., onion) where seed isn't harvested.
 - **CGMS (Cytoplasmic–Genetic Male Sterility — Three-Line System, used in Rice, Pearl Millet, Sorghum, Sunflower!):**
@@ -194,8 +194,8 @@ Plant Breeding (`U11`) has 22 compact syllabus leaves in Paper-II—this master 
 
     "U14": {
         "id": "U14.T00.S01",
-        "topicTitle": "Topper Deep-Dive: Biochemistry, PGRs & Stress Physiology Vault",
-        "title": "Plant Biochemistry & PGR Master Chart — C3/C4/CAM Comparison, Respiration ATP Yield, 5 Hormones & Abiotic Stress",
+        "topicTitle": "Biochemistry, Plant Hormones and Stress Physiology",
+        "title": "Plant Biochemistry and Growth Regulators — C3/C4/CAM Pathways, Respiration ATP Yield, Hormones and Stress",
         "hindi": "पादप जैव रसायन एवं वृद्धि नियामक सारणी — C3/C4/CAM, श्वसन ATP, पादप हार्मोन एवं तनाव",
         "visual": False,
         "searchTerms": [
@@ -237,8 +237,8 @@ Plant Breeding (`U11`) has 22 compact syllabus leaves in Paper-II—this master 
 
     "U15": {
         "id": "U15.T00.S01",
-        "topicTitle": "Topper Deep-Dive: Horticulture & Post-Harvest Master Charts",
-        "title": "Horticulture Master Vault — Fruit Types, Propagation Methods, Famous Varieties, Climacteric vs Non-Climacteric & Processing",
+        "topicTitle": "Horticulture and Post-Harvest Reference Tables",
+        "title": "Horticulture Overview — Fruit Types, Propagation Methods, Key Varieties, Ripening and Preservation",
         "hindi": "उद्यान विज्ञान मास्टर सारणी — फल प्रकार, प्रवर्धन विधियाँ, प्रमुख किस्में एवं तुड़ाई-उपरांत तकनीक",
         "visual": False,
         "searchTerms": [
@@ -278,8 +278,8 @@ Plant Breeding (`U11`) has 22 compact syllabus leaves in Paper-II—this master 
 
     "U16": {
         "id": "U16.T00.S01",
-        "topicTitle": "Topper Deep-Dive: Crop Pests, Diseases & Pesticides Master Vault",
-        "title": "Entomology & Plant Pathology Master Sheet — Insect Orders, Major Pests, Fungal/Bacterial/Viral Diseases, Biocontrol & Pesticide Color Codes",
+        "topicTitle": "Crop Pests, Diseases and Pesticide Safety",
+        "title": "Entomology and Plant Pathology Overview — Major Pests, Diseases, Biocontrol and Toxicity Label Codes",
         "hindi": "कीट एवं पादप रोग विज्ञान मास्टर सारणी — प्रमुख कीट, रोग, जैव नियंत्रण एवं कीटनाशक त्रिकोण रंग",
         "visual": False,
         "searchTerms": [
@@ -290,7 +290,7 @@ Plant Breeding (`U11`) has 22 compact syllabus leaves in Paper-II—this master 
             "कीट विज्ञान पादप रोग जैव नियंत्रण कीटनाशक लेबल रंग",
         ],
         "markdown": r"""
-#### 1. High-Yield Crop Pests, Damage Symptoms & Biocontrol Agents
+#### 1. Major Crop Pests, Damage Symptoms and Biocontrol Agents
 
 | Crop | Major Insect Pest | Signature Field Symptom | Key Biocontrol / IPM Tool |
 |---|---|---|---|
@@ -323,8 +323,8 @@ Plant Breeding (`U11`) has 22 compact syllabus leaves in Paper-II—this master 
 
     "U20": {
         "id": "U20.T00.S01",
-        "topicTitle": "Topper Deep-Dive: Food Microbiology, Dairy & Safety Master Sheet",
-        "title": "Food Microbiology & Processing Master Vault — Pasteurization Temps, Milk Standards, Spoilage Microbes, Fermentation & HACCP/FSSAI",
+        "topicTitle": "Food Microbiology, Dairy Standards and Food Safety",
+        "title": "Food Microbiology and Processing Overview — Pasteurization, Milk Standards, Spoilage, Fermentation and HACCP",
         "hindi": "खाद्य सूक्ष्मजीव विज्ञान एवं प्रसंस्करण सारणी — पाश्चुरीकरण, दुग्ध मानक, किण्वन एवं HACCP/FSSAI",
         "visual": False,
         "searchTerms": [

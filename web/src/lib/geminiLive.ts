@@ -41,7 +41,7 @@ const LIVE_TOOLS: FunctionDeclaration[] = [
   {
     name: 'search_study_material',
     description:
-      'Search the verified ICAR T-3/T-4 2026 study books (24 chapters, 317 study lessons — complete SSC-pattern accessible syllabus covering GK science/world geography/battles/viceroys/12 schedules/computers/census, English grammar/tenses/articles/voice/narration/idioms/one-word/homonyms, Quant arithmetic/geometry/mensuration/trigonometry/ages/trains/pipes/HCF-LCM/DI, General Agriculture schemes/revolutions/seed rates, all 20 Mains units with topper compendia, glossary, formulas, 2016 PYQs, 2026 PIB current affairs). Always call this when the student asks about any syllabus topic.',
+      'Search the verified ICAR T-3/T-4 2026 study books (24 chapters, 338 complete textbook lessons — exhaustive SSC-level coverage of Ancient/Medieval/Modern Indian History, Polity, Economy, Geography, Physics, Chemistry, Biology, Art & Culture, Static GK, Computers, English Grammar/Vocabulary/Reading, Quantitative Aptitude with worked examples, General Agriculture grounded in TNAU & ICAR sources, all 20 Paper-II Mains units, glossary, formulas, 2016 PYQs, and 2026 PIB current affairs). Always call this when the student asks about any syllabus topic.',
     parameters: {
       type: Type.OBJECT,
       properties: {

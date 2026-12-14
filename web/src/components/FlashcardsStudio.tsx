@@ -11,7 +11,6 @@ import {
   Layers,
   RotateCcw,
   Sigma,
-  Sparkles,
   Zap,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -114,7 +113,7 @@ export function FlashcardsStudio() {
   if (!payload) {
     return (
       <div className="p-12 text-center text-sm text-[var(--ink-muted)]">
-        Loading 939+ auto-mined spaced repetition flashcards…
+        Loading revision flashcards…
       </div>
     );
   }
@@ -158,17 +157,17 @@ export function FlashcardsStudio() {
         </div>
 
         {!currentCard ? (
-          <div className="p-12 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-center space-y-3">
+          <div className="p-12 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-center space-y-3">
             <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
             <h3 className="font-editorial text-xl font-bold text-[var(--ink-primary)]">
-              All Caught Up!
+              All Caught Up
             </h3>
             <p className="text-sm text-[var(--ink-muted)]">
               No cards left in this filter. Pick another deck or broaden the chapter filter.
             </p>
           </div>
         ) : (
-          <div className="rounded-3xl border-2 border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-md overflow-hidden">
+          <div className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] overflow-hidden">
             {/* Card top metadata */}
             <div className="px-5 py-3 bg-[var(--bg-subtle)]/60 border-b border-[var(--border-subtle)] flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
@@ -197,9 +196,9 @@ export function FlashcardsStudio() {
                       { mode: 'book' }
                     )
                   }
-                  className="text-[11px] font-semibold text-[#3A4A9C] hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] font-semibold text-[#2E6A3E] hover:underline flex items-center gap-1 cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5" /> Mnemonic
+                  <Brain className="w-3.5 h-3.5" /> Memory Tip
                 </button>
               </div>
             </div>
@@ -226,7 +225,7 @@ export function FlashcardsStudio() {
                 <button
                   type="button"
                   onClick={() => setFlipped(true)}
-                  className="w-full py-3.5 rounded-2xl bg-[#2E6A3E] hover:opacity-90 text-white font-bold text-sm cursor-pointer shadow-xs"
+                  className="w-full py-3 rounded-md bg-[#2E6A3E] hover:opacity-90 text-white font-semibold text-sm cursor-pointer"
                 >
                   Reveal Answer (Space)
                 </button>
@@ -277,17 +276,17 @@ export function FlashcardsStudio() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 pb-24 space-y-6">
-      <div className="flex items-start justify-between gap-4 flex-wrap">
+      <div className="flex items-start justify-between gap-4 flex-wrap pb-5 border-b border-[var(--border-subtle)]">
         <div>
-          <div className="text-xs font-mono-code font-bold uppercase tracking-wider text-[#2E6A3E]">
-            FSRS Spaced Repetition Studio
+          <div className="text-[11px] font-mono-code uppercase tracking-wider text-[var(--ink-muted)]">
+            Spaced Repetition Review
           </div>
           <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] mt-0.5">
-            Active Recall & Flashcard Decks
+            Flashcards & Active Recall
           </h1>
           <p className="text-sm text-[var(--ink-secondary)] mt-1">
-            <strong>{allCards.length} verified cards</strong> auto-mined straight from your 24 chapters,
-            exam traps, bilingual glossary, scientific names, 304-figure atlas, and Mistake Notebook.
+            <strong>{allCards.length} study cards</strong> compiled from all 24 chapters, exam
+            cautions, bilingual glossary, scientific names, 304 diagrams, and your Mistake Notebook.
           </p>
         </div>
 
@@ -328,7 +327,7 @@ export function FlashcardsStudio() {
                 setFlipped(false);
                 setReviewedInSession(0);
               }}
-              className="text-left rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 flex flex-col justify-between gap-4 shadow-xs hover:border-[var(--border-strong)] hover:-translate-y-0.5 transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+              className="text-left rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 flex flex-col justify-between gap-4 hover:border-[var(--border-strong)] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">

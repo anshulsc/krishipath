@@ -21,7 +21,7 @@ import {
   Plus,
   Search,
   SlidersHorizontal,
-  Sparkles,
+  MessageSquare,
   StickyNote,
   Trash2,
   X,
@@ -295,7 +295,7 @@ export function SyllabusWorkbench() {
 
   // ==================== CLEAN BOOK TABLE-OF-CONTENTS SIDEBAR ====================
   const renderTableOfContents = () => (
-    <div className="h-full flex flex-col bg-[var(--bg-surface)] border-r border-[var(--border-subtle)]">
+    <div className="h-full flex flex-col bg-[var(--bg-subtle)]/55 border-r border-[var(--border-subtle)]">
       {/* Volume Switcher + Instant Search */}
       <div className="p-3 border-b border-[var(--border-subtle)] space-y-2.5">
         <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[var(--bg-subtle)]">
@@ -469,21 +469,21 @@ export function SyllabusWorkbench() {
   );
 
   const chapterTabs: { id: SubTab; label: string }[] = [
-    { id: 'notes', label: 'Read Book' },
-    { id: 'overview', label: 'Contents' },
+    { id: 'notes', label: 'Lesson' },
+    { id: 'overview', label: 'Chapter Index' },
     { id: 'facts', label: 'Key Facts' },
-    { id: 'visuals', label: `Visuals (${chapter?.stats.figures || 0})` },
-    { id: 'revision', label: 'Revision Card' },
+    { id: 'visuals', label: `Diagrams (${chapter?.stats.figures || 0})` },
+    { id: 'revision', label: 'Quick Revision' },
     {
       id: 'practice',
       label: `Practice (${chapter ? chapter.stats.practiceMcqs + chapter.stats.pyqs : 0})`,
     },
-    { id: 'sources', label: 'Sources' },
+    { id: 'sources', label: 'References' },
   ];
 
   return (
     <div
-      className="flex h-[calc(100vh-3rem)] overflow-hidden relative desk-surface"
+      className="flex h-[calc(100vh-3rem)] overflow-hidden relative bg-[var(--bg-canvas)]"
       style={{ ['--chapter-accent' as string]: accentDark }}
     >
       {/* Left Book Table of Contents Rail */}
@@ -593,14 +593,14 @@ export function SyllabusWorkbench() {
                     {/* Theme */}
                     <div className="space-y-1.5">
                       <div className="text-[10.5px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-                        Paper Tone
+                        Paper Colour
                       </div>
                       <div className="grid grid-cols-3 gap-1.5">
                         {(
                           [
-                            { id: 'paper', label: 'Paper', bg: '#FBFAF7', ink: '#1C1B18' },
-                            { id: 'sepia', label: 'Sepia', bg: '#F4ECD8', ink: '#2B2318' },
-                            { id: 'slate', label: 'Night', bg: '#14181E', ink: '#ECEEEB' },
+                            { id: 'paper', label: 'White', bg: '#FBFAF7', ink: '#1C1B18' },
+                            { id: 'sepia', label: 'Warm Cream', bg: '#F4ECD8', ink: '#2B2318' },
+                            { id: 'slate', label: 'Dark', bg: '#14181E', ink: '#ECEEEB' },
                           ] as const
                         ).map((t) => (
                           <button
@@ -623,7 +623,7 @@ export function SyllabusWorkbench() {
                     {/* Font Size & Family */}
                     <div className="space-y-1.5">
                       <div className="text-[10.5px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-                        Book Typography
+                        Text Size
                       </div>
                       <div className="grid grid-cols-4 gap-1">
                         {(['sm', 'md', 'lg', 'xl'] as const).map((sz) => (
@@ -641,7 +641,10 @@ export function SyllabusWorkbench() {
                           </button>
                         ))}
                       </div>
-                      <div className="grid grid-cols-2 gap-1 pt-1">
+                      <div className="pt-1 text-[10.5px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+                        Font Style
+                      </div>
+                      <div className="grid grid-cols-2 gap-1">
                         {(['serif', 'sans'] as const).map((f) => (
                           <button
                             key={f}
@@ -662,9 +665,7 @@ export function SyllabusWorkbench() {
                     {/* Hindi & Reading Mode */}
                     <div className="space-y-1.5 pt-1 border-t border-[var(--border-subtle)]">
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-[var(--ink-secondary)] font-hindi">
-                          Hindi Terms (हिंदी)
-                        </span>
+                        <span className="font-semibold text-[var(--ink-secondary)]">Hindi Terms</span>
                         <button
                           type="button"
                           onClick={() => {
@@ -687,7 +688,7 @@ export function SyllabusWorkbench() {
                       </div>
 
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-[var(--ink-secondary)]">Page Layout</span>
+                        <span className="font-semibold text-[var(--ink-secondary)]">View Mode</span>
                         <button
                           type="button"
                           onClick={() =>
@@ -697,14 +698,12 @@ export function SyllabusWorkbench() {
                           }
                           className="px-2 py-0.5 rounded bg-[var(--bg-subtle)] font-bold text-[var(--ink-primary)] cursor-pointer"
                         >
-                          {settings.readingMode === 'leaf' ? 'One Lesson' : 'Whole Chapter'}
+                          {settings.readingMode === 'leaf' ? 'Single Lesson' : 'Full Chapter'}
                         </button>
                       </div>
 
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-[var(--ink-secondary)]">
-                          Source Citations
-                        </span>
+                        <span className="font-semibold text-[var(--ink-secondary)]">Source Notes</span>
                         <button
                           type="button"
                           onClick={() => updateSettings({ auditMode: !settings.auditMode })}
@@ -715,7 +714,7 @@ export function SyllabusWorkbench() {
                       </div>
 
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-[var(--ink-secondary)]">Focus Mode</span>
+                        <span className="font-semibold text-[var(--ink-secondary)]">Full-Screen Reading</span>
                         <button
                           type="button"
                           onClick={() => {
@@ -733,10 +732,9 @@ export function SyllabusWorkbench() {
               )}
             </div>
           </div>
-          {/* Subtle Silk Reading Progress Hairline */}
           <div
-            className="absolute bottom-0 left-0 h-[2.5px] transition-all duration-150 pointer-events-none"
-            style={{ width: `${readProgress}%`, backgroundColor: accentDark }}
+            className="absolute bottom-0 left-0 h-[2px] bg-[#1B4D3E] transition-all duration-150 pointer-events-none"
+            style={{ width: `${readProgress}%` }}
           />
         </div>
 
@@ -749,18 +747,14 @@ export function SyllabusWorkbench() {
             const max = el.scrollHeight - el.clientHeight;
             setReadProgress(max > 20 ? Math.min(100, Math.round((el.scrollTop / max) * 100)) : 0);
           }}
-          className="flex-1 overflow-y-auto px-2 sm:px-6 py-4 sm:py-7 pb-24 lg:pb-16"
+          className="flex-1 overflow-y-auto bg-[var(--bg-canvas)]"
         >
           {loading || !chapter ? (
             <div className="p-16 text-center text-sm text-[var(--ink-muted)]">
               Opening Chapter…
             </div>
           ) : (
-            /* ==================== REAL BOOK PAGE SHEET ==================== */
-            <div
-              className="mx-auto max-w-[820px] rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] border-t-[3.5px] px-5 sm:px-12 py-7 sm:py-11 min-h-[78vh]"
-              style={{ boxShadow: 'var(--shadow-book)', borderTopColor: accentDark }}
-            >
+            <div className="mx-auto max-w-[760px] min-h-full bg-[var(--bg-canvas)] px-5 sm:px-10 py-8 sm:py-10">
               {/* Subtle Running Book Header (Like a Real Printed Page!) */}
               <div className="flex items-center justify-between gap-2 pb-3.5 mb-7 border-b border-[var(--border-subtle)] text-[11.5px] font-sans-ui text-[var(--ink-muted)]">
                 <div className="truncate">
@@ -1023,7 +1017,7 @@ export function SyllabusWorkbench() {
                                     <div className="flex items-center justify-between gap-2 text-[10.5px] text-[var(--ink-muted)] pt-1">
                                       <span>
                                         Saved {new Date(sn.createdAt).toLocaleDateString()} ·{' '}
-                                        {sn.mode === 'voice' ? 'Voice Tutor' : sn.mode === 'web' ? 'Live Web' : 'Gemini Tutor'}
+                                        {sn.mode === 'voice' ? 'Voice' : sn.mode === 'web' ? 'Web Search' : 'Study Assistant'}
                                       </span>
                                       {sn.webSources && sn.webSources.length > 0 && (
                                         <div className="flex flex-wrap gap-1.5">
@@ -1176,7 +1170,7 @@ export function SyllabusWorkbench() {
                               }
                               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--border-subtle)] text-xs font-semibold text-[#3A4A9C] cursor-pointer"
                             >
-                              <Sparkles className="w-3.5 h-3.5" /> Ask Tutor
+                              <MessageSquare className="w-3.5 h-3.5" /> Ask Tutor
                             </button>
                           </div>
                         </div>
@@ -1210,8 +1204,7 @@ export function SyllabusWorkbench() {
                                 navigateToLeaf(nextLeaf.id);
                                 readerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
                               }}
-                              style={{ borderColor: accentDark + '60' }}
-                              className="text-right p-3.5 rounded-xl border-2 bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)]/50 transition-colors cursor-pointer"
+                              className="text-right p-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
                             >
                               <div
                                 className="text-[10.5px] font-bold uppercase flex items-center justify-end gap-1"
@@ -1310,16 +1303,9 @@ export function SyllabusWorkbench() {
                 <div className="space-y-6">
                   <div className="space-y-2">
                     {chapter.bookId === 'prelims' && (
-                      <div
-                        className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide"
-                        style={{
-                          backgroundColor:
-                            settings.theme === 'slate' ? `${accentDark}28` : accentTint,
-                          color: accentDark,
-                        }}
-                      >
-                        SSC-Pattern Detailed Syllabus · Beginner-Friendly Exam Level
-                      </div>
+                      <p className="text-xs text-[var(--ink-muted)]">
+                        Paper-I Preliminary Exam · Detailed SSC-Level Coverage
+                      </p>
                     )}
                     <h1 className="font-editorial text-3xl font-bold text-[var(--ink-primary)]">
                       Chapter {chapter.number}: {chapter.title}
@@ -1500,7 +1486,7 @@ export function SyllabusWorkbench() {
                 <div className="space-y-5">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <h2 className="font-editorial text-2xl font-bold text-[var(--ink-primary)]">
-                      Diagrams & Visuals ({chapter.figures.length})
+                      Diagrams ({chapter.figures.length})
                     </h2>
                     <button
                       type="button"
@@ -1704,8 +1690,8 @@ export function SyllabusWorkbench() {
                       disabled={generatingMcqs}
                       className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#3A4A9C] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
                     >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      {generatingMcqs ? 'Creating…' : '+ 5 Fresh AI MCQs'}
+                      <Plus className="w-3.5 h-3.5" />
+                      {generatingMcqs ? 'Creating…' : 'Add 5 Practice Questions'}
                     </button>
                   </div>
 
@@ -1748,7 +1734,7 @@ export function SyllabusWorkbench() {
                           q.kind === 'pyq'
                             ? `2016 Q${q.qno}`
                             : q.kind === 'ai'
-                              ? `AI #${q.number}`
+                              ? `Extra ${q.number}`
                               : `Q${q.number}`
                         }
                         savedAttempt={state.practiceDone[q.id]}
@@ -1857,7 +1843,7 @@ export function SyllabusWorkbench() {
             }}
             className="px-2 py-1 rounded-lg hover:bg-white/15 cursor-pointer flex items-center gap-1"
           >
-            <Sparkles className="w-3 h-3 text-emerald-400" /> Explain
+            <MessageSquare className="w-3 h-3 text-emerald-400" /> Explain
           </button>
           <button
             type="button"
@@ -1986,7 +1972,7 @@ export function SyllabusWorkbench() {
                   }}
                   className="px-2.5 py-1 rounded-lg bg-[#3A4A9C] text-white text-xs font-semibold cursor-pointer"
                 >
-                  Explain with Gemini
+                  Ask Study Assistant
                 </button>
                 <button
                   type="button"

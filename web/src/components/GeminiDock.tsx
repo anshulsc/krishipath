@@ -19,12 +19,10 @@ import {
   Search,
   Send,
   Settings,
-  Sparkles,
   StickyNote,
   Trash2,
   Volume2,
   X,
-  Zap,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { askGeminiTutor, type TutorMessage, type WebSourceRef } from '../lib/gemini';
@@ -81,7 +79,7 @@ export function GeminiDock() {
   const liveClientRef = useRef<GeminiLiveVoiceClient | null>(null);
   const lastVoiceQuestionRef = useRef<string>('');
   const [voiceStatus, setVoiceStatus] = useState<'idle' | 'connecting' | 'listening' | 'speaking' | 'error'>('idle');
-  const [voiceMsg, setVoiceMsg] = useState('Choose a mode below to start talking with Gemini Live Voice.');
+  const [voiceMsg, setVoiceMsg] = useState('Choose a voice mode below to begin.');
   const [micLevel, setMicLevel] = useState(0);
   const [muted, setMuted] = useState(false);
   const [activePreset, setActivePreset] = useState<VoicePreset>('explain');
@@ -221,7 +219,7 @@ export function GeminiDock() {
             setLiveModelDraft('');
             const askedQ =
               lastVoiceQuestionRef.current ||
-              (activeContext ? `Voice note on ${activeContext.leafTitle}` : 'Voice Tutor Q&A');
+              (activeContext ? `Voice note on ${activeContext.leafTitle}` : 'Voice Assistant Q&A');
             setMessages((prev) => [
               ...prev,
               {
@@ -404,16 +402,14 @@ export function GeminiDock() {
       {/* Header */}
       <div className="px-4 py-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#2E6A3E] to-[#3A4A9C] flex items-center justify-center text-white shadow-xs">
-            <Sparkles className="w-4 h-4" />
+          <div className="w-8 h-8 rounded-lg bg-[#1B4D3E] flex items-center justify-center text-white">
+            <MessageSquare className="w-4 h-4" />
           </div>
           <div className="leading-tight">
             <div className="font-editorial font-bold text-base text-[var(--ink-primary)]">
-              Gemini Study Tutor
+              Study Assistant
             </div>
-            <div className="text-[10px] text-[var(--ink-muted)] font-semibold font-mono-code">
-              {settings.chatModel} · {settings.tokenSaver ? 'Low-Token' : 'Full'}
-            </div>
+            <div className="text-[10px] text-[var(--ink-muted)]">{settings.chatModel}</div>
           </div>
         </div>
 
@@ -421,19 +417,10 @@ export function GeminiDock() {
           <button
             type="button"
             onClick={() => updateSettings({ tokenSaver: !settings.tokenSaver })}
-            title={
-              settings.tokenSaver
-                ? 'Token-Saver ON (minimal thinking & compact context). Click for detailed mode.'
-                : 'Detailed Mode ON. Click to switch to low-token Lite mode.'
-            }
-            className={`px-2 py-1 rounded-lg text-[10px] font-bold flex items-center gap-0.5 cursor-pointer transition-colors ${
-              settings.tokenSaver
-                ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
-                : 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)]'
-            }`}
+            title="Short answers save tokens; switch to Detailed for longer explanations"
+            className="px-2.5 py-1 rounded-lg bg-[var(--bg-subtle)] text-[10px] font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors"
           >
-            <Zap className="w-3 h-3" />
-            {settings.tokenSaver ? 'Lite' : 'Full'}
+            {settings.tokenSaver ? 'Short' : 'Detailed'}
           </button>
           <button
             type="button"
@@ -500,10 +487,10 @@ export function GeminiDock() {
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            <StickyNote className="w-3.5 h-3.5" /> Notes
+            <StickyNote className="w-3.5 h-3.5" /> Saved Notes
             {state.savedNotes.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-[#2E6A3E]/15 text-[#2E6A3E] text-[10px] font-mono-code">
-                {state.savedNotes.length}
+              <span className="text-[10px] font-normal text-[var(--ink-muted)]">
+                ({state.savedNotes.length})
               </span>
             )}
           </button>
@@ -514,7 +501,7 @@ export function GeminiDock() {
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11px] text-[var(--ink-secondary)]">
             <BookOpen className="w-3.5 h-3.5 text-[#2E6A3E] shrink-0" />
             <span className="truncate">
-              <strong>Context:</strong> {activeContext.chapterTitle} · §{activeContext.sectionNum}{' '}
+              <strong>Current lesson:</strong> {activeContext.chapterTitle} · §{activeContext.sectionNum}{' '}
               {activeContext.leafTitle}
             </span>
           </div>
@@ -548,7 +535,7 @@ export function GeminiDock() {
                         : 'text-[var(--ink-muted)]'
                     }`}
                   >
-                    §{activeContext.sectionNum} ({lessonNotesCount})
+                    This Lesson ({lessonNotesCount})
                   </button>
                 )}
               </div>
@@ -635,8 +622,8 @@ export function GeminiDock() {
                   No Saved Notes Yet
                 </div>
                 <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
-                  Click <strong>Save as Note</strong> under any Gemini answer (Chat or Voice) — or say
-                  “save this as a note” aloud — and it will appear right here AND on the lesson page &amp; Chapter PDF.
+                  Choose <strong>Save as Note</strong> under any chat or voice answer. You can also say
+                  “save this as a note” aloud. Your notes appear here, on the lesson page, and in the chapter PDF.
                 </p>
               </div>
             ) : (
@@ -759,10 +746,10 @@ export function GeminiDock() {
                         <div className="text-[10px] text-[var(--ink-muted)]">
                           {new Date(note.createdAt).toLocaleDateString()} ·{' '}
                           {note.mode === 'voice'
-                            ? 'Voice Tutor'
+                            ? 'Voice Assistant'
                             : note.mode === 'web'
                               ? 'Live Web'
-                              : 'Gemini Tutor'}
+                              : 'Study Assistant'}
                         </div>
                       </>
                     )}
@@ -776,12 +763,10 @@ export function GeminiDock() {
         <div className="flex-1 p-5 flex flex-col justify-center gap-4">
           <div className="p-4 rounded-2xl bg-[var(--bg-subtle)]/70 border border-[var(--border-strong)] space-y-3">
             <div className="flex items-center gap-2 font-editorial text-lg font-bold text-[var(--ink-primary)]">
-              <KeyRound className="w-5 h-5 text-[#3A4A9C]" /> Connect Your Gemini API Key
+              <KeyRound className="w-5 h-5 text-[#1B4D3E]" /> Add Your Study Assistant Key
             </div>
             <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
-              Because KrishiPath is hosted statically on GitHub Pages, your personal Google AI Studio
-              key stays <strong>100% private in your browser</strong> and connects directly to Gemini
-              for Book Q&A, Live Voice Tutoring, and real-time Google Search updates.
+              Add your Google AI Studio key to use chat, voice, and web search. It stays in this browser.
             </p>
             <input
               type="password"
@@ -831,14 +816,8 @@ export function GeminiDock() {
                 <button
                   type="button"
                   onClick={() => (isLiveActive ? stopLiveVoice() : startLiveVoice(activePreset))}
-                  className={`relative z-10 w-20 h-20 rounded-full flex items-center justify-center text-white shadow-lg transition-transform hover:scale-105 cursor-pointer ${
-                    voiceStatus === 'speaking'
-                      ? 'bg-gradient-to-br from-[#3A4A9C] to-[#2E6A3E]'
-                      : isLiveActive
-                        ? 'bg-[#2E6A3E]'
-                        : voiceStatus === 'error'
-                          ? 'bg-rose-600'
-                          : 'bg-[#1C1B18] dark:bg-[#2E6A3E]'
+                  className={`relative z-10 w-20 h-20 rounded-full flex items-center justify-center text-white shadow-md transition-transform hover:scale-105 cursor-pointer ${
+                    voiceStatus === 'error' ? 'bg-rose-600' : 'bg-[#1B4D3E]'
                   }`}
                 >
                   {voiceStatus === 'connecting' ? (
@@ -856,9 +835,9 @@ export function GeminiDock() {
                   {voiceStatus === 'idle'
                     ? 'Ready for Live Voice'
                     : voiceStatus === 'connecting'
-                      ? 'Connecting WebSocket…'
+                      ? 'Connecting…'
                       : voiceStatus === 'speaking'
-                        ? 'Gemini Speaking · Interrupt Anytime'
+                        ? 'Assistant Speaking · Interrupt Anytime'
                         : voiceStatus === 'listening'
                           ? 'Listening (Hands-Free)'
                           : 'Connection Issue'}
@@ -924,7 +903,7 @@ export function GeminiDock() {
             {/* 4 One-Tap Voice Presets */}
             <div className="space-y-1.5">
               <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-                Voice Tutor Modes
+                Voice Assistant Modes
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {VOICE_PRESETS.map((p) => (
@@ -996,7 +975,7 @@ export function GeminiDock() {
                         }`}
                       >
                         <strong className="block text-[10px] uppercase opacity-70 mb-0.5">
-                          {m.role === 'user' ? 'You' : 'Gemini Voice'}
+                          {m.role === 'user' ? 'You' : 'Study Assistant'}
                         </strong>
                         <div>{m.text}</div>
                         {m.role === 'assistant' && (
@@ -1005,7 +984,7 @@ export function GeminiDock() {
                             onClick={() =>
                               savedMsgIds[m.id] ? setAiDockTab('notes') : saveMessageAsNote(m)
                             }
-                            className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] font-bold text-[#2E6A3E] hover:underline cursor-pointer"
+                            className="mt-1.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[10.5px] font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
                           >
                             {savedMsgIds[m.id] ? (
                               <>
@@ -1043,9 +1022,9 @@ export function GeminiDock() {
             <div className="flex items-center gap-1">
               {(
                 [
-                  { id: 'hybrid', label: 'Smart (Book+Web)' },
-                  { id: 'book', label: '🟢 Book Only' },
-                  { id: 'web', label: '🔵 Live Web' },
+                  { id: 'hybrid', label: 'Book + Web' },
+                  { id: 'book', label: 'Book Only' },
+                  { id: 'web', label: 'Web Search' },
                 ] as const
               ).map((m) => (
                 <button
@@ -1080,11 +1059,10 @@ export function GeminiDock() {
               <div className="py-6 space-y-4">
                 <div className="text-center space-y-1">
                   <div className="font-editorial text-lg font-bold text-[var(--ink-primary)]">
-                    Ask Anything About the Syllabus or Latest Updates
+                    How can I help with your studies?
                   </div>
-                  <p className="text-xs text-[var(--ink-muted)]">
-                    Searches all {manifest?.stats.leaves || 304} study lessons, 1,100+ MCQs &amp; vaults AND live Google Search
-                    for 2026–2027 current affairs & MSP updates.
+                  <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
+                    Ask any doubt about this chapter, ask for simpler examples, or check latest exam updates.
                   </p>
                 </div>
                 <div className="space-y-1.5">
@@ -1123,29 +1101,14 @@ export function GeminiDock() {
                       : 'bg-[var(--bg-subtle)]/75 border border-[var(--border-subtle)] text-[var(--ink-primary)] rounded-bl-sm'
                   }`}
                 >
-                  {/* Epistemic Trust Badges on Assistant Messages */}
                   {msg.role === 'assistant' && (
-                    <div className="flex items-center gap-1.5 flex-wrap mb-2">
-                      {msg.bookRefs && msg.bookRefs.length > 0 && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
-                          🟢 In-Book Grounded
-                        </span>
-                      )}
+                    <div className="flex items-center gap-x-2 gap-y-0.5 flex-wrap mb-2 text-[10px] text-[var(--ink-muted)]">
+                      {msg.bookRefs && msg.bookRefs.length > 0 && <span>From book</span>}
                       {msg.webSources && msg.webSources.length > 0 && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-800 dark:text-sky-300">
-                          🔵 Live Web · Verified {msg.verifiedDate}
-                        </span>
+                        <span>From web{msg.verifiedDate ? ` · ${msg.verifiedDate}` : ''}</span>
                       )}
-                      {msg.mode === 'voice' && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-800 dark:text-purple-300">
-                          🎙️ Voice Transcript
-                        </span>
-                      )}
-                      {msg.tokensUsed && (
-                        <span className="text-[10px] font-mono-code px-1.5 py-0.5 rounded-full bg-[var(--bg-surface)] text-[var(--ink-muted)] border border-[var(--border-subtle)]">
-                          ⚡ {msg.tokensUsed} tok
-                        </span>
-                      )}
+                      {msg.mode === 'voice' && <span>Voice</span>}
+                      {msg.tokensUsed && <span>{msg.tokensUsed} tokens</span>}
                     </div>
                   )}
 
@@ -1187,8 +1150,8 @@ export function GeminiDock() {
                         }
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${
                           savedMsgIds[msg.id]
-                            ? 'bg-emerald-600 text-white'
-                            : 'bg-[var(--bg-surface)] border border-[#2E6A3E]/40 text-[#2E6A3E] hover:bg-[#2E6A3E] hover:text-white'
+                            ? 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)]'
+                            : 'bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]'
                         }`}
                       >
                         {savedMsgIds[msg.id] ? (
@@ -1220,7 +1183,7 @@ export function GeminiDock() {
                             });
                             setPinnedIds((prev) => ({ ...prev, [msg.id]: true }));
                           }}
-                          className="text-[11px] font-bold text-[#2C5880] dark:text-sky-300 flex items-center gap-1 hover:underline cursor-pointer disabled:opacity-60"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11px] font-semibold text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] cursor-pointer disabled:opacity-60"
                         >
                           <Pin className="w-3 h-3" />
                           {pinnedIds[msg.id]
@@ -1256,8 +1219,8 @@ export function GeminiDock() {
                 <Loader2 className="w-4 h-4 animate-spin text-[#3A4A9C]" />
                 <span>
                   {chatMode === 'web'
-                    ? 'Searching live web via Google Grounding…'
-                    : `Searching ${manifest?.stats.leaves || 304} study lessons & thinking…`}
+                    ? 'Searching the web…'
+                    : `Checking ${manifest?.stats.leaves || 304} lessons and preparing your answer…`}
                 </span>
               </div>
             )}
@@ -1294,7 +1257,7 @@ export function GeminiDock() {
                   handleSendChat();
                 }
               }}
-              placeholder="Ask about this leaf, formulas, or latest 2026/27 news…"
+              placeholder="Ask about this lesson, an example, or the latest exam news…"
               className="flex-1 resize-none max-h-28 px-3 py-2 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] outline-none focus:border-[#3A4A9C]"
             />
             <button

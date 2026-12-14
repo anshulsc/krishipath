@@ -6,7 +6,6 @@ import {
   Loader2,
   Mic,
   RefreshCw,
-  Sparkles,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { loadCurrentAffairs } from '../lib/data';
@@ -109,35 +108,35 @@ export function CurrentAffairsHub() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 pb-24 space-y-6">
-      {/* Header Banner */}
-      <div className="rounded-2xl p-6 border border-[#2C5880]/30 bg-gradient-to-br from-[#E6EEF6]/80 via-[var(--bg-surface)] to-[var(--bg-surface)] dark:from-[#2C5880]/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="text-xs font-mono-code font-bold uppercase tracking-wider text-[#2C5880] flex items-center gap-1.5">
-            <Globe className="w-4 h-4" /> Paper-I Current Events & Paper-II Policy Radar
+      {/* Editorial Header */}
+      <div className="pb-5 border-b border-[var(--border-subtle)] flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="text-[11px] font-mono-code uppercase tracking-wider text-[var(--ink-muted)] flex items-center gap-1.5">
+            <Globe className="w-3.5 h-3.5 text-[#2E6A3E]" /> Paper-I Current Events & Paper-II Policy Briefs
           </div>
           <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[var(--ink-primary)]">
-            Current Affairs & Live Web Search Hub
+            Current Affairs & Live Updates
           </h1>
-          <p className="text-xs sm:text-sm text-[var(--ink-secondary)] max-w-2xl">
-            Pre-loaded with <strong>{archived.length} official 2026 PIB / Govt briefs</strong> from your
-            corpus—plus 1-click live Google Search refresh via Gemini for the very latest MSP,
-            schemes, ICAR releases & India GK!
+          <p className="text-sm text-[var(--ink-secondary)] max-w-2xl leading-relaxed">
+            Includes <strong>{archived.length} official 2026 PIB and Government briefs</strong> from
+            the syllabus archive, with one-click live Google Search updates for recent MSP rates,
+            schemes, ICAR news, and national events.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => triggerAiVoice('briefing')}
-          className="shrink-0 px-4 py-2.5 rounded-xl bg-[#2E6A3E] hover:opacity-90 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-xs"
+          className="shrink-0 px-4 py-2 rounded-md bg-[#2E6A3E] hover:opacity-90 text-white text-xs font-semibold flex items-center gap-2 cursor-pointer"
         >
-          <Mic className="w-4 h-4" /> 5-Min Spoken CA Briefing
+          <Mic className="w-4 h-4" /> 5-Min Audio Briefing
         </button>
       </div>
 
       {/* Live Web Refresh Panel */}
-      <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3">
-        <div className="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)] flex items-center gap-1.5">
-          <RefreshCw className="w-3.5 h-3.5 text-[#2C5880]" /> Fetch Latest Verified News via Gemini Google Search
+      <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3">
+        <div className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)] flex items-center gap-1.5">
+          <RefreshCw className="w-3.5 h-3.5 text-[#2E6A3E]" /> Check Latest News via Google Search
         </div>
         <div className="flex flex-wrap gap-2">
           {LIVE_CATEGORIES.map((cat) => (
@@ -146,12 +145,12 @@ export function CurrentAffairsHub() {
               type="button"
               disabled={fetchingCat !== null}
               onClick={() => handleFetchLive(cat)}
-              className="px-3 py-1.5 rounded-xl bg-[#E6EEF6] dark:bg-[#2C5880]/25 hover:opacity-90 text-[#2C5880] dark:text-sky-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="px-3 py-1.5 rounded-md bg-[var(--bg-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] text-xs font-medium flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               {fetchingCat === cat ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#2E6A3E]" />
               ) : (
-                <Globe className="w-3.5 h-3.5" />
+                <Globe className="w-3.5 h-3.5 text-[#2E6A3E]" />
               )}
               {cat}
             </button>
@@ -162,11 +161,11 @@ export function CurrentAffairsHub() {
 
       {/* Generated Quiz Drawer if Active */}
       {quizForId && (
-        <div className="p-5 rounded-2xl bg-[var(--bg-subtle)]/70 border-2 border-[#3A4A9C]/35 space-y-4">
+        <div className="p-5 rounded-lg bg-[var(--bg-subtle)]/70 border border-[var(--border-strong)] space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[11px] font-bold uppercase text-[#3A4A9C]">
-                🟡 Auto-Generated Current Affairs Drill
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                Practice Questions · Current Affairs
               </div>
               <h3 className="font-editorial text-lg font-bold text-[var(--ink-primary)]">
                 {quizForId.title}
@@ -222,20 +221,20 @@ export function CurrentAffairsHub() {
           return (
             <article
               key={item.id}
-              className={`rounded-2xl border p-5 bg-[var(--bg-surface)] flex flex-col justify-between gap-3 shadow-xs ${
-                item.isLiveWeb ? 'border-[#2C5880]/50' : 'border-[var(--border-subtle)]'
+              className={`rounded-lg border p-5 bg-[var(--bg-surface)] flex flex-col justify-between gap-3 ${
+                item.isLiveWeb ? 'border-[#2E6A3E]/50' : 'border-[var(--border-subtle)]'
               }`}
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                    className={`text-[11px] font-medium px-2 py-0.5 rounded border ${
                       item.isLiveWeb
-                        ? 'bg-sky-500/15 text-[#2C5880] dark:text-sky-300'
-                        : 'bg-emerald-500/15 text-[#2E6A3E] dark:text-emerald-300'
+                        ? 'border-[#2C5880]/30 text-[#2C5880] dark:text-sky-300 bg-[var(--bg-subtle)]'
+                        : 'border-[var(--border-subtle)] text-[var(--ink-secondary)] bg-[var(--bg-subtle)]'
                     }`}
                   >
-                    {item.isLiveWeb ? '🔵 Live Web' : '🟢 2026 PIB Archive'} · {item.category}
+                    {item.isLiveWeb ? 'Live Web' : '2026 PIB Archive'} · {item.category}
                   </span>
                   <span className="text-[10.5px] font-mono-code text-[var(--ink-muted)]">
                     {item.fetchedDate}
@@ -292,10 +291,9 @@ export function CurrentAffairsHub() {
                     type="button"
                     disabled={makingQuizId === item.id}
                     onClick={() => handleTurnIntoQuiz(item)}
-                    className="px-2.5 py-1 rounded-lg bg-[#3A4A9C] text-white text-[11px] font-bold flex items-center gap-1 hover:opacity-90 cursor-pointer disabled:opacity-50"
+                    className="px-2.5 py-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-subtle)] hover:bg-[var(--bg-canvas)] text-[var(--ink-primary)] text-[11px] font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-50"
                   >
-                    <Sparkles className="w-3 h-3" />
-                    {makingQuizId === item.id ? 'Creating…' : '4-Q Quiz'}
+                    {makingQuizId === item.id ? 'Creating…' : '4-Q Practice'}
                   </button>
                 </div>
               </div>

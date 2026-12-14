@@ -23,28 +23,85 @@ from typing import Any, Dict, List, Optional, Tuple
 import yaml
 from PIL import Image
 
-from gk_expansion import (
-    EXTRA_GK_LEAVES,
-    EXTRA_GK_MCQS,
-    EXTRA_GK_REVISION_ROWS,
-    GK_TOPIC_PLAN,
-)
 from expansions_p02_p03_p04 import (
-    EXTRA_P02_LEAVES,
-    EXTRA_P02_MCQS,
-    EXTRA_P02_REVISION_ROWS,
     EXTRA_P03_LEAVES,
     EXTRA_P03_MCQS,
     EXTRA_P03_REVISION_ROWS,
-    EXTRA_P04_LEAVES,
-    EXTRA_P04_MCQS,
-    EXTRA_P04_REVISION_ROWS,
-    P02_TOPIC_PLAN,
 )
 from mains_depth_enrichments import (
     MAINS_DEEP_LEAVES,
     MAINS_DEEP_MCQS,
 )
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "textbook"))
+from gk_history import (
+    HISTORY_LEAVES,
+    HISTORY_MCQS,
+    HISTORY_REVISION_ROWS,
+    HISTORY_TOPIC_PLANS,
+)
+from gk_polity_economy import (
+    POLITY_ECON_LEAVES,
+    POLITY_ECON_MCQS,
+    POLITY_ECON_REVISION_ROWS,
+    POLITY_ECON_TOPIC_PLANS,
+)
+from gk_geo_sci_static import (
+    GEO_SCI_LEAVES,
+    GEO_SCI_MCQS,
+    GEO_SCI_REVISION_ROWS,
+    GEO_SCI_TOPIC_PLANS,
+)
+from english_quant_exhaustive import (
+    ENGLISH_LEAVES,
+    ENGLISH_MCQS,
+    ENGLISH_REVISION_ROWS,
+    ENGLISH_TOPIC_PLANS,
+)
+from quant_elaborations import (
+    QUANT_ELABORATIONS,
+    QUANT_EXTRA_MCQS,
+)
+from agri_exhaustive import (
+    AGRI_ELABORATIONS,
+    AGRI_EXTRA_LEAVES,
+    AGRI_EXTRA_MCQS,
+    AGRI_EXTRA_TOPIC,
+    AGRI_REVISION_ROWS,
+)
+from mains_tnau_icar_deep import (
+    MAINS_LEAF_ELABORATIONS,
+)
+
+P01_EXHAUSTIVE_TOPIC_PLAN = [
+    {
+        "id": "P01.TA1",
+        "letter": "A",
+        "title": "General Awareness and Current Events",
+        "leaf_order": ["P01.T01.S01", "P01.T01.S02"],
+    },
+    *HISTORY_TOPIC_PLANS,
+    GEO_SCI_TOPIC_PLANS[0],
+    GEO_SCI_TOPIC_PLANS[1],
+    *POLITY_ECON_TOPIC_PLANS,
+    GEO_SCI_TOPIC_PLANS[2],
+]
+P01_EXHAUSTIVE_LEAVES: Dict[str, Any] = {
+    **HISTORY_LEAVES,
+    **POLITY_ECON_LEAVES,
+    **GEO_SCI_LEAVES,
+}
+P01_EXHAUSTIVE_MCQS: List[Dict[str, Any]] = (
+    HISTORY_MCQS + POLITY_ECON_MCQS + GEO_SCI_MCQS
+)
+P01_EXHAUSTIVE_REVISION_ROWS: List[Dict[str, str]] = (
+    HISTORY_REVISION_ROWS + POLITY_ECON_REVISION_ROWS + GEO_SCI_REVISION_ROWS
+)
+ALL_LEAF_ELABORATIONS: Dict[str, str] = {
+    **QUANT_ELABORATIONS,
+    **AGRI_ELABORATIONS,
+    **MAINS_LEAF_ELABORATIONS,
+}
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 BOOK_BUILD = REPO_ROOT / "book_build"
@@ -64,7 +121,7 @@ OUT_FIGURES = WEB_PUBLIC / "figures"
 DEVA = re.compile(r"[ऀ-ॿ‌‍]+(?:[ \u00a0]+[ऀ-ॿ‌‍]+)*")
 CITE = re.compile(r"[ \t]*\[((?=[^\]\[]*\b[A-Z][A-Z0-9]*-[A-Z0-9]+:p\d)[^\]\[]*)\](?![({])")
 SINGLE = re.compile(r"\[single-source:[^\]]*\]")
-LEAF_ID = re.compile(r"\b([PU]\d\d\.T\d\d\.S\d\d[A-Z]?)\b")
+LEAF_ID = re.compile(r"\b([PU]\d\d\.(?:T\d\d\.S\d\d[A-Z]?|[A-Z]\d\d))\b")
 LEAF_HEAD = re.compile(r"^### ([PU]\d\d\.T\d\d\.S\d\d[A-Z]?)\s*[—–-]\s*(.+)$")
 HINDI_TAIL = re.compile(r"^(.*?)\s*\(([^()]*[ऀ-ॿ][^()]*)\)\s*$")
 FIGREF = re.compile(r"\b(Figs?\.)\s*(\d+\.\d+(?:\s*(?:–|-|,|and|to)\s*\d+\.\d+)*)")
@@ -632,10 +689,23 @@ class Compiler:
                 return
             lid = current_leaf_meta["id"]
             parsed_blocks = self.parse_flow_blocks(current_leaf_blocks, uid, lid, chapter_figs)
+            if lid in ALL_LEAF_ELABORATIONS:
+                elab_blocks = self.parse_flow_blocks(
+                    split_blocks(ALL_LEAF_ELABORATIONS[lid]), uid, lid, chapter_figs
+                )
+                parsed_blocks.extend(elab_blocks)
             leaf_figs = [b for b in parsed_blocks if b["type"] == "figure"]
-            # Estimate reading minutes (~170 wpm for technical material)
-            wc = sum(len(plain_text(b.get("content", "") or b.get("text", "")).split()) for b in parsed_blocks)
-            est_min = max(2, min(18, math.ceil(wc / 170)))
+            # Estimate reading minutes (~170 wpm for technical material; include table words)
+            wc = 0
+            for b in parsed_blocks:
+                if b["type"] == "table":
+                    tbl_txt = " ".join(b.get("headers", [])) + " " + " ".join(
+                        " ".join(r) for r in b.get("rows", [])
+                    )
+                    wc += len(plain_text(tbl_txt).split())
+                else:
+                    wc += len(plain_text(b.get("content", "") or b.get("text", "")).split())
+            est_min = max(3 if lid in ALL_LEAF_ELABORATIONS else 2, min(22, math.ceil(wc / 170)))
 
             # Attach Prelims exercises for this leaf if any
             leaf_ex = []
@@ -662,7 +732,7 @@ class Compiler:
             current_leaf_meta["exercises"] = leaf_ex
             leaves_data.append(current_leaf_meta)
 
-            # Add traps and worked examples to auto-flashcards
+            # Add traps and memory aids to auto-flashcards
             for b_idx, blk in enumerate(parsed_blocks):
                 if blk["type"] == "callout" and blk["kind"] == "trap":
                     self.all_flashcards.append({
@@ -672,7 +742,19 @@ class Compiler:
                         "bookId": meta["bookId"],
                         "leafId": lid,
                         "sectionNum": current_leaf_meta["sectionNum"],
-                        "front": f"⚠️ Exam Trap in §{current_leaf_meta['sectionNum']} — {current_leaf_meta['title']}\n\nWhat is the key caution or look-alike distinction here?",
+                        "front": f"Exam Trap in §{current_leaf_meta['sectionNum']} — {current_leaf_meta['title']}\n\nWhat is the key caution or look-alike distinction here?",
+                        "back": blk["content"],
+                        "tag": meta["title"],
+                    })
+                elif blk["type"] == "prose" and blk["content"].startswith("**Memory aid"):
+                    self.all_flashcards.append({
+                        "id": f"fc-memo-{lid}-{b_idx}",
+                        "deck": "mnemonics",
+                        "unitId": uid,
+                        "bookId": meta["bookId"],
+                        "leafId": lid,
+                        "sectionNum": current_leaf_meta["sectionNum"],
+                        "front": f"Memory Aid — {current_leaf_meta['title']}",
                         "back": blk["content"],
                         "tag": meta["title"],
                     })
@@ -699,7 +781,7 @@ class Compiler:
                 "title": current_leaf_meta["title"],
                 "hindi": current_leaf_meta.get("hindi", ""),
                 "keywords": " ".join(self.leaf_map[lid]["searchTerms"]),
-                "body": searchable_prose[:4500],
+                "body": searchable_prose[:6000],
             })
             current_leaf_blocks = []
             current_leaf_meta = None
@@ -732,33 +814,29 @@ class Compiler:
         if len(leaves_data) != len(expected):
             raise ValueError(f"{meta['file']}: found {len(leaves_data)}/{len(expected)} leaves")
 
-        # Inject in-depth Zero-to-Topper expansions for Paper-I (P01..P04) + thinner Mains chapters
+        # Inject exhaustive SSC-level & authentic TNAU/ICAR textbook lessons for Paper-I (P01..P04) + Mains overviews
         extra_leaves_map: Dict[str, Dict[str, Any]] = {
-            "P01": EXTRA_GK_LEAVES,
-            "P02": EXTRA_P02_LEAVES,
+            "P01": P01_EXHAUSTIVE_LEAVES,
+            "P02": ENGLISH_LEAVES,
             "P03": EXTRA_P03_LEAVES,
-            "P04": EXTRA_P04_LEAVES,
+            "P04": AGRI_EXTRA_LEAVES,
         }
         for m_uid, m_spec in MAINS_DEEP_LEAVES.items():
             extra_leaves_map[m_uid] = {m_spec["id"]: m_spec}
 
         custom_topic_plans = None
         if uid == "P01":
-            custom_topic_plans = GK_TOPIC_PLAN
+            custom_topic_plans = P01_EXHAUSTIVE_TOPIC_PLAN
         elif uid == "P02":
-            custom_topic_plans = P02_TOPIC_PLAN
-        elif uid in ("P03", "P04"):
+            custom_topic_plans = ENGLISH_TOPIC_PLANS
+        elif uid == "P03":
             extra_keys = list(extra_leaves_map[uid].keys())
-            prefix_ids = [k for k in extra_keys if k.startswith(f"{uid}.T00.")]
+            prefix_ids = [k for k in extra_keys if k.startswith("P03.T00.")]
             custom_topic_plans = [
                 {
-                    "id": f"{uid}.T00",
+                    "id": "P03.T00",
                     "letter": "A",
-                    "title": (
-                        "Start Here: Zero-to-Hero Math Foundations & Speed Shortcuts"
-                        if uid == "P03"
-                        else "Start Here: Agriculture From Zero — Foundations, Disorders, Data Vault & Schemes"
-                    ),
+                    "title": "Foundations and Quick Calculation Methods",
                     "leaf_order": prefix_ids,
                 }
             ]
@@ -773,6 +851,15 @@ class Compiler:
                     "letter": "ABCDEFGHIJ"[t_idx],
                     "title": orig_t["title"],
                     "leaf_order": orig_ids + extra_in_topic,
+                })
+        elif uid == "P04":
+            custom_topic_plans = [AGRI_EXTRA_TOPIC]
+            for t_idx, orig_t in enumerate(unit["topics"], 1):
+                custom_topic_plans.append({
+                    "id": orig_t["id"],
+                    "letter": "ABCDEFGHIJ"[t_idx],
+                    "title": orig_t["title"],
+                    "leaf_order": [lf["id"] for lf in orig_t["leaves"]],
                 })
         elif uid in MAINS_DEEP_LEAVES:
             mspec = MAINS_DEEP_LEAVES[uid]
@@ -807,7 +894,7 @@ class Compiler:
                         wc += len(plain_text(tbl_txt).split())
                     else:
                         wc += len(plain_text(b.get("content", "") or b.get("text", "")).split())
-                est_min = max(3, min(14, math.ceil(wc / 170)))
+                est_min = max(3, min(22, math.ceil(wc / 170)))
                 by_id[lid] = {
                     "id": lid,
                     "sectionNum": "",
@@ -833,7 +920,7 @@ class Compiler:
                             "bookId": meta["bookId"],
                             "leafId": lid,
                             "sectionNum": lid,
-                            "front": f"⚠️ Exam Trap — {spec['title']}\n\nWhat key distinction or trap should you watch out for?",
+                            "front": f"Exam Trap — {spec['title']}\n\nWhat key distinction or trap should you watch out for?",
                             "back": blk["content"],
                             "tag": meta["title"],
                         })
@@ -845,7 +932,7 @@ class Compiler:
                             "bookId": meta["bookId"],
                             "leafId": lid,
                             "sectionNum": lid,
-                            "front": f"🧠 Memory Aid — {spec['title']}",
+                            "front": f"Memory Aid — {spec['title']}",
                             "back": blk["content"],
                             "tag": meta["title"],
                         })
@@ -874,6 +961,9 @@ class Compiler:
                         "visual": lf["visual"],
                         "searchTerms": extra_spec_dict.get(lid, {}).get("searchTerms", []),
                     }
+                    for fc in self.all_flashcards:
+                        if fc.get("leafId") == lid and fc.get("unitId") == uid:
+                            fc["sectionNum"] = lf["sectionNum"]
                     if lid in extra_spec_dict:
                         searchable_prose = " ".join(
                             plain_text(
@@ -895,7 +985,7 @@ class Compiler:
                             "title": lf["title"],
                             "hindi": lf.get("hindi", ""),
                             "keywords": " ".join(extra_spec_dict[lid].get("searchTerms", [])),
-                            "body": searchable_prose[:5200],
+                            "body": searchable_prose[:6000],
                         })
                     else:
                         for sd in self.search_docs:
@@ -927,7 +1017,7 @@ class Compiler:
                             "bookId": meta["bookId"],
                             "leafId": leaves_data[0]["id"],
                             "sectionNum": f"Ch.{meta['number']}",
-                            "front": f"🧠 Memory Aid ({meta['title']}): {lead_m.group(1).strip()}",
+                            "front": f"Memory Aid ({meta['title']}): {lead_m.group(1).strip()}",
                             "back": lead_m.group(2).strip(),
                             "tag": meta["title"],
                         })
@@ -959,17 +1049,17 @@ class Compiler:
                             "bookId": meta["bookId"],
                             "leafId": leaves_data[0]["id"],
                             "sectionNum": f"Ch.{meta['number']}",
-                            "front": f"⚡ {meta['title']} — {plain_text(focus)}",
+                            "front": f"{meta['title']} — {plain_text(focus)}",
                             "back": recall + (f"\n\n**Caution:** {caution}" if caution else ""),
                             "tag": meta["title"],
                         })
 
         # Append expanded Rapid Revision rows & flashcards for Paper-I chapters
         extra_rev_map = {
-            "P01": EXTRA_GK_REVISION_ROWS,
-            "P02": EXTRA_P02_REVISION_ROWS,
+            "P01": P01_EXHAUSTIVE_REVISION_ROWS,
+            "P02": ENGLISH_REVISION_ROWS,
             "P03": EXTRA_P03_REVISION_ROWS,
-            "P04": EXTRA_P04_REVISION_ROWS,
+            "P04": AGRI_REVISION_ROWS,
         }
         if uid in extra_rev_map:
             for erow in extra_rev_map[uid]:
@@ -981,7 +1071,7 @@ class Compiler:
                     "bookId": meta["bookId"],
                     "leafId": leaves_data[0]["id"],
                     "sectionNum": f"Ch.{meta['number']}",
-                    "front": f"⚡ {meta['title']} — {plain_text(erow['focus'])}",
+                    "front": f"{meta['title']} — {plain_text(erow['focus'])}",
                     "back": erow["recall"] + (f"\n\n**Caution:** {erow['caution']}" if erow.get("caution") else ""),
                     "tag": meta["title"],
                 })
@@ -1009,25 +1099,39 @@ class Compiler:
                 q["leafId"] = self._infer_best_leaf(f"{topic} {q['stem']}", leaves_data)
             practice_mcqs.append(q)
         extra_mcq_map = {
-            "P01": EXTRA_GK_MCQS,
-            "P02": EXTRA_P02_MCQS,
-            "P03": EXTRA_P03_MCQS,
-            "P04": EXTRA_P04_MCQS,
+            "P01": P01_EXHAUSTIVE_MCQS,
+            "P02": ENGLISH_MCQS,
+            "P03": EXTRA_P03_MCQS + QUANT_EXTRA_MCQS,
+            "P04": AGRI_EXTRA_MCQS,
             **MAINS_DEEP_MCQS,
         }
         if uid in extra_mcq_map:
             base_n = len(practice_mcqs)
             for idx_ex, emcq in enumerate(extra_mcq_map[uid], 1):
                 num_q = base_n + idx_ex
-                ans_text = next((o["text"] for o in emcq["options"] if o["label"] == emcq["answer"]), "")
+                raw_opts = emcq["options"]
+                if raw_opts and isinstance(raw_opts[0], str):
+                    norm_opts = [{"label": LETTERS[i], "text": str(o)} for i, o in enumerate(raw_opts)]
+                else:
+                    norm_opts = [{"label": str(o["label"]), "text": str(o["text"])} for o in raw_opts]
+                raw_ans = str(emcq["answer"]).strip()
+                if raw_ans in ("A", "B", "C", "D"):
+                    ans_letter = raw_ans
+                    ans_text = next((o["text"] for o in norm_opts if o["label"] == ans_letter), "")
+                else:
+                    matched = next((o for o in norm_opts if o["text"].strip() == raw_ans), None)
+                    if matched is None:
+                        raise ValueError(f"Unmatched MCQ answer in {uid} #{num_q}: {raw_ans!r}")
+                    ans_letter = matched["label"]
+                    ans_text = matched["text"]
                 practice_mcqs.append({
                     "id": f"prac-{uid}-{num_q}",
                     "number": num_q,
                     "topic": emcq["topic"],
                     "stem": emcq["stem"],
                     "stemFigure": None,
-                    "options": emcq["options"],
-                    "answer": emcq["answer"],
+                    "options": norm_opts,
+                    "answer": ans_letter,
                     "answerText": ans_text,
                     "explanation": emcq["explanation"],
                     "leafId": emcq["leafId"],
@@ -1345,7 +1449,7 @@ class Compiler:
                             "bookId": "prelims",
                             "leafId": "P04.T04.S01",
                             "sectionNum": cur_grp["title"][:24],
-                            "front": f"🏛️ {clean_r[0]} — Headquarters / Key Role?",
+                            "front": f"{clean_r[0]} — Headquarters / Key Role?",
                             "back": f"**{clean_r[1]}**" + (f"\n\n{clean_r[2]}" if len(clean_r) > 2 else ""),
                             "tag": "Institutions",
                         })
@@ -1377,7 +1481,7 @@ class Compiler:
                             "bookId": "prelims",
                             "leafId": "P04.T03.S07",
                             "sectionNum": cur_v["title"][:24],
-                            "front": f"📅 {clean_r[0]} ({cur_v['title']})",
+                            "front": f"{clean_r[0]} ({cur_v['title']})",
                             "back": " · ".join(clean_r[1:4]),
                             "tag": "Schemes & Dates",
                         })
@@ -1648,9 +1752,9 @@ class Compiler:
             mocks.append({
                 "id": "prelims-mock-2",
                 "paper": "prelims",
-                "title": "Paper-I Full CBT Mock 2 (SSC-Style Accessible)",
-                "subtitle": "Complete SSC-Pattern Detailed Syllabus at Beginner-Friendly Level · 4 Sections × 25 Qs",
-                "badge": "SSC-Lite Prelims",
+                "title": "Paper-I Full Mock Test 2 (SSC-Level Practice)",
+                "subtitle": "Full SSC-Level Syllabus Coverage · 4 Sections × 25 Questions",
+                "badge": "SSC-Level Mock",
                 "questionsCount": p2_counter,
                 "minutes": 60,
                 "right": 1,

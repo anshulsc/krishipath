@@ -69,11 +69,9 @@ export function SettingsModal() {
         <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-4 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
           <div>
             <h2 className="font-editorial text-xl font-bold text-[var(--ink-primary)]">
-              Studio Settings & Gemini AI Setup
+              Settings &amp; Study Assistant
             </h2>
-            <p className="text-xs text-[var(--ink-muted)]">
-              100% private client-side configuration for GitHub Pages hosting
-            </p>
+            <p className="text-xs text-[var(--ink-muted)]">Saved privately in your browser</p>
           </div>
           <button
             type="button"
@@ -90,7 +88,7 @@ export function SettingsModal() {
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 font-semibold text-sm text-[var(--ink-primary)]">
                 <KeyRound className="w-4 h-4 text-[#3A4A9C]" />
-                <span>Google Gemini API Key (Chat, Live Voice & Web Search)</span>
+                <span>Study Assistant API Key</span>
               </div>
               <a
                 href="https://aistudio.google.com/apikey"
@@ -122,16 +120,15 @@ export function SettingsModal() {
             <p className="text-[11px] text-[var(--ink-muted)] flex items-start gap-1.5 leading-relaxed">
               <ShieldCheck className="w-4 h-4 text-[#2E6A3E] shrink-0 mt-0.5" />
               <span>
-                Stored strictly inside your browser’s <code className="font-mono-code">localStorage</code>.
-                Sent directly from your browser to Google’s official Gemini API—never uploaded to GitHub or
-                any third-party server.
+                Your key stays in this browser and is sent only to Google when you use the Study Assistant.
+                It is not included in progress backups.
               </span>
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div>
                 <label className="block text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-muted)] mb-1">
-                  Chat & Search Model (Latest)
+                  Chat &amp; Search Model
                 </label>
                 <select
                   value={settings.chatModel}
@@ -147,7 +144,7 @@ export function SettingsModal() {
               </div>
               <div>
                 <label className="block text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-muted)] mb-1">
-                  Voice Timbre
+                  Assistant Voice
                 </label>
                 <select
                   value={settings.voiceName}
@@ -163,7 +160,7 @@ export function SettingsModal() {
               </div>
               <div className="sm:col-span-2 space-y-1.5">
                 <label className="block text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
-                  Live Voice Model ID (Latest Native Audio)
+                  Voice Model
                 </label>
                 <input
                   type="text"
@@ -191,10 +188,10 @@ export function SettingsModal() {
               <div className="sm:col-span-2 flex items-center justify-between gap-3 p-2.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
                 <div>
                   <div className="text-xs font-semibold text-[var(--ink-primary)]">
-                    Token-Saver Mode (Low Thinking + Compact Context)
+                    Short Answers (Uses Fewer Tokens)
                   </div>
                   <div className="text-[11px] text-[var(--ink-muted)]">
-                    Cuts token usage by ~60% using minimal thinking, single-call hybrid search &amp; crisp exam answers.
+                    Keeps explanations concise and saves around 60% of API tokens.
                   </div>
                 </div>
                 <button
@@ -206,7 +203,7 @@ export function SettingsModal() {
                       : 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)]'
                   }`}
                 >
-                  {settings.tokenSaver ? 'ON (Lite)' : 'OFF (Full)'}
+                  {settings.tokenSaver ? 'Short' : 'Detailed'}
                 </button>
               </div>
             </div>
@@ -216,7 +213,7 @@ export function SettingsModal() {
           <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-[var(--ink-secondary)] mb-1.5">
-                Gemini Tutor Language
+                Assistant Language
               </label>
               <select
                 value={settings.tutorLang}
@@ -225,15 +222,15 @@ export function SettingsModal() {
                 }
                 className="w-full px-3 py-2 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-sm text-[var(--ink-primary)]"
               >
-                <option value="english-hindi">English + Hindi Technical Terms</option>
-                <option value="hinglish">Hinglish (Conversational)</option>
-                <option value="hindi">Hindi (Devanagari Primary)</option>
+                <option value="english-hindi">English + Hindi</option>
+                <option value="hinglish">Hinglish</option>
+                <option value="hindi">Hindi</option>
               </select>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-[var(--ink-secondary)] mb-1.5">
-                Qualifying Category Benchmark
+                Exam Category
               </label>
               <select
                 value={settings.category}
@@ -250,7 +247,7 @@ export function SettingsModal() {
 
             <div>
               <label className="block text-xs font-semibold text-[var(--ink-secondary)] mb-1.5">
-                Target Exam Date (Countdown Planner)
+                Exam Date
               </label>
               <input
                 type="date"
@@ -262,7 +259,7 @@ export function SettingsModal() {
 
             <div>
               <label className="block text-xs font-semibold text-[var(--ink-secondary)] mb-1.5">
-                Reading Typography
+                Reading Font
               </label>
               <div className="flex gap-2">
                 {(['serif', 'sans'] as const).map((f) => (
@@ -276,7 +273,7 @@ export function SettingsModal() {
                         : 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)] border-[var(--border-subtle)]'
                     }`}
                   >
-                    {f === 'serif' ? 'Editorial Serif' : 'Clean Sans'}
+                    {f === 'serif' ? 'Book Serif' : 'Clean Sans'}
                   </button>
                 ))}
               </div>
@@ -286,14 +283,14 @@ export function SettingsModal() {
           {/* Reading Theme */}
           <section>
             <label className="block text-xs font-semibold text-[var(--ink-secondary)] mb-2">
-              Eye-Care Reading Theme
+              Paper Colour
             </label>
             <div className="grid grid-cols-3 gap-2.5">
               {(
                 [
-                  { id: 'paper', label: 'Warm Paper', bg: '#FBFAF7', ink: '#1C1B18' },
-                  { id: 'sepia', label: 'Sepia Desk', bg: '#F4ECD8', ink: '#2B2318' },
-                  { id: 'slate', label: 'Deep Slate', bg: '#131619', ink: '#ECEEEB' },
+                  { id: 'paper', label: 'White Paper', bg: '#FBFAF7', ink: '#1C1B18' },
+                  { id: 'sepia', label: 'Warm Cream', bg: '#F4ECD8', ink: '#2B2318' },
+                  { id: 'slate', label: 'Dark Mode', bg: '#131619', ink: '#ECEEEB' },
                 ] as const
               ).map((t) => (
                 <button
@@ -315,7 +312,7 @@ export function SettingsModal() {
           {/* Cross-Device JSON Sync Backup */}
           <section className="pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
             <div className="text-xs font-semibold text-[var(--ink-secondary)]">
-              Transfer or Back Up Your Study Progress (Mac ↔ iPad ↔ Phone)
+              Back Up or Move Your Study Progress
             </div>
             <div className="flex flex-wrap gap-2">
               <button
@@ -323,14 +320,14 @@ export function SettingsModal() {
                 onClick={handleDownloadBackup}
                 className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--border-subtle)] text-xs font-semibold text-[var(--ink-primary)] cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5" /> Export Progress JSON
+                <Download className="w-3.5 h-3.5" /> Download Backup
               </button>
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
                 className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--border-subtle)] text-xs font-semibold text-[var(--ink-primary)] cursor-pointer"
               >
-                <Upload className="w-3.5 h-3.5" /> Import Backup JSON
+                <Upload className="w-3.5 h-3.5" /> Restore Backup
               </button>
               <input
                 ref={fileRef}

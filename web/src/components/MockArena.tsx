@@ -12,7 +12,6 @@ import {
   PenTool,
   Play,
   RotateCcw,
-  Sparkles,
   TrendingUp,
   XCircle,
 } from 'lucide-react';
@@ -631,30 +630,30 @@ export function MockArena() {
                   { mode: 'book' }
                 )
               }
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#3A4A9C] text-white text-xs font-bold cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[var(--ink-primary)] text-xs font-semibold cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5" /> AI Mistake Diagnosis
+              <BookOpen className="w-3.5 h-3.5 text-[#2E6A3E]" /> Review Mistakes
             </button>
             <button
               type="button"
               onClick={() => triggerAiVoice('viva')}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2E6A3E] text-white text-xs font-bold cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#2E6A3E] text-white text-xs font-semibold cursor-pointer"
             >
-              <Mic className="w-3.5 h-3.5" /> Voice Debrief
+              <Mic className="w-3.5 h-3.5" /> Voice Review
             </button>
             <button
               type="button"
               onClick={() => setActiveExam(null)}
-              className="px-3.5 py-2 rounded-xl bg-[var(--bg-subtle)] text-xs font-semibold text-[var(--ink-primary)] cursor-pointer"
+              className="px-3.5 py-2 rounded-md bg-[var(--bg-subtle)] text-xs font-semibold text-[var(--ink-primary)] cursor-pointer"
             >
-              Back to Arena
+              Back to Tests
             </button>
           </div>
         </div>
 
         {/* Metrics Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+          <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
             <div className="text-[11px] font-semibold uppercase text-[var(--ink-muted)]">
               Qualifying Check ({state.settings.category} {qualPct}%)
             </div>
@@ -668,7 +667,7 @@ export function MockArena() {
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+          <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
             <div className="text-[11px] font-semibold uppercase text-[var(--ink-muted)]">
               Accuracy
             </div>
@@ -677,7 +676,7 @@ export function MockArena() {
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+          <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
             <div className="text-[11px] font-semibold uppercase text-[var(--ink-muted)]">
               Lost to Negative Marking
             </div>
@@ -686,7 +685,7 @@ export function MockArena() {
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+          <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
             <div className="text-[11px] font-semibold uppercase text-[var(--ink-muted)]">
               Unattempted
             </div>
@@ -697,7 +696,7 @@ export function MockArena() {
         </div>
 
         {/* Guessing Expected-Value Insight Card */}
-        <div className="p-4 rounded-2xl bg-[var(--memo-bg)] border-l-4 border-[var(--memo-border)] text-xs leading-relaxed text-[var(--ink-primary)]">
+        <div className="p-4 rounded-lg bg-[var(--memo-bg)] border-l-4 border-[var(--memo-border)] text-xs leading-relaxed text-[var(--ink-primary)]">
           <strong>Negative-Marking & Guess-EV Coach:</strong> In{' '}
           {activeExam.mock.paper === 'prelims'
             ? 'Paper-I (+1 / −0.25), eliminating 1 option gives EV = +0.17 marks and eliminating 2 gives EV = +0.375 marks.'
@@ -737,7 +736,7 @@ export function MockArena() {
             return (
               <div
                 key={q.id}
-                className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2.5 text-sm"
+                className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2.5 text-sm"
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-2">
@@ -805,25 +804,24 @@ export function MockArena() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 pb-24 space-y-8">
       {/* Header */}
-      <div className="rounded-2xl p-6 border border-[#A02E4E]/25 bg-gradient-to-br from-[#F9E7ED]/70 via-[var(--bg-surface)] to-[var(--bg-surface)] dark:from-[#A02E4E]/15">
-        <div className="text-xs font-mono-code font-bold uppercase tracking-wider text-[#A02E4E]">
-          ICAR 2026 Computer-Based Test Simulator
+      <div className="pb-5 border-b border-[var(--border-subtle)]">
+        <div className="text-[11px] font-mono-code uppercase tracking-wider text-[var(--ink-muted)]">
+          ICAR 2026 Computer-Based Test Practice
         </div>
         <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] mt-1">
-          CBT Mock Exam Arena
+          Mock Tests & Timed Practice
         </h1>
-        <p className="text-sm text-[var(--ink-secondary)] mt-1 max-w-2xl">
-          Authentic exam timing, section tabs, TCS-iON-style question palette, exact negative marking
-          (<strong className="font-mono-code">+1/−0.25</strong> Prelims ·{' '}
-          <strong className="font-mono-code">+3/−1</strong> Mains), and post-test Negative-Marking &
-          Guess-EV diagnostics.
+        <p className="text-sm text-[var(--ink-secondary)] mt-1.5 max-w-2xl leading-relaxed">
+          Full exam timer, section navigation, question status palette, official negative marking
+          (<strong className="font-mono-code">+1/−0.25</strong> Paper-I ·{' '}
+          <strong className="font-mono-code">+3/−1</strong> Paper-II), and complete answer review.
         </p>
       </div>
 
       {/* Full-Length Verified CBT Papers */}
       <section className="space-y-3">
         <h2 className="font-editorial text-xl font-bold text-[var(--ink-primary)] flex items-center gap-2">
-          <ClipboardCheck className="w-5 h-5 text-[#A02E4E]" /> Full-Length Built-In Papers ({mocks.length})
+          <ClipboardCheck className="w-5 h-5 text-[#2E6A3E]" /> Full-Length Practice Papers ({mocks.length})
         </h2>
         {loading ? (
           <p className="text-sm text-[var(--ink-muted)]">Loading mock tests…</p>
@@ -836,7 +834,7 @@ export function MockArena() {
               return (
                 <div
                   key={mk.id}
-                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 flex flex-col justify-between gap-4 shadow-xs hover:border-[#A02E4E]/50 transition-colors"
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 flex flex-col justify-between gap-4 hover:border-[var(--border-strong)] transition-colors"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
@@ -887,16 +885,16 @@ export function MockArena() {
         )}
       </section>
 
-      {/* Custom Unit CBT Drill + AI Grounded Generator + Mistake Redemption */}
+      {/* Custom Unit CBT Drill + Fresh Practice Generator + Mistake Review */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-4">
+        <div className="lg:col-span-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-4">
           <div>
             <h3 className="font-editorial text-lg font-bold text-[var(--ink-primary)]">
-              Custom Unit CBT Drill & AI-Grounded Fresh Test
+              Chapter-Wise Timed Practice
             </h3>
-            <p className="text-xs text-[var(--ink-muted)]">
-              Pick any of the 24 syllabus chapters for an instant timed drill—or generate brand-new
-              ICAR MCQs strictly grounded in that chapter via Gemini!
+            <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
+              Pick any of the 24 syllabus chapters for an instant timed practice set from the book,
+              or generate fresh chapter-based questions with the Study Assistant.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -937,41 +935,41 @@ export function MockArena() {
               type="button"
               disabled={buildingDrill}
               onClick={() => startUnitDrill('book')}
-              className="px-4 py-2 rounded-xl bg-[#2E6A3E] text-white text-xs font-bold flex items-center gap-1.5 hover:opacity-90 cursor-pointer disabled:opacity-60"
+              className="px-4 py-2 rounded-md bg-[#2E6A3E] text-white text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 cursor-pointer disabled:opacity-60"
             >
-              <Play className="w-3.5 h-3.5" /> Launch Book-Verified Drill
+              <Play className="w-3.5 h-3.5" /> Start Chapter Practice
             </button>
             <button
               type="button"
               disabled={buildingDrill}
               onClick={() => startUnitDrill('ai')}
-              className="px-4 py-2 rounded-xl bg-[#3A4A9C] text-white text-xs font-bold flex items-center gap-1.5 hover:opacity-90 cursor-pointer disabled:opacity-60"
+              className="px-4 py-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg-subtle)] hover:bg-[var(--bg-canvas)] text-[var(--ink-primary)] text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              {buildingDrill ? 'Generating Grounded Test…' : 'Generate Fresh AI Grounded Test'}
+              <PenTool className="w-3.5 h-3.5 text-[#2E6A3E]" />
+              {buildingDrill ? 'Creating Practice Set…' : 'Create Fresh Chapter Quiz'}
             </button>
           </div>
         </div>
 
-        {/* Mistake Redemption Card */}
-        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/5 p-5 flex flex-col justify-between gap-3">
+        {/* Mistake Review Card */}
+        <div className="rounded-lg border border-rose-500/30 bg-rose-500/5 p-5 flex flex-col justify-between gap-3">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">
-              Auto-Captured Error Notebook
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-400">
+              Mistake Notebook
             </div>
             <h3 className="font-editorial text-lg font-bold text-[var(--ink-primary)] mt-1">
-              {state.mistakes.length} Past Mistakes Waiting
+              {state.mistakes.length} Past Mistakes to Review
             </h3>
             <p className="text-xs text-[var(--ink-secondary)] mt-1 leading-relaxed">
-              Every wrong answer from Practice Labs or CBT Mocks lands here automatically. Retest
-              them until zero mistakes remain!
+              Every wrong answer from Chapter Practice or Mock Tests is saved here automatically so
+              you can retest them until you get them right.
             </p>
           </div>
           <button
             type="button"
             disabled={state.mistakes.length === 0}
             onClick={startMistakeDrill}
-            className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 disabled:opacity-40 cursor-pointer"
+            className="w-full py-2.5 rounded-md bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-40 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Retest My Mistakes
           </button>
@@ -982,9 +980,9 @@ export function MockArena() {
       {state.mockAttempts.length > 0 && (
         <section className="space-y-3">
           <h2 className="font-editorial text-xl font-bold text-[var(--ink-primary)] flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-[#2E6A3E]" /> Recent Mock History
+            <TrendingUp className="w-5 h-5 text-[#2E6A3E]" /> Recent Test History
           </h2>
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-x-auto">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[var(--bg-subtle)]/70 border-b border-[var(--border-subtle)] text-[var(--ink-muted)] uppercase">

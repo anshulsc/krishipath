@@ -1011,7 +1011,7 @@ Every major Paper-I arithmetic word problem reduces to **one clean mental model*
 
     "P03.T00.S03": {
         "id": "P03.T00.S03",
-        "title": "Geometry, Mensuration & Trigonometry One-Glance Formula Vault",
+        "title": "Geometry, Mensuration and Trigonometry Formula Reference",
         "hindi": "ज्यामिति, क्षेत्रमिति एवं त्रिकोणमिति — एक-नज़र सूत्र सारणी",
         "visual": False,
         "searchTerms": [
@@ -1035,7 +1035,7 @@ Every major Paper-I arithmetic word problem reduces to **one clean mental model*
   - $45^\circ\text{–}45^\circ\text{–}90^\circ$ triangle sides are ALWAYS in ratio **$1 : 1 : \sqrt{2}$**!
 - **Top 6 Pythagorean Triplets (Memorize!):** $(3,4,5)$, $(5,12,13)$, $(8,15,17)$, $(7,24,25)$, $(9,40,41)$, $(20,21,29)$.
 
-#### 2. 3D Mensuration Master Comparison Table
+#### 2. 3D Mensuration Comparison Table
 
 | Solid | Curved / Lateral Surface Area | Total Surface Area (TSA) | Volume ($V$) |
 |---|---|---|---|

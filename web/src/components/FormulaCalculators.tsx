@@ -56,7 +56,7 @@ export function FormulaCalculators() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {/* Fertilizer & P/K Oxide */}
-        <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3 text-xs">
+        <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3 text-xs">
           <div className="font-editorial font-bold text-base text-[var(--ink-primary)]">
             Fertilizer Mass & Oxide Converter
           </div>
@@ -112,7 +112,7 @@ export function FormulaCalculators() {
         </div>
 
         {/* Soil Available Water Depth */}
-        <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3 text-xs">
+        <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3 text-xs">
           <div className="font-editorial font-bold text-base text-[var(--ink-primary)]">
             Available Soil-Water Depth (d_aw)
           </div>
@@ -140,7 +140,7 @@ export function FormulaCalculators() {
         </div>
 
         {/* Gypsum Requirement */}
-        <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3 text-xs">
+        <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3 text-xs">
           <div className="font-editorial font-bold text-base text-[var(--ink-primary)]">
             Alkali Soil Gypsum Equivalent
           </div>
@@ -172,7 +172,7 @@ export function FormulaCalculators() {
         </div>
 
         {/* USLE Soil Erosion */}
-        <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3 text-xs">
+        <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3 text-xs">
           <div className="font-editorial font-bold text-base text-[var(--ink-primary)]">
             USLE Soil Loss (A = R·K·LS·C·P)
           </div>
@@ -202,7 +202,7 @@ export function FormulaCalculators() {
         </div>
 
         {/* Rational Runoff */}
-        <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3 text-xs">
+        <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3 text-xs">
           <div className="font-editorial font-bold text-base text-[var(--ink-primary)]">
             Rational Peak Runoff (Q_p = CIA / 360)
           </div>
@@ -226,7 +226,7 @@ export function FormulaCalculators() {
         </div>
 
         {/* Pure Live Seed & GIR */}
-        <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3 text-xs">
+        <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3 text-xs">
           <div className="font-editorial font-bold text-base text-[var(--ink-primary)]">
             Pure Live Seed (PLS) & Irrigation GIR
           </div>

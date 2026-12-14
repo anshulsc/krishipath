@@ -4,8 +4,8 @@ import {
   BookOpen,
   Globe,
   Image as ImageIcon,
+  MessageSquare,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -13,21 +13,30 @@ import { searchCorpus } from '../lib/search';
 import type { SearchDoc } from '../types';
 
 const KIND_LABELS: Record<SearchDoc['kind'], string> = {
-  leaf: 'Syllabus',
+  leaf: 'Lesson',
   glossary: 'Glossary',
-  abbreviation: 'Abbr',
+  abbreviation: 'Abbreviation',
   formula: 'Formula',
-  sciname: 'Sci Name',
-  institution: 'Institute',
-  scheme: 'Scheme/Date',
-  figure: 'Figure',
-  pyq: '2016 PYQ',
-  current_affairs: '2026 CA',
+  sciname: 'Scientific Name',
+  institution: 'Institution',
+  scheme: 'Scheme',
+  figure: 'Diagram',
+  pyq: 'Past Question',
+  current_affairs: 'Current Affairs',
 };
+
+const FILTER_LABELS = {
+  all: 'All',
+  leaf: 'Lessons',
+  glossary: 'Glossary',
+  formula: 'Formulas',
+  figure: 'Diagrams',
+  pyq: 'Past Questions',
+  current_affairs: 'Current Affairs',
+} as const;
 
 export function CommandPalette() {
   const {
-    manifest,
     cmdPaletteOpen,
     setCmdPaletteOpen,
     searchIndex,
@@ -87,7 +96,7 @@ export function CommandPalette() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={`Search ${manifest?.stats.leaves || 304} study lessons, idioms, voice, polity, formulas, ${manifest?.stats.figures || 304} figures, 2016 PYQs…`}
+            placeholder="Search chapters, lessons, glossary terms, formulas, diagrams, or past questions…"
             className="w-full bg-transparent text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] text-sm sm:text-base outline-none"
           />
           <button
@@ -113,7 +122,7 @@ export function CommandPalette() {
                     : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)]'
                 }`}
               >
-                {k === 'all' ? 'All Corpus' : KIND_LABELS[k]}
+                {FILTER_LABELS[k]}
               </button>
             )
           )}
@@ -131,8 +140,8 @@ export function CommandPalette() {
                 }}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#3A4A9C] text-white text-xs font-semibold hover:opacity-90 cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                Ask Gemini Tutor (Book + Web): “{query.slice(0, 36)}”
+                <MessageSquare className="w-3.5 h-3.5" />
+                Ask Study Assistant (Book + Web): “{query.slice(0, 36)}”
               </button>
               <button
                 type="button"
@@ -178,8 +187,8 @@ export function CommandPalette() {
 
           {query.trim() && hits.length === 0 && (
             <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
-              No exact static book matches for “{query}”. Try clicking <strong>Ask Gemini Tutor</strong> or{' '}
-              <strong>Search Latest Web</strong> above!
+              No book matches for “{query}”. Try <strong>Ask Study Assistant</strong> or{' '}
+              <strong>Search Latest Web Only</strong> above.
             </div>
           )}
 

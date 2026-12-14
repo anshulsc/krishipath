@@ -34,13 +34,13 @@ export function ChapterPdfModal({
       label: `Complete Study Notes (${chapter.stats.leaves} Sections)`,
       desc: 'All prose, formulas, tables, inline diagrams & callout boxes',
     },
-    { key: 'includeKeyFacts', label: 'Key Facts, Memory Aids & T-4 Depth', desc: 'High-yield tables & mnemonics' },
+    { key: 'includeKeyFacts', label: 'Key Facts, Memory Aids & T-4 Depth', desc: 'Summary tables and memory aids' },
     {
       key: 'includeVisuals',
       label: `Dedicated Visuals Gallery (${chapter.stats.figures} Figures)`,
       desc: 'Extra picture summary at the end of notes',
     },
-    { key: 'includeRevisionCard', label: 'Night-Before Rapid Revision Card', desc: 'Tinted quick-revision cheat table' },
+    { key: 'includeRevisionCard', label: 'Quick Revision Summary', desc: 'Compact review table for quick recall' },
     {
       key: 'includePracticeLab',
       label: `Practice Lab & 2-Column Answer Key (${chapter.stats.practiceMcqs + chapter.stats.exercises + chapter.stats.pyqs} Qs)`,
@@ -64,7 +64,7 @@ export function ChapterPdfModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-2xl overflow-hidden"
+        className="w-full max-w-lg rounded-lg bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between">
@@ -158,7 +158,7 @@ export function ChapterPdfModal({
                 onClose();
               }}
               style={{ backgroundColor: `#${chapter.accent.dark}` }}
-              className="shrink-0 px-4 py-2.5 rounded-xl text-white text-xs font-bold flex items-center gap-1.5 hover:opacity-90 cursor-pointer shadow-xs"
+              className="shrink-0 px-4 py-2 rounded-md text-white text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 cursor-pointer"
             >
               <Download className="w-4 h-4" /> Generate PDF
             </button>

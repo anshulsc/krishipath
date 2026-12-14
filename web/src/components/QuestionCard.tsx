@@ -4,7 +4,7 @@ import {
   CheckCircle2,
   Eye,
   HelpCircle,
-  Sparkles,
+  MessageSquare,
   XCircle,
 } from 'lucide-react';
 import type { QuestionItem } from '../types';
@@ -65,7 +65,7 @@ export function QuestionCard({
           : 'text-white';
 
   return (
-    <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs space-y-3.5">
+    <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-3.5">
       {/* Header row */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2 flex-wrap">
@@ -85,8 +85,8 @@ export function QuestionCard({
             </span>
           )}
           {question.kind === 'ai' && (
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
-              🟡 AI-Generated Practice
+            <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-[var(--ink-secondary)]">
+              Extra Practice
             </span>
           )}
           {question.topic && (
@@ -203,9 +203,9 @@ export function QuestionCard({
                 <button
                   type="button"
                   onClick={() => onAskGemini(question, selected || undefined)}
-                  className="text-xs font-semibold text-[#3A4A9C] hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-semibold text-[#2E6A3E] hover:underline flex items-center gap-1 cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5" /> Ask Gemini Why
+                  <MessageSquare className="w-3.5 h-3.5" /> Explain this answer
                 </button>
               )}
             </div>

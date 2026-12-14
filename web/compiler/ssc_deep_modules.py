@@ -165,7 +165,7 @@ This single chapter gives you the **four highest-frequency SSC English error-spo
 DEEP_P03_LEAVES: Dict[str, Dict[str, Any]] = {
     "P03.T01.S13": {
         "id": "P03.T01.S13",
-        "title": "Complete SSC Arithmetic Solved Playbook — 18 Step-by-Step Exam Models (Zero-to-Fastest Method)",
+        "title": "SSC Arithmetic Solved Models — 15 Step-by-Step Exam Patterns",
         "hindi": "संपूर्ण SSC अंकगणित हल मार्गदर्शिका — 18 सर्वाधिक पूछे जाने वाले प्रश्न मॉडल (आसान ट्रिक सहित)",
         "visual": False,
         "searchTerms": [
@@ -223,7 +223,7 @@ Almost every SSC MTS / CHSL / ICAR Paper-I arithmetic question repeats one of **
 
     "P03.T03.S07": {
         "id": "P03.T03.S07",
-        "title": "Easy Geometry, Mensuration & Trigonometry Solved Playbook — Beginner-Friendly SSC Advance Math",
+        "title": "Geometry, Mensuration and Trigonometry — Solved Exam Patterns",
         "hindi": "सरल ज्यामिति, क्षेत्रमिति एवं त्रिकोणमिति — आसान हल उदाहरण एवं त्वरित नियम",
         "visual": False,
         "searchTerms": [
@@ -542,7 +542,7 @@ DEEP_PAPER1_REVISION_ROWS: Dict[str, List[Dict[str, str]]] = {
     ],
     "P03": [
         {
-            "focus": "SSC Arithmetic & Advance Math Playbook",
+            "focus": "SSC Arithmetic and Advance Math Models",
             "recall": "Unit digit repeats every 4 powers; Same SP (+x%, −x%) = ALWAYS x²/100% loss; Equiv discount = a+b−ab/100; Polygon ext angle = 360°/n, diagonals = n(n−3)/2; Circle area % rise = 2x+x²/100; 1 cylinder = 3 equal cones; sinA = cos(90°−A).",
             "caution": "Same CP (+x%, −x%) = 0% (no profit/loss), whereas Same SP = x²/100% LOSS! Centroid divides medians 2:1; Incentre = 90° + A/2.",
         },

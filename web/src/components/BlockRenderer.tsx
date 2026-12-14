@@ -7,10 +7,10 @@ import {
   ChevronRight,
   Eye,
   EyeOff,
+  HelpCircle,
   Info,
   Lightbulb,
   Maximize2,
-  Sparkles,
   Telescope,
 } from 'lucide-react';
 import type { Block } from '../types';
@@ -72,8 +72,7 @@ export function BlockRenderer({
           return block.level === 3 ? (
             <h4
               key={idx}
-              style={{ borderLeftColor: accentDark }}
-              className="font-editorial text-[1.18rem] font-bold text-[var(--ink-primary)] mt-7 mb-2.5 pl-3 border-l-[3.5px] leading-snug"
+              className="font-editorial text-[1.22rem] font-bold text-[var(--ink-primary)] mt-8 mb-3 pb-1.5 border-b border-[var(--border-subtle)] leading-snug"
             >
               {renderInline(text, richOpts)}
             </h4>
@@ -88,8 +87,7 @@ export function BlockRenderer({
           return (
             <div
               key={idx}
-              style={{ borderLeftColor: accentDark }}
-              className="my-4 px-5 py-3 rounded-xl bg-[var(--bg-subtle)]/75 border border-[var(--border-subtle)] border-l-[3.5px] overflow-x-auto text-center"
+              className="my-5 px-4 py-3 border-y border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 overflow-x-auto text-center"
             >
               <RichMarkdown text={block.content} options={richOpts} />
             </div>
@@ -106,25 +104,24 @@ export function BlockRenderer({
           return (
             <div
               key={idx}
-              className="my-5 overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xs font-sans-ui"
+              className="my-5 overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] font-sans-ui"
             >
-              <table className="book-table w-full text-left border-collapse text-[0.89rem]">
+              <table className="book-table w-full text-left border-collapse text-[0.9rem]">
                 <thead>
-                  <tr className="book-table-head border-b-2 border-[var(--border-subtle)]">
+                  <tr className="book-table-head border-b border-[var(--border-strong)]">
                     {block.headers.map((h, hi) => (
                       <th
                         key={hi}
-                        style={{ color: accentDark }}
-                        className="accent-readable px-4 py-3 font-bold text-[11.5px] uppercase tracking-wider"
+                        className="px-3.5 py-2.5 font-semibold text-xs text-[var(--ink-secondary)]"
                       >
                         {renderInline(h, richOpts)}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--border-subtle)]/80">
+                <tbody className="divide-y divide-[var(--border-subtle)]">
                   {rows.map((row, ri) => (
-                    <tr key={ri} className="hover:bg-[var(--bg-subtle)]/75 transition-colors">
+                    <tr key={ri}>
                       {row.map((cell, ci) => {
                         const cellKey = `${idx}-${ri}-${ci}`;
                         const shouldBlur = blurRecallMode && ci > 0 && !unblurredCells[cellKey];
@@ -139,7 +136,7 @@ export function BlockRenderer({
                                 }));
                               }
                             }}
-                            className={`px-4 py-3 align-top leading-[1.6] ${
+                            className={`px-3.5 py-2.5 align-top leading-[1.65] ${
                               ci === 0
                                 ? 'font-semibold text-[var(--ink-primary)]'
                                 : 'text-[var(--ink-primary)]/90'
@@ -171,30 +168,30 @@ export function BlockRenderer({
           return (
             <figure
               key={idx}
-              className="my-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden shadow-xs group"
+              className="my-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden"
             >
-              <div
+              <button
+                type="button"
                 onClick={() => onFigureClick(block)}
-                className="relative bg-white p-3 flex items-center justify-center cursor-zoom-in"
+                className="relative w-full bg-white p-4 flex items-center justify-center cursor-zoom-in"
+                aria-label={`Enlarge Figure ${block.figNum}`}
               >
                 <img
                   src={block.url}
                   alt={caption}
                   loading="lazy"
-                  className="max-h-[420px] w-auto object-contain rounded-lg transition-transform duration-200 group-hover:scale-[1.01]"
+                  className="max-h-[420px] w-auto object-contain"
                 />
-                <div className="absolute top-3 right-3 flex items-center gap-1.5 opacity-85 group-hover:opacity-100">
-                  <span className="px-2 py-1 rounded-lg bg-black/70 text-white text-[11px] font-semibold flex items-center gap-1">
-                    <Maximize2 className="w-3 h-3" /> Zoom
-                  </span>
-                </div>
-              </div>
-              <figcaption className="px-4 py-3 border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)]/40 text-xs leading-relaxed">
-                <div className="flex items-start justify-between gap-2">
+                <span className="absolute top-3 right-3 w-7 h-7 rounded-md border border-[var(--border-subtle)] bg-white text-[#374151] flex items-center justify-center">
+                  <Maximize2 className="w-3.5 h-3.5" />
+                </span>
+              </button>
+              <figcaption className="px-4 py-3 border-t border-[var(--border-subtle)] text-xs leading-relaxed">
+                <div className="flex items-start justify-between gap-3">
                   <div>
                     <span
                       style={{ color: accentDark }}
-                      className="font-bold mr-1.5 font-mono-code"
+                      className="accent-readable font-semibold mr-1.5 font-mono-code"
                     >
                       Fig. {block.figNum}
                     </span>
@@ -215,9 +212,9 @@ export function BlockRenderer({
                           `Explain Fig. ${block.figNum} (${caption}) clearly and tell me what exam questions can be asked from this diagram.`
                         )
                       }
-                      className="shrink-0 flex items-center gap-1 px-2 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11px] font-semibold text-[#3A4A9C] hover:bg-[var(--bg-subtle)] cursor-pointer"
+                      className="shrink-0 flex items-center gap-1.5 px-2 py-1 rounded-md border border-[var(--border-subtle)] text-[11px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
                     >
-                      <Sparkles className="w-3 h-3" /> Explain
+                      <HelpCircle className="w-3.5 h-3.5" /> Explain figure
                     </button>
                   )}
                 </div>
@@ -233,19 +230,19 @@ export function BlockRenderer({
             return (
               <div
                 key={idx}
-                className="my-4 rounded-xl border-l-4 p-4"
+                className="my-4 rounded-md border border-[var(--border-subtle)] border-l-[3px] p-4 sm:px-5"
                 style={{
                   borderLeftColor: 'var(--trap-border)',
                   backgroundColor: 'var(--trap-bg)',
                 }}
               >
-                <div className="flex items-center justify-between gap-2 mb-1.5">
+                <div className="flex items-center justify-between gap-3 mb-2 flex-wrap">
                   <div
-                    className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"
-                    style={{ color: 'var(--trap-border)' }}
+                    className="flex items-center gap-2 text-sm font-semibold"
+                    style={{ color: 'var(--trap-ink)' }}
                   >
                     <AlertTriangle className="w-4 h-4" />
-                    <span>{block.label}</span>
+                    <span>{block.label || 'Common Mistake to Avoid'}</span>
                   </div>
                   {onSaveTrapCard && (
                     <button
@@ -255,17 +252,17 @@ export function BlockRenderer({
                         setSavedNotice(idx);
                         setTimeout(() => setSavedNotice(null), 1800);
                       }}
-                      className="flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[var(--bg-surface)]/80 hover:bg-[var(--bg-surface)] text-[var(--trap-ink)] cursor-pointer"
+                      className="flex items-center gap-1.5 text-[11px] font-medium px-2 py-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 hover:bg-[var(--bg-surface)] text-[var(--trap-ink)] cursor-pointer"
                     >
-                      <BookmarkPlus className="w-3 h-3" />
-                      {savedNotice === idx ? 'Saved!' : 'Save Trap'}
+                      <BookmarkPlus className="w-3.5 h-3.5" />
+                      {savedNotice === idx ? 'Saved' : 'Save to revision cards'}
                     </button>
                   )}
                 </div>
                 <RichMarkdown
                   text={content}
                   options={richOpts}
-                  className="text-sm leading-relaxed text-[var(--ink-primary)]"
+                  className="text-sm leading-7 text-[var(--ink-primary)]"
                 />
               </div>
             );
@@ -276,17 +273,17 @@ export function BlockRenderer({
             return (
               <div
                 key={idx}
-                className="my-4 rounded-xl border-2 p-4 bg-[var(--bg-surface)]"
-                style={{ borderColor: accentDark + '55' }}
+                className="my-4 rounded-md border border-[var(--border-subtle)] border-l-[3px] p-4 sm:px-5 bg-[var(--bg-subtle)]/60"
+                style={{ borderLeftColor: accentDark }}
               >
-                <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                <div className="flex items-center justify-between gap-3 mb-2 flex-wrap">
                   <div
-                    className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"
+                    className="accent-readable flex items-center gap-2 text-sm font-semibold"
                     style={{ color: accentDark }}
                   >
                     <Calculator className="w-4 h-4" />
                     <span>
-                      {block.label}
+                      {block.label || 'Worked Example'}
                       {block.title ? ` — ${block.title}` : ''}
                     </span>
                   </div>
@@ -295,21 +292,21 @@ export function BlockRenderer({
                     onClick={() =>
                       setRevealedWorked((prev) => ({ ...prev, [idx]: !prev[idx] }))
                     }
-                    className="flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--border-subtle)] text-[var(--ink-secondary)] cursor-pointer"
+                    className="flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] text-[var(--ink-secondary)] cursor-pointer"
                   >
                     {isHidden ? (
                       <>
-                        <Eye className="w-3.5 h-3.5" /> Reveal Solution
+                        <Eye className="w-3.5 h-3.5" /> Show solution
                       </>
                     ) : (
                       <>
-                        <EyeOff className="w-3.5 h-3.5" /> Cover & Try First
+                        <EyeOff className="w-3.5 h-3.5" /> Hide and try first
                       </>
                     )}
                   </button>
                 </div>
                 <div className={isHidden ? 'blur-md select-none opacity-40 transition-all' : 'transition-all'}>
-                  <RichMarkdown text={content} options={richOpts} className="text-sm leading-relaxed" />
+                  <RichMarkdown text={content} options={richOpts} className="text-sm leading-7" />
                 </div>
               </div>
             );
@@ -319,20 +316,20 @@ export function BlockRenderer({
             return (
               <div
                 key={idx}
-                className="my-4 rounded-xl border-l-4 p-4"
+                className="my-4 rounded-md border border-[var(--border-subtle)] border-l-[3px] p-4 sm:px-5"
                 style={{
                   borderLeftColor: 'var(--memo-border)',
                   backgroundColor: 'var(--memo-bg)',
                 }}
               >
                 <div
-                  className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider mb-1.5"
-                  style={{ color: 'var(--memo-border)' }}
+                  className="flex items-center gap-2 text-sm font-semibold mb-2"
+                  style={{ color: 'var(--memo-ink)' }}
                 >
                   <Lightbulb className="w-4 h-4" />
-                  <span>{block.label}</span>
+                  <span>{block.label || 'Memory Tip'}</span>
                 </div>
-                <RichMarkdown text={content} options={richOpts} className="text-sm leading-relaxed" />
+                <RichMarkdown text={content} options={richOpts} className="text-sm leading-7" />
               </div>
             );
           }
@@ -342,9 +339,9 @@ export function BlockRenderer({
             return (
               <div
                 key={idx}
-                className="my-4 rounded-xl border border-dashed p-4"
+                className="my-4 rounded-md border border-[var(--border-subtle)] border-l-[3px] p-4 sm:px-5"
                 style={{
-                  borderColor: 'var(--deeper-border)',
+                  borderLeftColor: 'var(--deeper-border)',
                   backgroundColor: 'var(--deeper-bg)',
                 }}
               >
@@ -353,45 +350,45 @@ export function BlockRenderer({
                   onClick={() =>
                     setExpandedDeeper((prev) => ({ ...prev, [idx]: !open }))
                   }
-                  className="w-full flex items-center justify-between text-left cursor-pointer"
+                  aria-expanded={open}
+                  className="w-full flex items-center justify-between gap-3 text-left cursor-pointer"
                 >
-                  <div
-                    className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"
+                  <span
+                    className="flex items-center gap-2 text-sm font-semibold"
                     style={{ color: 'var(--deeper-border)' }}
                   >
                     <Telescope className="w-4 h-4" />
-                    <span>Go Deeper (Optional T-4 Depth)</span>
-                  </div>
+                    <span>{block.label || 'Extra Depth'}</span>
+                  </span>
                   {open ? (
-                    <ChevronDown className="w-4 h-4 text-[var(--deeper-border)]" />
+                    <ChevronDown className="w-4 h-4 shrink-0 text-[var(--deeper-border)]" />
                   ) : (
-                    <ChevronRight className="w-4 h-4 text-[var(--deeper-border)]" />
+                    <ChevronRight className="w-4 h-4 shrink-0 text-[var(--deeper-border)]" />
                   )}
                 </button>
                 {open && (
                   <div className="mt-2.5">
-                    <RichMarkdown text={content} options={richOpts} className="text-sm leading-relaxed" />
+                    <RichMarkdown text={content} options={richOpts} className="text-sm leading-7" />
                   </div>
                 )}
               </div>
             );
           }
 
-          // Default 'note' on evidence
           return (
             <div
               key={idx}
-              className="my-4 rounded-xl border-l-4 p-4"
+              className="my-4 rounded-md border border-[var(--border-subtle)] border-l-[3px] p-4 sm:px-5"
               style={{
                 borderLeftColor: 'var(--note-border)',
                 backgroundColor: 'var(--note-bg)',
               }}
             >
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider mb-1.5 text-[var(--ink-secondary)]">
+              <div className="flex items-center gap-2 text-sm font-semibold mb-2 text-[var(--ink-secondary)]">
                 <Info className="w-4 h-4" />
-                <span>{block.label}</span>
+                <span>{block.label || 'Note'}</span>
               </div>
-              <RichMarkdown text={content} options={richOpts} className="text-sm leading-relaxed" />
+              <RichMarkdown text={content} options={richOpts} className="text-sm leading-7" />
             </div>
           );
         }

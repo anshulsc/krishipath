@@ -8,9 +8,9 @@ import {
   Image as ImageIcon,
   Landmark,
   Languages,
+  MessageSquare,
   Search,
   Sigma,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -52,7 +52,7 @@ export function VaultsExplorer() {
   if (!vaults) {
     return (
       <div className="p-12 text-center text-sm text-[var(--ink-muted)]">
-        Loading Reference Vaults, 304 Picture Atlas & 2016 PYQ Archive…
+        Loading Reference Library, 304-Figure Atlas & 2016 PYQ Archive…
       </div>
     );
   }
@@ -60,13 +60,13 @@ export function VaultsExplorer() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 pb-24 space-y-6">
       {/* Header + Search */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[var(--border-subtle)]">
         <div>
-          <div className="text-xs font-mono-code font-bold uppercase tracking-wider text-[#6A3E87]">
-            All-In-One Quick Lookup Reference Vaults
+          <div className="text-[11px] font-mono-code uppercase tracking-wider text-[var(--ink-muted)]">
+            Reference Library & Appendices
           </div>
           <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] mt-0.5">
-            Formulas, 304-Figure Atlas, Bilingual Glossary & 2016 PYQs
+            Formulas, Picture Atlas, Bilingual Glossary & 2016 Paper
           </h1>
         </div>
 
@@ -76,8 +76,8 @@ export function VaultsExplorer() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter current vault (English or हिंदी)…"
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] text-sm text-[var(--ink-primary)] outline-none focus:border-[#6A3E87]"
+            placeholder="Filter current reference tab (English or हिंदी)…"
+            className="w-full pl-9 pr-3 py-2 rounded-md bg-[var(--bg-surface)] border border-[var(--border-strong)] text-sm text-[var(--ink-primary)] outline-none focus:border-[#2E6A3E]"
           />
         </div>
       </div>
@@ -97,9 +97,9 @@ export function VaultsExplorer() {
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer transition-colors ${
+            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold shrink-0 cursor-pointer transition-colors ${
               tab === t.id
-                ? 'bg-[#6A3E87] text-white shadow-xs'
+                ? 'bg-[#2E6A3E] text-white'
                 : 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
@@ -119,7 +119,7 @@ export function VaultsExplorer() {
             <h2 className="font-editorial text-xl font-bold text-[var(--ink-primary)]">
               Verified Equations & Measurement Scope
             </h2>
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-x-auto">
+            <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-[var(--bg-subtle)] border-b border-[var(--border-subtle)] uppercase text-[var(--ink-muted)]">
@@ -236,7 +236,7 @@ export function VaultsExplorer() {
                 return (
                   <div
                     key={fig.figId}
-                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden flex flex-col"
+                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden flex flex-col"
                   >
                     <div
                       onClick={() => setLightbox(fig)}
@@ -293,9 +293,9 @@ export function VaultsExplorer() {
                               { mode: 'book' }
                             )
                           }
-                          className="text-[11px] font-semibold text-[#3A4A9C] hover:underline flex items-center gap-1 ml-auto cursor-pointer"
+                          className="text-[11px] font-semibold text-[#2E6A3E] hover:underline flex items-center gap-1 ml-auto cursor-pointer"
                         >
-                          <Sparkles className="w-3 h-3" /> Ask AI
+                          <MessageSquare className="w-3 h-3" /> Ask Assistant
                         </button>
                       </div>
                     </div>
@@ -313,7 +313,7 @@ export function VaultsExplorer() {
             <h2 className="font-editorial text-xl font-bold text-[var(--ink-primary)]">
               English–Hindi Exam Glossary ({vaults.glossary.length} Defined Terms)
             </h2>
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-x-auto">
+            <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-[var(--bg-subtle)] border-b border-[var(--border-subtle)] uppercase text-[var(--ink-muted)]">
@@ -402,7 +402,7 @@ export function VaultsExplorer() {
                 <h2 className="font-editorial text-xl font-bold text-[var(--ink-primary)]">
                   {grp.title}
                 </h2>
-                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-x-auto">
+                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
                       <tr className="bg-[var(--bg-subtle)] border-b border-[var(--border-subtle)] uppercase text-[var(--ink-muted)]">
@@ -525,7 +525,7 @@ export function VaultsExplorer() {
           onClick={() => setLightbox(null)}
         >
           <div
-            className="max-w-4xl w-full max-h-[90vh] rounded-2xl bg-[var(--bg-surface)] overflow-hidden flex flex-col shadow-2xl"
+            className="max-w-4xl w-full max-h-[90vh] rounded-lg bg-[var(--bg-surface)] overflow-hidden flex flex-col shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-4 py-3 border-b border-[var(--border-subtle)] flex items-center justify-between">
