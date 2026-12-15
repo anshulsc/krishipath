@@ -118,6 +118,55 @@ function renderInlineHtml(text: string, includeHindi: boolean): string {
   return out;
 }
 
+function renderPdfListHtml(lines: string[], includeHindi: boolean): string | null {
+  const listRe = /^(\s*)(?:([-*•])|(\d+)[.)])\s+(.*)$/;
+  let startIdx = 0;
+  let leadHtml = '';
+  if (!listRe.test(lines[0])) {
+    if (lines.length >= 2 && listRe.test(lines[1])) {
+      leadHtml = `<p><strong>${renderInlineHtml(lines[0].trim(), includeHindi)}</strong></p>`;
+      startIdx = 1;
+    } else {
+      return null;
+    }
+  }
+  interface PdfNode {
+    text: string;
+    ordered: boolean;
+    indent: number;
+    children: PdfNode[];
+  }
+  const roots: PdfNode[] = [];
+  const stack: PdfNode[] = [];
+  for (let i = startIdx; i < lines.length; i++) {
+    const m = listRe.exec(lines[i]);
+    if (!m) {
+      if (stack.length > 0 && lines[i].trim()) {
+        stack[stack.length - 1].text += ' ' + lines[i].trim();
+        continue;
+      }
+      return null;
+    }
+    const indent = m[1].replace(/\t/g, '  ').length;
+    const node: PdfNode = { text: m[4].trim(), ordered: Boolean(m[3]), indent, children: [] };
+    while (stack.length > 0 && stack[stack.length - 1].indent >= indent) stack.pop();
+    if (stack.length === 0) roots.push(node);
+    else stack[stack.length - 1].children.push(node);
+    stack.push(node);
+  }
+  const renderNodes = (nodes: PdfNode[]): string => {
+    if (!nodes.length) return '';
+    const tag = nodes[0].ordered ? 'ol' : 'ul';
+    return `<${tag}>${nodes
+      .map(
+        (n) =>
+          `<li>${renderInlineHtml(n.text, includeHindi)}${n.children.length ? renderNodes(n.children) : ''}</li>`
+      )
+      .join('')}</${tag}>`;
+  };
+  return leadHtml + renderNodes(roots);
+}
+
 function renderMarkdownHtml(text: string, includeHindi: boolean): string {
   if (!text) return '';
   return text
@@ -129,15 +178,9 @@ function renderMarkdownHtml(text: string, includeHindi: boolean): string {
         return renderInlineHtml(t, includeHindi);
       }
       const lines = t.split('\n');
-      if (lines.every((l) => /^\s*[-*•]\s+/.test(l))) {
-        return `<ul>${lines
-          .map((l) => `<li>${renderInlineHtml(l.replace(/^\s*[-*•]\s+/, ''), includeHindi)}</li>`)
-          .join('')}</ul>`;
-      }
-      if (lines.every((l) => /^\s*\d+[.)]\s+/.test(l))) {
-        return `<ol>${lines
-          .map((l) => `<li>${renderInlineHtml(l.replace(/^\s*\d+[.)]\s+/, ''), includeHindi)}</li>`)
-          .join('')}</ol>`;
+      const listHtml = renderPdfListHtml(lines, includeHindi);
+      if (listHtml) {
+        return listHtml;
       }
       if (t.startsWith('### ')) {
         return `<h4>${renderInlineHtml(t.slice(4), includeHindi)}</h4>`;
@@ -781,12 +824,12 @@ export function buildChapterPdfHtml(
     }
     .callout-trap { background: #FEF3F2; border-left: 4px solid #B42318; }
     .callout-trap .callout-title { color: #B42318; }
-    .callout-worked { background: #fff; border: 1.5px solid ${accentDark}; }
-    .callout-worked .callout-title { color: ${accentDark}; }
+    .callout-worked { background: #EEF4FA; border-left: 3.5px solid #2C5880; }
+    .callout-worked .callout-title { color: #1F4466; }
     .callout-fact { background: #EEF5F0; border-left: 3.5px solid #2E6A3E; }
     .callout-fact .callout-title { color: #1F4D2B; }
-    .callout-memo { background: #FFFAEB; border-left: 4px solid #B54708; }
-    .callout-memo .callout-title { color: #B54708; }
+    .callout-memo { background: #F6F1FB; border-left: 3.5px solid #6E4994; }
+    .callout-memo .callout-title { color: #4E316E; }
     .callout-deeper { background: #F3F5FC; border: 1.2px dashed #3A4A9C; }
     .callout-deeper .callout-title { color: #3A4A9C; }
     .callout-note { background: #F5F4F0; border-left: 4px solid #57534E; }

@@ -79,6 +79,8 @@ from deep_u06_u10 import DEEP_U06_U10
 from deep_u11_u15 import DEEP_U11_U15
 from deep_u16_u20 import DEEP_U16_U20
 from main_facts_highlights import FLAGSHIP_MAIN_FACTS
+from section_practice_part1 import SECTION_PRACTICE_MCQS_PART1
+from section_practice_part2 import SECTION_PRACTICE_MCQS_PART2
 from svg_map_p01_p02 import SVG_DIAGRAMS_P01_P02
 from svg_map_p03_p04 import SVG_DIAGRAMS_P03_P04
 from svg_map_u01_u10 import SVG_DIAGRAMS_U01_U10
@@ -1239,13 +1241,19 @@ class Compiler:
             if not q["leafId"]:
                 q["leafId"] = self._infer_best_leaf(f"{topic} {q['stem']}", leaves_data)
             practice_mcqs.append(q)
-        extra_mcq_map = {
-            "P01": P01_EXHAUSTIVE_MCQS,
-            "P02": ENGLISH_MCQS,
-            "P03": EXTRA_P03_MCQS + QUANT_EXTRA_MCQS,
-            "P04": AGRI_EXTRA_MCQS,
-            **MAINS_DEEP_MCQS,
+        extra_mcq_map: Dict[str, List[Dict[str, Any]]] = {
+            "P01": list(P01_EXHAUSTIVE_MCQS),
+            "P02": list(ENGLISH_MCQS),
+            "P03": list(EXTRA_P03_MCQS) + list(QUANT_EXTRA_MCQS),
+            "P04": list(AGRI_EXTRA_MCQS),
         }
+        for source_map in (
+            MAINS_DEEP_MCQS,
+            SECTION_PRACTICE_MCQS_PART1,
+            SECTION_PRACTICE_MCQS_PART2,
+        ):
+            for k_uid, q_list in source_map.items():
+                extra_mcq_map.setdefault(k_uid, []).extend(q_list)
         if uid in extra_mcq_map:
             base_n = len(practice_mcqs)
             for idx_ex, emcq in enumerate(extra_mcq_map[uid], 1):

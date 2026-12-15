@@ -26,6 +26,8 @@ interface BlockRendererProps {
   accentTint: string;
   blurRecallMode?: boolean;
   highlightFacts?: boolean;
+  pointersMode?: boolean;
+  practiceCount?: number;
   showSectionJump?: boolean;
   onLeafClick: (leafId: string) => void;
   onFigureClick: (fig: Extract<Block, { type: 'figure' }>) => void;
@@ -43,6 +45,8 @@ export function BlockRenderer({
   accentTint,
   blurRecallMode = false,
   highlightFacts = true,
+  pointersMode = true,
+  practiceCount = 0,
   showSectionJump = true,
   onLeafClick,
   onFigureClick,
@@ -67,6 +71,8 @@ export function BlockRenderer({
   const richOpts: RichTextOptions = {
     hindiMode,
     auditMode,
+    highlightFacts,
+    pointersMode,
     onLeafClick,
     onFigureClick: (uid, figNum) => {
       const match = blocks.find((b) => b.type === 'figure' && b.figNum === figNum);
@@ -78,10 +84,16 @@ export function BlockRenderer({
     },
   };
 
+  // Non-pointer inline options for headings, tables, captions, and compact callout summaries
+  const inlineOpts: RichTextOptions = {
+    ...richOpts,
+    pointersMode: false,
+  };
+
   const jumpTo = (id: string) => {
-    containerRef.current
-      ?.querySelector<HTMLElement>(`#${id}`)
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const localTarget = containerRef.current?.querySelector<HTMLElement>(`#${id}`);
+    const target = localTarget || document.getElementById(id);
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
@@ -90,59 +102,111 @@ export function BlockRenderer({
       className={highlightFacts ? 'highlights-on space-y-4' : 'space-y-4'}
       data-highlights={highlightFacts ? 'on' : 'off'}
     >
-      {showSectionJump && headings.length >= 3 && (
+      {showSectionJump && (headings.length >= 3 || practiceCount > 0 || highlightFacts) && (
         <nav
           aria-label="In this lesson"
-          className="bg-[var(--bg-subtle)]/55 border border-[var(--border-subtle)] rounded-md px-4 py-3 mb-6 font-sans-ui"
+          className="bg-[var(--bg-subtle)]/55 border border-[var(--border-subtle)] rounded-md px-4 py-3 mb-6 font-sans-ui space-y-2.5"
         >
-          <div className="flex items-center justify-between gap-3 mb-2.5">
-            <span className="text-[11px] font-bold uppercase tracking-[0.09em] text-[var(--ink-secondary)]">
-              In this lesson
-            </span>
-            {figures.length > 0 && (
-              <a
-                href={`#lesson-fig-${figures[0].idx}`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  jumpTo(`lesson-fig-${figures[0].idx}`);
-                }}
-                className="shrink-0 text-[11px] font-mono-code text-[var(--ink-muted)] hover:text-[var(--ink-primary)] underline decoration-dotted underline-offset-4"
-              >
-                {figures.length} diagram{figures.length === 1 ? '' : 's'}
-              </a>
-            )}
-          </div>
-          <div className="grid sm:grid-cols-2 gap-x-5 gap-y-1">
-            {visibleHeadings.map(({ block, idx }, outlineIdx) => {
-              const text = auditMode && block.auditText ? block.auditText : block.text;
-              return (
-                <a
-                  key={idx}
-                  href={`#lesson-sec-${idx}`}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    jumpTo(`lesson-sec-${idx}`);
-                  }}
-                  className="flex items-baseline gap-2.5 py-1.5 text-xs leading-5 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+          {(headings.length >= 3 || figures.length > 0 || practiceCount > 0) && (
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <span className="text-[11px] font-bold uppercase tracking-[0.09em] text-[var(--ink-secondary)]">
+                {headings.length >= 3 ? 'In this lesson' : 'Quick jump'}
+              </span>
+              <div className="flex items-center gap-3">
+                {figures.length > 0 && (
+                  <a
+                    href={`#lesson-fig-${figures[0].idx}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      jumpTo(`lesson-fig-${figures[0].idx}`);
+                    }}
+                    className="shrink-0 text-[11px] font-mono-code text-[var(--ink-muted)] hover:text-[var(--ink-primary)] underline decoration-dotted underline-offset-4"
+                  >
+                    {figures.length} diagram{figures.length === 1 ? '' : 's'}
+                  </a>
+                )}
+                {practiceCount > 0 && (
+                  <a
+                    href="#lesson-practice"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      jumpTo('lesson-practice');
+                    }}
+                    className="shrink-0 text-[11px] font-mono-code font-semibold text-[var(--fact-ink)] hover:underline underline-offset-4"
+                  >
+                    Practice ({practiceCount} Q{practiceCount === 1 ? '' : 's'})
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
+
+          {headings.length >= 3 && (
+            <>
+              <div className="grid sm:grid-cols-2 gap-x-5 gap-y-1">
+                {visibleHeadings.map(({ block, idx }, outlineIdx) => {
+                  const text = auditMode && block.auditText ? block.auditText : block.text;
+                  return (
+                    <a
+                      key={idx}
+                      href={`#lesson-sec-${idx}`}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        jumpTo(`lesson-sec-${idx}`);
+                      }}
+                      className="flex items-baseline gap-2.5 py-1 text-xs leading-5 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    >
+                      <span className="shrink-0 font-mono-code text-[10px] text-[var(--ink-muted)]">
+                        {String(outlineIdx + 1).padStart(2, '0')}
+                      </span>
+                      <span>{renderInline(text, { ...inlineOpts, highlightFacts: false })}</span>
+                    </a>
+                  );
+                })}
+              </div>
+              {headings.length > 8 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllSections((open) => !open)}
+                  aria-expanded={showAllSections}
+                  className="pt-2 border-t border-[var(--border-subtle)] w-full flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
                 >
-                  <span className="shrink-0 font-mono-code text-[10px] text-[var(--ink-muted)]">
-                    {String(outlineIdx + 1).padStart(2, '0')}
-                  </span>
-                  <span>{renderInline(text, richOpts)}</span>
-                </a>
-              );
-            })}
-          </div>
-          {headings.length > 8 && (
-            <button
-              type="button"
-              onClick={() => setShowAllSections((open) => !open)}
-              aria-expanded={showAllSections}
-              className="mt-2 pt-2 border-t border-[var(--border-subtle)] w-full flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+                  {showAllSections ? 'Show fewer sections' : 'Show all sections'}
+                  <ChevronDown className={`w-3.5 h-3.5 ${showAllSections ? 'rotate-180' : ''}`} />
+                </button>
+              )}
+            </>
+          )}
+
+          {highlightFacts && (
+            <div
+              className={`flex items-center gap-x-3.5 gap-y-1 flex-wrap text-[11px] text-[var(--ink-muted)] ${
+                headings.length >= 3 || figures.length > 0 || practiceCount > 0
+                  ? 'pt-2 border-t border-[var(--border-subtle)]'
+                  : ''
+              }`}
             >
-              {showAllSections ? 'Show fewer sections' : 'Show all sections'}
-              <ChevronDown className={`w-3.5 h-3.5 ${showAllSections ? 'rotate-180' : ''}`} />
-            </button>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--fact-border)' }} />
+                Main Facts
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#C58B12' }} />
+                Years &amp; Numbers
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--worked-border)' }} />
+                Worked &amp; Formulas
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--trap-border)' }} />
+                Exam Traps
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--memo-border)' }} />
+                Memory Aids
+              </span>
+            </div>
           )}
         </nav>
       )}
@@ -413,13 +477,16 @@ export function BlockRenderer({
             return (
               <div
                 key={idx}
-                className="my-4 rounded-md border border-[var(--border-subtle)] border-l-[3px] p-4 sm:px-5 bg-[var(--bg-subtle)]/60"
-                style={{ borderLeftColor: accentDark }}
+                className="my-4 rounded-md border border-[var(--border-subtle)] border-l-[3px] p-4 sm:px-5"
+                style={{
+                  borderLeftColor: 'var(--worked-border)',
+                  backgroundColor: 'var(--worked-bg)',
+                }}
               >
                 <div className="flex items-center justify-between gap-3 mb-2 flex-wrap">
                   <div
-                    className="accent-readable flex items-center gap-2 text-sm font-semibold"
-                    style={{ color: accentDark }}
+                    className="flex items-center gap-2 text-sm font-semibold"
+                    style={{ color: 'var(--worked-ink)' }}
                   >
                     <Calculator className="w-4 h-4" />
                     <span>

@@ -6,10 +6,63 @@ export interface RichTextOptions {
   onLeafClick?: (leafId: string) => void;
   onFigureClick?: (unitId: string, figNum: string) => void;
   auditMode?: boolean;
+  highlightFacts?: boolean;
+  pointersMode?: boolean;
 }
 
 const DEVA_RE = /[\u0900-\u097F]/;
 const TERM_HINDI_RE = /^(.*?)\s*\(([^()]*[\u0900-\u097F][^()]*)\)$/;
+
+// Semantic yellow-highlight pattern for years, articles, amendments, percentages,
+// quantitative thresholds with units, and genetic/math ratios inside plain text.
+const KEY_NUM_RE =
+  /(\b(?:Articles?\s+\d+[A-Z]?(?:\s*[–-]\s*\d+[A-Z]?)?|\d+(?:st|nd|rd|th)\s+Amendment(?:\s+Act)?|Schedule\s+\d+)\b|\b(?:1[5-9]\d{2}|20[0-3]\d)(?:\s*[–-]\s*(?:1[5-9]\d{2}|20[0-3]\d|\d{2}))?\b|\b(?:pH\s*[<>≤≥~]?\s*\d+(?:\.\d+)?(?:\s*[–-]\s*\d+(?:\.\d+)?)?|\d+(?:,\d{3})*(?:\.\d+)?(?:\s*[–-]\s*\d+(?:,\d{3})*(?:\.\d+)?)?\s*(?:%|°C|°F|DAS|DAT|DAP|dS\/m|MPa|bars?|mm\/h|kg\/ha|q\/ha|t\/ha|L\/h|L\/ha|ppm|cmol|HP|kW|rpm|km\/h|m\/s|MT|crore|lakh)\b|\d+:\d+(?::\d+){0,3}))/g;
+
+// Bold warning/exception trigger (muted crimson highlight)
+const WARN_BOLD_RE = /\b(NEVER|ONLY|EXCEPT|ZERO|NOT|NO GYPSUM|AVOID|FORBIDDEN)\b/;
+
+// Abbreviations that must NEVER trigger a sentence split
+const ABBREV_END_RE =
+  /(?:\b(?:Dr|Mr|Mrs|Ms|Prof|Fr|St|Sr|Jr|Fig|Figs|No|Nos|Art|Arts|Sec|Vol|Ch|p|pp|e\.g|i\.e|etc|vs|sp|spp|var|cv|subsp|f|et\s+al|Rs|U\.S|U\.K|U\.P|M\.P|A\.P|H\.P|A\.D|B\.C|Ltd|Pvt|Dept|Govt|Approx|Min|Max|Ref|Sq|Est|Co|Inc)|(?:^|[\s(*_])[A-Z](?:\.[A-Z])*)\s*\.$/;
+
+function renderPlainSlice(
+  text: string,
+  opts: RichTextOptions,
+  keyPrefix: string
+): React.ReactNode {
+  if (!text) return null;
+  let cleaned = text;
+  if (opts.hindiMode === 'off' && DEVA_RE.test(cleaned)) {
+    cleaned = cleaned.replace(/\s*\([^()]*[\u0900-\u097F][^()]*\)/g, '');
+  }
+  if (!opts.highlightFacts) {
+    return cleaned;
+  }
+
+  const parts: React.ReactNode[] = [];
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let idx = 0;
+  KEY_NUM_RE.lastIndex = 0;
+
+  while ((m = KEY_NUM_RE.exec(cleaned)) !== null) {
+    if (m.index > last) {
+      parts.push(cleaned.slice(last, m.index));
+    }
+    parts.push(
+      <mark key={`${keyPrefix}-n${idx++}`} className="hl-num">
+        {m[0]}
+      </mark>
+    );
+    last = KEY_NUM_RE.lastIndex;
+  }
+
+  if (last === 0) return cleaned;
+  if (last < cleaned.length) {
+    parts.push(cleaned.slice(last));
+  }
+  return parts;
+}
 
 function renderLatex(tex: string, displayMode: boolean, key: string): React.ReactNode {
   try {
@@ -33,7 +86,7 @@ function renderLatex(tex: string, displayMode: boolean, key: string): React.Reac
     );
   } catch {
     return (
-      <code key={key} className="font-mono-code text-xs px-1 rounded bg-[var(--bg-subtle)]">
+      <code key={key} className="font-mono-code text-xs px-1 rounded bg-[var(--bg-subtle)] hl-code">
         {tex}
       </code>
     );
@@ -42,7 +95,7 @@ function renderLatex(tex: string, displayMode: boolean, key: string): React.Reac
 
 export function renderInline(text: string, opts: RichTextOptions = {}): React.ReactNode[] {
   if (!text) return [];
-  const { hindiMode = 'full', onLeafClick, onFigureClick } = opts;
+  const { hindiMode = 'full', onLeafClick, onFigureClick, highlightFacts = false } = opts;
 
   // Tokenize: $$display$$ | $inline$ | [label](href) | **bold** | *italic* | `code` | [CITE:pN]
   const pattern =
@@ -55,7 +108,7 @@ export function renderInline(text: string, opts: RichTextOptions = {}): React.Re
 
   while ((match = pattern.exec(text)) !== null) {
     if (match.index > lastIndex) {
-      nodes.push(text.slice(lastIndex, match.index));
+      nodes.push(renderPlainSlice(text.slice(lastIndex, match.index), opts, `s-${k++}`));
     }
     const token = match[0];
     const key = `t-${k++}`;
@@ -90,7 +143,12 @@ export function renderInline(text: string, opts: RichTextOptions = {}): React.Re
           );
         }
       } else {
-        nodes.push(<strong key={key}>{renderInline(inner, opts)}</strong>);
+        const isWarn = highlightFacts && WARN_BOLD_RE.test(inner);
+        nodes.push(
+          <strong key={key} className={isWarn ? 'hl-warn' : undefined}>
+            {renderInline(inner, { ...opts, highlightFacts: isWarn ? false : highlightFacts })}
+          </strong>
+        );
       }
     } else if (token.startsWith('*') && token.endsWith('*')) {
       nodes.push(<em key={key}>{renderInline(token.slice(1, -1), opts)}</em>);
@@ -98,7 +156,7 @@ export function renderInline(text: string, opts: RichTextOptions = {}): React.Re
       nodes.push(
         <code
           key={key}
-          className="font-mono-code text-[0.86em] px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--ink-primary)]"
+          className="font-mono-code text-[0.86em] px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--ink-primary)] hl-code"
         >
           {token.slice(1, -1)}
         </code>
@@ -165,15 +223,201 @@ export function renderInline(text: string, opts: RichTextOptions = {}): React.Re
   }
 
   if (lastIndex < text.length) {
-    const tail = text.slice(lastIndex);
-    if (hindiMode === 'off' && DEVA_RE.test(tail)) {
-      nodes.push(tail.replace(/\s*\([^()]*[\u0900-\u097F][^()]*\)/g, ''));
-    } else {
-      nodes.push(tail);
-    }
+    nodes.push(renderPlainSlice(text.slice(lastIndex), opts, `tail-${k++}`));
   }
 
   return nodes;
+}
+
+/**
+ * Splits a multi-sentence study paragraph into crisp points without breaking
+ * LaTeX math, markdown links, decimal numbers, section refs, or abbreviations.
+ */
+export function splitIntoNotePoints(text: string): string[] {
+  const placeholders: string[] = [];
+  const protect = (raw: string): string => {
+    const id = `@@PROT${placeholders.length}@@`;
+    placeholders.push(raw);
+    return id;
+  };
+
+  // Protect display math, inline math, markdown links, code spans, and decimals
+  let masked = text
+    .replace(/\$\$[\s\S]+?\$\$/g, protect)
+    .replace(/\$(?!\s)[^$\n]+?(?<!\s)\$/g, protect)
+    .replace(/\[[^\]]+\]\([^)]+\)/g, protect)
+    .replace(/`[^`\n]+`/g, protect)
+    .replace(/\d+\.\d+/g, protect)
+    .replace(/§\d+(?:\.\d+)*/g, protect);
+
+  const sentences: string[] = [];
+  let buf = '';
+  let i = 0;
+
+  while (i < masked.length) {
+    const ch = masked[i];
+    buf += ch;
+
+    const isEndPunct = ch === '.' || ch === '!' || ch === '?';
+    if (isEndPunct) {
+      // Absorb closing quote/paren/bold right after punctuation
+      while (i + 1 < masked.length && /["')\]*]/.test(masked[i + 1])) {
+        i++;
+        buf += masked[i];
+      }
+
+      const rest = masked.slice(i + 1);
+      const nextSpaceAndStart = /^\s+(?:[*_(“"‘'\u0900-\u097F]|[A-Z0-9]|@@PROT)/.test(rest);
+      const plainBefore = buf.replace(/[*_"')\]—–-]+$/g, '');
+      const isAbbrev = ch === '.' && ABBREV_END_RE.test(plainBefore);
+
+      if (nextSpaceAndStart && !isAbbrev && buf.trim().length >= 24) {
+        sentences.push(buf.trim());
+        buf = '';
+        while (i + 1 < masked.length && /\s/.test(masked[i + 1])) {
+          i++;
+        }
+      }
+    }
+    i++;
+  }
+
+  if (buf.trim()) {
+    sentences.push(buf.trim());
+  }
+
+  const restored = sentences.map((s) =>
+    s.replace(/@@PROT(\d+)@@/g, (_, idx) => placeholders[Number(idx)] ?? '')
+  );
+
+  // If still 1 long sentence with 3+ semicolon-separated clauses, split neatly on semicolons
+  if (restored.length === 1 && text.length > 200) {
+    const semiProtected = masked.split(/;\s+/);
+    if (semiProtected.length >= 3 && semiProtected.every((part) => part.trim().length >= 18)) {
+      return semiProtected.map((s) =>
+        s
+          .trim()
+          .replace(/@@PROT(\d+)@@/g, (_, idx) => placeholders[Number(idx)] ?? '')
+      );
+    }
+  }
+
+  return restored;
+}
+
+interface ListNode {
+  text: string;
+  ordered: boolean;
+  indent: number;
+  children: ListNode[];
+}
+
+function parseIndentedList(lines: string[]): { lead?: string; items: ListNode[] } | null {
+  const listLineRe = /^(\s*)(?:([-*•])|(\d+)[.)])\s+(.*)$/;
+  let startIdx = 0;
+  let lead: string | undefined;
+
+  if (!listLineRe.test(lines[0])) {
+    // Allow a bold heading/intro line directly followed by bullet items
+    if (lines.length >= 2 && listLineRe.test(lines[1])) {
+      lead = lines[0].trim();
+      startIdx = 1;
+    } else {
+      return null;
+    }
+  }
+
+  const roots: ListNode[] = [];
+  const stack: ListNode[] = [];
+
+  for (let i = startIdx; i < lines.length; i++) {
+    const ln = lines[i];
+    const m = listLineRe.exec(ln);
+    if (!m) {
+      // Continuation text for previous bullet
+      if (stack.length > 0 && ln.trim()) {
+        stack[stack.length - 1].text += ' ' + ln.trim();
+        continue;
+      }
+      return null;
+    }
+    const indent = m[1].replace(/\t/g, '  ').length;
+    const ordered = Boolean(m[3]);
+    const node: ListNode = {
+      text: m[4].trim(),
+      ordered,
+      indent,
+      children: [],
+    };
+
+    while (stack.length > 0 && stack[stack.length - 1].indent >= indent) {
+      stack.pop();
+    }
+    if (stack.length === 0) {
+      roots.push(node);
+    } else {
+      stack[stack.length - 1].children.push(node);
+    }
+    stack.push(node);
+  }
+
+  return roots.length > 0 ? { lead, items: roots } : null;
+}
+
+function renderListTree(
+  items: ListNode[],
+  options: RichTextOptions | undefined,
+  depth: number,
+  keyPrefix: string
+): React.ReactNode {
+  if (items.length === 0) return null;
+  const isOrdered = items[0].ordered;
+  const listCls =
+    depth === 0
+      ? isOrdered
+        ? 'notes-list list-decimal'
+        : 'notes-list list-disc'
+      : depth === 1
+        ? isOrdered
+          ? 'notes-sublist list-decimal'
+          : 'notes-sublist'
+        : 'notes-sublist-deep';
+
+  const Tag = isOrdered ? 'ol' : 'ul';
+  return (
+    <Tag key={keyPrefix} className={listCls}>
+      {items.map((item, idx) => {
+        // In Pointers mode, also break long multi-sentence top-level bullets into a main point + sub-points
+        if (
+          options?.pointersMode &&
+          depth === 0 &&
+          item.children.length === 0 &&
+          item.text.length >= 175
+        ) {
+          const pts = splitIntoNotePoints(item.text);
+          if (pts.length >= 2 && pts[0].length >= 28) {
+            return (
+              <li key={`${keyPrefix}-${idx}`}>
+                <span>{renderInline(pts[0], options)}</span>
+                <ul className="notes-sublist">
+                  {pts.slice(1).map((sub, si) => (
+                    <li key={si}>{renderInline(sub, options)}</li>
+                  ))}
+                </ul>
+              </li>
+            );
+          }
+        }
+        return (
+          <li key={`${keyPrefix}-${idx}`}>
+            <span>{renderInline(item.text, options)}</span>
+            {item.children.length > 0 &&
+              renderListTree(item.children, options, depth + 1, `${keyPrefix}-${idx}-c`)}
+          </li>
+        );
+      })}
+    </Tag>
+  );
 }
 
 export function RichMarkdown({
@@ -199,24 +443,19 @@ export function RichMarkdown({
         }
 
         const lines = trimmed.split('\n');
-        // Unordered list
-        if (lines.every((l) => /^\s*[-*•]\s+/.test(l))) {
+
+        // True nested bullet / numbered list (including bold-lead + list)
+        const parsedList = parseIndentedList(lines);
+        if (parsedList) {
           return (
-            <ul key={`p-${idx}`} className="list-disc pl-5 space-y-1.5 my-2">
-              {lines.map((l, li) => (
-                <li key={li}>{renderInline(l.replace(/^\s*[-*•]\s+/, ''), options)}</li>
-              ))}
-            </ul>
-          );
-        }
-        // Ordered list
-        if (lines.every((l) => /^\s*\d+[.)]\s+/.test(l))) {
-          return (
-            <ol key={`p-${idx}`} className="list-decimal pl-5 space-y-1.5 my-2">
-              {lines.map((l, li) => (
-                <li key={li}>{renderInline(l.replace(/^\s*\d+[.)]\s+/, ''), options)}</li>
-              ))}
-            </ol>
+            <div key={`p-${idx}`} className="my-2">
+              {parsedList.lead && (
+                <p className="mb-1.5 font-medium text-[var(--ink-primary)]">
+                  {renderInline(parsedList.lead, options)}
+                </p>
+              )}
+              {renderListTree(parsedList.items, options, 0, `list-${idx}`)}
+            </div>
           );
         }
 
@@ -234,6 +473,25 @@ export function RichMarkdown({
               {renderInline(trimmed.slice(3), options)}
             </h3>
           );
+        }
+
+        // Structured Points & Sub-Points Mode for multi-sentence prose paragraphs
+        if (options?.pointersMode && trimmed.length >= 155 && lines.length === 1) {
+          const pts = splitIntoNotePoints(trimmed);
+          if (pts.length >= 2) {
+            return (
+              <ul key={`p-${idx}`} className="notes-list list-disc">
+                <li className="prose-pointer-main">
+                  <span>{renderInline(pts[0], options)}</span>
+                  <ul className="notes-sublist">
+                    {pts.slice(1).map((sub, si) => (
+                      <li key={si}>{renderInline(sub, options)}</li>
+                    ))}
+                  </ul>
+                </li>
+              </ul>
+            );
+          }
         }
 
         return (

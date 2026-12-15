@@ -15,6 +15,7 @@ import {
   Flag,
   Globe,
   Highlighter,
+  ListTree,
   Menu,
   Mic,
   Pencil,
@@ -88,6 +89,11 @@ export function SyllabusWorkbench() {
     const stored = localStorage.getItem('krishipath_highlights');
     return stored === null ? true : stored === 'true';
   });
+  const [pointersMode, setPointersMode] = useState<boolean>(() => {
+    const stored = localStorage.getItem('krishipath_pointers_mode');
+    return stored === null ? true : stored === 'true';
+  });
+  const [showAllLessonPractice, setShowAllLessonPractice] = useState(false);
 
   const [practiceFilter, setPracticeFilter] = useState<'all' | 'practice' | 'pyq' | 'unattempted'>('all');
   const [aiExtraMcqs, setAiExtraMcqs] = useState<QuestionItem[]>([]);
@@ -110,12 +116,17 @@ export function SyllabusWorkbench() {
 
   useEffect(() => {
     setReadProgress(0);
+    setShowAllLessonPractice(false);
     readerRef.current?.scrollTo({ top: 0 });
   }, [selectedLeafId, selectedUnitId, subTab]);
 
   useEffect(() => {
     localStorage.setItem('krishipath_highlights', String(highlightFacts));
   }, [highlightFacts]);
+
+  useEffect(() => {
+    localStorage.setItem('krishipath_pointers_mode', String(pointersMode));
+  }, [pointersMode]);
 
   useEffect(() => {
     setRailBook(selectedBook);
@@ -240,6 +251,23 @@ export function SyllabusWorkbench() {
   const allChapterQuestions: QuestionItem[] = chapter
     ? [...aiExtraMcqs, ...chapter.pyqs, ...chapter.practiceMcqs]
     : [];
+
+  const lessonPracticeQuestions: QuestionItem[] = useMemo(() => {
+    if (!activeLeaf || !chapter) return [];
+    const seen = new Set<string>();
+    const out: QuestionItem[] = [];
+    for (const q of [
+      ...activeLeaf.exercises,
+      ...chapter.pyqs.filter((p) => p.leafId === activeLeaf.id),
+      ...chapter.practiceMcqs.filter((p) => p.leafId === activeLeaf.id),
+    ]) {
+      if (!seen.has(q.id)) {
+        seen.add(q.id);
+        out.push(q);
+      }
+    }
+    return out;
+  }, [activeLeaf, chapter]);
 
   const filteredQuestions = allChapterQuestions.filter((q) => {
     if (practiceFilter === 'practice') return q.kind === 'practice' || q.kind === 'ai';
@@ -570,20 +598,40 @@ export function SyllabusWorkbench() {
           {/* Right: Reading controls, PDF export, and display options */}
           <div className="flex items-center gap-1.5 shrink-0">
             {subTab === 'notes' && (
-              <button
-                type="button"
-                onClick={() => setHighlightFacts((enabled) => !enabled)}
-                aria-pressed={highlightFacts}
-                title={highlightFacts ? 'Hide main-fact highlights' : 'Highlight main facts'}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${
-                  highlightFacts
-                    ? 'border-[var(--fact-border)]/25 bg-[var(--fact-bg)] text-[var(--fact-ink)]'
-                    : 'border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]'
-                }`}
-              >
-                <Highlighter className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Highlights</span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => setPointersMode((enabled) => !enabled)}
+                  aria-pressed={pointersMode}
+                  title={
+                    pointersMode
+                      ? 'Switch from structured pointers to continuous book paragraphs'
+                      : 'Format notes as structured points and sub-points'
+                  }
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${
+                    pointersMode
+                      ? 'border-[var(--worked-border)]/30 bg-[var(--worked-bg)] text-[var(--worked-ink)]'
+                      : 'border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]'
+                  }`}
+                >
+                  <ListTree className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">{pointersMode ? 'Pointers' : 'Prose'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHighlightFacts((enabled) => !enabled)}
+                  aria-pressed={highlightFacts}
+                  title={highlightFacts ? 'Hide color-coded highlights' : 'Show 5-color exam highlights'}
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${
+                    highlightFacts
+                      ? 'border-[var(--fact-border)]/25 bg-[var(--fact-bg)] text-[var(--fact-ink)]'
+                      : 'border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]'
+                  }`}
+                >
+                  <Highlighter className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Highlights</span>
+                </button>
+              </>
             )}
             <button
               type="button"
@@ -856,6 +904,8 @@ export function SyllabusWorkbench() {
                         hindiMode={settings.hindiMode}
                         foldDeeper={settings.foldDeeper}
                         highlightFacts={highlightFacts}
+                        pointersMode={pointersMode}
+                        practiceCount={lessonPracticeQuestions.length}
                         accentDark={accentDark}
                         accentTint={accentTint}
                         onLeafClick={(lid) => navigateToLeaf(lid, { subTab: 'notes' })}
@@ -1096,36 +1146,60 @@ export function SyllabusWorkbench() {
                         </div>
                       )}
 
-                      {/* Inline Quick-Check Exercises (Quant & Verified Drills) */}
-                      {activeLeaf.exercises.length > 0 && (
-                        <div className="pt-6 mt-6 border-t-2 border-dashed border-[var(--border-strong)] font-sans-ui space-y-4">
-                          <div>
-                            <h3 className="font-editorial text-lg font-bold text-[var(--ink-primary)]">
-                              Quick Check — Practice This Lesson ({activeLeaf.exercises.length} Qs)
-                            </h3>
-                            <p className="text-xs text-[var(--ink-muted)]">
-                              Try these quick questions right away to lock in the concept.
-                            </p>
+                      {/* Section-Wise Inline Practice Q&A (Every Lesson Across All 24 Chapters!) */}
+                      {lessonPracticeQuestions.length > 0 && (
+                        <section
+                          id="lesson-practice"
+                          className="scroll-mt-20 pt-6 mt-6 border-t-2 border-dashed border-[var(--border-strong)] font-sans-ui space-y-4"
+                        >
+                          <div className="flex items-start justify-between gap-3 flex-wrap">
+                            <div>
+                              <h3 className="font-editorial text-lg font-bold text-[var(--ink-primary)]">
+                                Section Practice — Check Your Understanding ({lessonPracticeQuestions.length}{' '}
+                                {lessonPracticeQuestions.length === 1 ? 'Question' : 'Questions'})
+                              </h3>
+                              <p className="text-xs text-[var(--ink-muted)]">
+                                Test yourself on §{activeLeaf.sectionNum} right now before moving to the next topic.
+                              </p>
+                            </div>
                           </div>
-                          {activeLeaf.exercises.map((ex, i) => (
+                          {(showAllLessonPractice
+                            ? lessonPracticeQuestions
+                            : lessonPracticeQuestions.slice(0, 5)
+                          ).map((qItem, i) => (
                             <QuestionCard
-                              key={ex.id}
-                              question={ex}
-                              indexLabel={`Ex ${activeLeaf.sectionNum}.${i + 1}`}
-                              savedAttempt={state.practiceDone[ex.id]}
+                              key={qItem.id}
+                              question={qItem}
+                              indexLabel={
+                                qItem.kind === 'pyq'
+                                  ? `2016 Q${qItem.qno || qItem.number}`
+                                  : `Q${activeLeaf.sectionNum}.${i + 1}`
+                              }
+                              savedAttempt={state.practiceDone[qItem.id]}
                               marksRight={marksRight}
                               marksWrong={marksWrong}
                               accentDark={accentDark}
-                              onAttempt={(sel, ok) => recordPracticeAnswer(ex, sel, ok)}
+                              onAttempt={(sel, ok) => recordPracticeAnswer(qItem, sel, ok)}
                               onAskGemini={(q, sel) =>
                                 triggerAiChat(
-                                  `Explain step-by-step: "${q.stem}". ${sel ? `I picked ${sel}, answer is ${q.answer}.` : ''} Give the quickest exam method.`,
+                                  `Explain step-by-step: "${q.stem}". ${sel ? `I picked ${sel}, answer is ${q.answer}.` : ''} Give the clearest exam explanation.`,
                                   { mode: 'book' }
                                 )
                               }
                             />
                           ))}
-                        </div>
+                          {lessonPracticeQuestions.length > 5 && (
+                            <button
+                              type="button"
+                              onClick={() => setShowAllLessonPractice((open) => !open)}
+                              className="w-full py-2.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface)] text-xs font-semibold text-[var(--ink-primary)] cursor-pointer"
+                            >
+                              {showAllLessonPractice
+                                ? 'Show fewer questions'
+                                : `Show all ${lessonPracticeQuestions.length} section questions`}
+                            </button>
+                          )}
+                        </section>
                       )}
 
                       {/* Clean Book Page Footer: Progress + AI Help + Full-Title Page Turn */}
@@ -1308,6 +1382,7 @@ export function SyllabusWorkbench() {
                                 blocks={lf.blocks}
                                 auditMode={settings.auditMode}
                                 hindiMode={settings.hindiMode}
+                                pointersMode={pointersMode}
                                 foldDeeper={settings.foldDeeper}
                                 highlightFacts={highlightFacts}
                                 accentDark={accentDark}
