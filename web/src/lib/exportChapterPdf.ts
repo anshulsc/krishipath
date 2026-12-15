@@ -197,7 +197,8 @@ function renderBlocksHtml(blocks: Block[], opts: PdfExportOptions): string {
       }
       if (b.type === 'callout') {
         const content = opts.includeAuditCitations && b.auditContent ? b.auditContent : b.content;
-        const title = b.title ? `${b.label} — ${b.title}` : b.label;
+        const label = b.label || (b.kind === 'fact' ? 'Key Exam Fact' : '');
+        const title = b.title ? `${label} — ${b.title}` : label;
         return `
           <div class="callout callout-${b.kind}">
             <div class="callout-title">${escHtml(title)}</div>
@@ -751,7 +752,7 @@ export function buildChapterPdfHtml(
       text-align: center;
       break-inside: avoid;
     }
-    .book-figure img { max-width: 92%; max-height: 95mm; object-fit: contain; }
+    .book-figure img { width: 100%; max-width: 100%; height: auto; max-height: 95mm; object-fit: contain; }
     .book-figure figcaption {
       text-align: left;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -782,6 +783,8 @@ export function buildChapterPdfHtml(
     .callout-trap .callout-title { color: #B42318; }
     .callout-worked { background: #fff; border: 1.5px solid ${accentDark}; }
     .callout-worked .callout-title { color: ${accentDark}; }
+    .callout-fact { background: #EEF5F0; border-left: 3.5px solid #2E6A3E; }
+    .callout-fact .callout-title { color: #1F4D2B; }
     .callout-memo { background: #FFFAEB; border-left: 4px solid #B54708; }
     .callout-memo .callout-title { color: #B54708; }
     .callout-deeper { background: #F3F5FC; border: 1.2px dashed #3A4A9C; }

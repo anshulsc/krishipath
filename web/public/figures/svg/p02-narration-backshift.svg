@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Direct to indirect speech: backshift, SON pronoun rule and time shifts</title>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#5A6560"/></marker></defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">Direct → Indirect Speech • Narration Conversion Chart</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">When the reporting verb is in the past, shift tense, pronouns and time / place words together</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+
+  <rect x="24" y="82" width="872" height="173" rx="9" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <rect x="24" y="82" width="872" height="31" rx="9" fill="#2C5880"/>
+  <text x="460" y="103" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">TENSE BACKSHIFT • one step further into the past</text>
+  <g text-anchor="middle">
+    <rect x="47" y="126" width="210" height="50" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+    <text x="152" y="147" font-size="13" font-weight="700" fill="#2E6A3E">SIMPLE PRESENT</text><text x="152" y="165" font-size="11.5" fill="#1C2520">“I work hard.”</text>
+    <rect x="355" y="126" width="210" height="50" rx="7" fill="#FAF3E3" stroke="#9A6B1E"/>
+    <text x="460" y="147" font-size="13" font-weight="700" fill="#9A6B1E">SIMPLE PAST</text><text x="460" y="165" font-size="11.5" fill="#1C2520">He said he worked hard.</text>
+    <rect x="663" y="126" width="210" height="50" rx="7" fill="#F7ECE5" stroke="#8B4724"/>
+    <text x="768" y="147" font-size="13" font-weight="700" fill="#8B4724">PAST PERFECT</text><text x="768" y="165" font-size="11.5" fill="#1C2520">had + V3</text>
+  </g>
+  <path d="M265 151 H345" stroke="#5A6560" stroke-width="2" marker-end="url(#arrow)"/><path d="M573 151 H653" stroke="#5A6560" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="305" y="139" text-anchor="middle" font-size="11.5" fill="#5A6560">backshift</text><text x="613" y="139" text-anchor="middle" font-size="11.5" fill="#5A6560">past already</text>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="91" y="195" width="208" height="42" rx="21" fill="#E7F0F8"/><text x="195" y="221" fill="#2C5880">will → would</text>
+    <rect x="356" y="195" width="208" height="42" rx="21" fill="#E7F0F8"/><text x="460" y="221" fill="#2C5880">can → could</text>
+    <rect x="621" y="195" width="208" height="42" rx="21" fill="#E7F0F8"/><text x="725" y="221" fill="#2C5880">may → might</text>
+  </g>
+
+  <rect x="24" y="271" width="411" height="176" rx="9" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="44" y="297" font-size="14" font-weight="700" fill="#A02E4E">SON PRONOUN RULE</text>
+  <text x="415" y="297" text-anchor="end" font-size="11.5" fill="#5A6560">Direct → indirect</text>
+  <g>
+    <circle cx="59" cy="328" r="16" fill="#A02E4E"/><text x="59" y="333" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">S</text>
+    <text x="88" y="325" font-size="13" font-weight="700" fill="#A02E4E">1st person → SUBJECT</text><text x="88" y="343" font-size="11.5" fill="#1C2520">I / we follow the reporting subject</text>
+    <circle cx="59" cy="373" r="16" fill="#9A6B1E"/><text x="59" y="378" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">O</text>
+    <text x="88" y="370" font-size="13" font-weight="700" fill="#9A6B1E">2nd person → OBJECT</text><text x="88" y="388" font-size="11.5" fill="#1C2520">you follows the reporting object</text>
+    <circle cx="59" cy="418" r="16" fill="#2E6A3E"/><text x="59" y="423" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">N</text>
+    <text x="88" y="415" font-size="13" font-weight="700" fill="#2E6A3E">3rd person → NO CHANGE</text><text x="88" y="433" font-size="11.5" fill="#1C2520">he / she / it / they remain unchanged</text>
+  </g>
+
+  <rect x="455" y="271" width="441" height="176" rx="9" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="475" y="297" font-size="14" font-weight="700" fill="#2C5880">TIME &amp; PLACE WORD SHIFTS</text>
+  <g font-size="12">
+    <rect x="474" y="312" width="188" height="28" rx="5" fill="#E7F0F8"/><text x="568" y="331" text-anchor="middle" fill="#1C2520">today → <tspan font-weight="700" fill="#2C5880">that day</tspan></text>
+    <rect x="677" y="312" width="200" height="28" rx="5" fill="#E7F0F8"/><text x="777" y="331" text-anchor="middle" fill="#1C2520">now → <tspan font-weight="700" fill="#2C5880">then</tspan></text>
+    <rect x="474" y="348" width="188" height="28" rx="5" fill="#E9F3EC"/><text x="568" y="367" text-anchor="middle" fill="#1C2520">tomorrow → <tspan font-weight="700" fill="#2E6A3E">the next day</tspan></text>
+    <rect x="677" y="348" width="200" height="28" rx="5" fill="#E9F3EC"/><text x="777" y="367" text-anchor="middle" fill="#1C2520">here → <tspan font-weight="700" fill="#2E6A3E">there</tspan></text>
+    <rect x="474" y="384" width="403" height="28" rx="5" fill="#F7ECE5"/><text x="675" y="403" text-anchor="middle" fill="#1C2520">yesterday → <tspan font-weight="700" fill="#8B4724">the previous day / the day before</tspan></text>
+    <text x="675" y="434" text-anchor="middle" font-size="11.5" fill="#5A6560">Also: this → that • these → those • ago → before</text>
+  </g>
+
+  <rect x="24" y="463" width="872" height="45" rx="8" fill="#FAF3E3" stroke="#9A6B1E"/>
+  <circle cx="51" cy="485" r="14" fill="#9A6B1E"/><text x="51" y="490" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">!</text>
+  <text x="77" y="482" font-size="12.5" font-weight="700" fill="#9A6B1E">UNIVERSAL TRUTH EXCEPTION</text>
+  <text x="77" y="500" font-size="12" fill="#1C2520">He said, “The Earth revolves around the Sun.” → He said that the Earth revolves around the Sun.</text>
+
+  <rect x="24" y="528" width="872" height="36" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="551" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">EXAM LOCK </tspan><tspan dx="8">Reporting verb in past → backshift; universal truths and habitual facts stay in the present.</tspan></text>
+</svg>

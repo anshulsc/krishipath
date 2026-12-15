@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Three dimensional mensuration visual formula blueprint</title>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">3D Mensuration • Visual Formula Blueprint</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">LSA / CSA excludes bases • volume measures solid space • hemisphere TSA includes its circular face</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+  <!-- Cuboid -->
+  <rect x="24" y="82" width="280" height="210" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="42" y="106" font-size="13" font-weight="700" fill="#2C5880">1 • CUBOID</text>
+  <g stroke="#2C5880" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M83 137L147 122 198 144 134 160Z" fill="#E7F0F8"/>
+    <path d="M83 137V194L134 219V160Z" fill="#D8E7F2"/>
+    <path d="M134 160V219L198 191V144Z" fill="#E7F0F8"/>
+    <path d="M75 222L127 245M134 231L205 201M213 147V189" fill="none" stroke="#8B4724"/>
+  </g>
+  <text x="98" y="240" font-size="12" fill="#8B4724">l</text><text x="176" y="219" font-size="12" fill="#8B4724">b</text><text x="218" y="171" font-size="12" fill="#8B4724">h</text>
+  <rect x="204" y="118" width="84" height="99" rx="5" fill="#FCFBF7"/>
+  <text x="216" y="139" font-size="11.5" fill="#5A6560">three different</text><text x="216" y="157" font-size="11.5" fill="#5A6560">edge lengths</text>
+  <text x="216" y="179" font-size="12" font-weight="700" fill="#2C5880">l ≠ b ≠ h</text>
+  <text x="40" y="253" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2C5880">LSA</tspan><tspan dx="8">2h(l + b)</tspan></text>
+  <text x="164" y="253" font-size="12" fill="#1C2520"><tspan font-weight="700">Volume</tspan><tspan dx="8">lbh</tspan></text>
+  <text x="164" y="276" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2C5880">TSA</tspan><tspan dx="8">2(lb + bh + hl)</tspan></text>
+  <!-- Cube -->
+  <rect x="320" y="82" width="280" height="210" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="338" y="106" font-size="13" font-weight="700" fill="#2E6A3E">2 • CUBE</text>
+  <g stroke="#2E6A3E" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M395 139L456 119 505 143 444 164Z" fill="#E9F3EC"/>
+    <path d="M395 139V199L444 224V164Z" fill="#DCEBDF"/>
+    <path d="M444 164V224L505 193V143Z" fill="#E9F3EC"/>
+    <path d="M386 228L439 252M515 148V192" fill="none" stroke="#8B4724"/>
+  </g>
+  <text x="407" y="248" font-size="12" fill="#8B4724">a</text><text x="520" y="172" font-size="12" fill="#8B4724">a</text>
+  <rect x="509" y="117" width="75" height="84" rx="5" fill="#FCFBF7"/>
+  <text x="546" y="141" text-anchor="middle" font-size="11.5" fill="#5A6560">12 equal</text><text x="546" y="159" text-anchor="middle" font-size="11.5" fill="#5A6560">edges; 6</text><text x="546" y="177" text-anchor="middle" font-size="11.5" fill="#5A6560">square faces</text>
+  <text x="336" y="253" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">LSA</tspan><tspan dx="8">4a²</tspan></text>
+  <text x="480" y="253" font-size="12" fill="#1C2520"><tspan font-weight="700">Volume</tspan><tspan dx="8">a³</tspan></text>
+  <text x="460" y="276" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">TSA</tspan><tspan dx="8">6a²</tspan><tspan dx="18" fill="#5A6560">Diagonal = a√3</tspan></text>
+  <!-- Cylinder -->
+  <rect x="616" y="82" width="280" height="210" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="634" y="106" font-size="13" font-weight="700" fill="#8B4724">3 • CYLINDER</text>
+  <g stroke="#8B4724" stroke-width="1.5">
+    <path d="M694 139V209C694 224 790 224 790 209V139" fill="#F7ECE5"/>
+    <ellipse cx="742" cy="139" rx="48" ry="16" fill="#F1DFD3"/>
+    <ellipse cx="742" cy="209" rx="48" ry="16" fill="#F7ECE5"/>
+    <path d="M694 209C694 224 790 224 790 209" fill="none"/>
+    <path d="M742 139H790M742 139V209" fill="none" stroke-dasharray="3 2"/>
+    <path d="M804 141V208M799 141H809M799 208H809" stroke="#2C5880"/>
+  </g>
+  <text x="767" y="132" font-size="12" fill="#8B4724">r</text><text x="812" y="179" font-size="12" fill="#2C5880">h</text>
+  <text x="844" y="151" text-anchor="middle" font-size="11.5" fill="#5A6560">two equal</text><text x="844" y="169" text-anchor="middle" font-size="11.5" fill="#5A6560">circular bases</text>
+  <text x="632" y="253" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#8B4724">CSA</tspan><tspan dx="8">2πrh</tspan></text>
+  <text x="756" y="253" font-size="12" fill="#1C2520"><tspan font-weight="700">Volume</tspan><tspan dx="8">πr²h</tspan></text>
+  <text x="756" y="276" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#8B4724">TSA</tspan><tspan dx="8">2πr(r + h) = CSA + 2πr²</tspan></text>
+  <!-- Cone -->
+  <rect x="24" y="308" width="280" height="216" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="42" y="332" font-size="13" font-weight="700" fill="#A02E4E">4 • RIGHT CIRCULAR CONE</text>
+  <g stroke="#A02E4E" stroke-width="1.5">
+    <path d="M145 350L93 440C93 456 197 456 197 440Z" fill="#F9E9EE"/>
+    <ellipse cx="145" cy="440" rx="52" ry="16" fill="#F9E9EE"/>
+    <path d="M93 440C93 456 197 456 197 440M145 440H197M145 350V440" fill="none" stroke-dasharray="3 2"/>
+    <path d="M211 351V439M206 351H216M206 439H216" stroke="#2C5880" stroke-dasharray="none"/>
+  </g>
+  <text x="151" y="399" font-size="12" fill="#2C5880">h</text><text x="167" y="434" font-size="12" fill="#A02E4E">r</text>
+  <text x="205" y="396" font-size="12" fill="#2C5880">h</text><text x="147" y="376" font-size="12" fill="#8B4724">l<tspan font-size="11.5">slant</tspan></text>
+  <text x="40" y="479" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#A02E4E">CSA</tspan><tspan dx="8">πrl</tspan><tspan dx="18" fill="#5A6560">l = √(r² + h²)</tspan></text>
+  <text x="40" y="502" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#A02E4E">TSA</tspan><tspan dx="8">πr(l + r)</tspan><tspan dx="18" font-weight="700">Volume</tspan><tspan dx="8">⅓πr²h</tspan></text>
+  <!-- Sphere -->
+  <rect x="320" y="308" width="280" height="216" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="338" y="332" font-size="13" font-weight="700" fill="#2C5880">5 • SPHERE</text>
+  <g stroke="#2C5880" stroke-width="1.5">
+    <circle cx="455" cy="403" r="57" fill="#E7F0F8"/>
+    <ellipse cx="455" cy="403" rx="57" ry="18" fill="none"/>
+    <path d="M455 403H509M455 346V403" fill="none" stroke-dasharray="3 2"/>
+    <path d="M526 361Q462 390 526 443" fill="none" stroke="#A9C6DC"/>
+  </g>
+  <circle cx="455" cy="403" r="3" fill="#2C5880"/>
+  <text x="480" y="397" font-size="12" fill="#2C5880">r</text><text x="532" y="376" font-size="11.5" fill="#5A6560">no edges</text>
+  <text x="532" y="396" font-size="11.5" fill="#5A6560">one curved</text><text x="532" y="414" font-size="11.5" fill="#5A6560">surface</text>
+  <rect x="336" y="462" width="248" height="50" rx="6" fill="#E7F0F8"/>
+  <text x="460" y="483" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2C5880">CSA = TSA</tspan><tspan dx="8">4πr²</tspan></text>
+  <text x="460" y="504" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700">Volume</tspan><tspan dx="8">4/3 πr³</tspan><tspan dx="18" fill="#5A6560">Diameter = 2r</tspan></text>
+  <!-- Hemisphere -->
+  <rect x="616" y="308" width="280" height="216" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="634" y="332" font-size="13" font-weight="700" fill="#9A6B1E">6 • SOLID HEMISPHERE</text>
+  <g stroke="#9A6B1E" stroke-width="1.6">
+    <path d="M702 395A58 58 0 0 1 818 395Z" fill="#FAF3E3"/>
+    <ellipse cx="760" cy="395" rx="58" ry="19" fill="#F0E1BE"/>
+    <path d="M760 376V395H786" fill="none" stroke-dasharray="3 2"/>
+  </g>
+  <text x="774" y="391" font-size="12" fill="#9A6B1E">r</text>
+  <text x="852" y="361" text-anchor="middle" font-size="11.5" fill="#5A6560">curved dome</text><text x="852" y="380" text-anchor="middle" font-size="11.5" fill="#5A6560">+ flat circle</text>
+  <text x="852" y="405" text-anchor="middle" font-size="11.5" fill="#5A6560">= complete solid</text>
+  <rect x="632" y="450" width="248" height="62" rx="6" fill="#FAF3E3" stroke="#9A6B1E"/>
+  <text x="651" y="470" font-size="12" fill="#1C2520"><tspan font-weight="700">CSA</tspan><tspan dx="8">2πr²</tspan><tspan dx="20" font-weight="700">Volume</tspan><tspan dx="8">2/3 πr³</tspan></text>
+  <text x="756" y="497" text-anchor="middle" font-size="15" font-weight="700" fill="#A02E4E">TSA = 2πr² + πr² = 3πr² ★</text>
+  <rect x="24" y="540" width="872" height="28" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="559" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">KEY EXAM TAKEAWAY </tspan><tspan dx="8">Cone uses slant l for CSA • solid hemisphere TSA = 3πr², not 2πr².</tspan></text>
+</svg>

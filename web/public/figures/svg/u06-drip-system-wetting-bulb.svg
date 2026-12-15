@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs>
+    <marker id="water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2C5880"/></marker>
+    <style>
+      text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px} text:not([fill]){fill:#1C2520}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{fill:#5A6560;font-size:12px}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.panel{fill:#FFFFFF;stroke:#D6D0C4}
+    </style>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">Complete Drip Irrigation Network &amp; Wetting Bulb Physics</text>
+  <text x="24" y="54" class="subtitle">Filtration, fertigation and pressure control upstream; soil texture governs emitter spacing underground</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+  <text x="24" y="90" class="label" fill="#2C5880">HEAD UNIT TO FIELD  ·  WATER FLOW LEFT → RIGHT</text>
+  <rect x="24" y="103" width="872" height="194" rx="7" class="panel"/>
+  <path d="M101 176H130M208 176H237M340 176H369M489 176H539M647 176H690M767 176H795" stroke="#2C5880" stroke-width="4" marker-end="url(#water)"/>
+  <!-- pump -->
+  <circle cx="73" cy="176" r="27" fill="#E7F0F8" stroke="#2C5880" stroke-width="2"/><path d="M61 174Q69 153 85 159L78 174L94 181Q85 199 65 191Z" fill="#2C5880"/><rect x="49" y="203" width="49" height="8" rx="2" fill="#5A6560"/>
+  <text x="73" y="232" text-anchor="middle" class="label">1 PUMP</text><text x="73" y="249" text-anchor="middle" class="small muted">pressure + flow</text>
+  <!-- hydrocyclone -->
+  <path d="M145 135H193L184 206L169 226L154 206Z" fill="#F7ECE5" stroke="#8B4724" stroke-width="2"/><ellipse cx="169" cy="135" rx="24" ry="7" fill="#F7ECE5" stroke="#8B4724" stroke-width="2"/><path d="M152 155Q183 146 185 164Q184 181 158 178Q148 175 153 166Q160 158 176 162" fill="none" stroke="#8B4724" stroke-width="1.5"/><path d="M166 225H172V235H166Z" fill="#8B4724"/>
+  <text x="169" y="274" text-anchor="middle" class="label">2 HYDROCYCLONE</text><text x="169" y="290" text-anchor="middle" class="small muted">sand separator</text>
+  <!-- filter -->
+  <rect x="259" y="132" width="60" height="83" rx="9" fill="#E9F3EC" stroke="#2E6A3E" stroke-width="2"/><path d="M265 148H313M265 159H313M265 170H313M265 181H313M265 192H313" stroke="#2E6A3E" stroke-width="1.4"/><path d="M279 131V118H299V131" fill="none" stroke="#2E6A3E" stroke-width="2"/>
+  <text x="289" y="232" text-anchor="middle" class="label">3 SCREEN / DISC</text><text x="289" y="249" text-anchor="middle" class="label">FILTER</text><text x="289" y="267" text-anchor="middle" class="small muted">suspended particles</text>
+  <!-- venturi -->
+  <path d="M384 161H465L478 176L465 191H384L397 176Z" fill="#FAF3E3" stroke="#9A6B1E" stroke-width="2"/><path d="M429 161V134H447V161" fill="none" stroke="#9A6B1E" stroke-width="3"/><rect x="421" y="119" width="34" height="20" rx="3" fill="#FAF3E3" stroke="#9A6B1E"/><path d="M432 122V132M444 122V132" stroke="#9A6B1E"/>
+  <text x="432" y="232" text-anchor="middle" class="label">4 VENTURI</text><text x="432" y="249" text-anchor="middle" class="label">FERTIGATION</text><text x="432" y="267" text-anchor="middle" class="small muted">suction injects fertilizer</text>
+  <!-- gauges and main -->
+  <path d="M543 158V137M610 158V137" stroke="#5A6560" stroke-width="2"/><circle cx="543" cy="126" r="17" fill="#FFFFFF" stroke="#5A6560" stroke-width="2"/><circle cx="610" cy="126" r="17" fill="#FFFFFF" stroke="#5A6560" stroke-width="2"/><path d="M543 126L553 117M610 126L602 116" stroke="#A02E4E" stroke-width="2"/><path d="M531 176H647V190H531Z" fill="#E7F0F8" stroke="#2C5880"/>
+  <text x="576" y="220" text-anchor="middle" class="label">PRESSURE GAUGES</text><text x="576" y="239" text-anchor="middle" class="small muted">before + after filter:</text><text x="576" y="256" text-anchor="middle" class="small muted">large drop = clean filter</text><text x="590" y="281" text-anchor="middle" class="label" fill="#2C5880">5 MAINLINE</text>
+  <!-- submain laterals -->
+  <path d="M701 133V253H757V133" fill="none" stroke="#2C5880" stroke-width="4"/><path d="M795 176H818" stroke="#2C5880" stroke-width="4"/><path d="M818 127V262" stroke="#2C5880" stroke-width="5"/><path d="M818 151H875M818 191H875M818 231H875M818 262H875" stroke="#2E6A3E" stroke-width="4"/>
+  <g fill="#1C2520"><circle cx="841" cy="151" r="4"/><circle cx="867" cy="151" r="4"/><circle cx="841" cy="191" r="4"/><circle cx="867" cy="191" r="4"/><circle cx="841" cy="231" r="4"/><circle cx="867" cy="231" r="4"/><circle cx="841" cy="262" r="4"/><circle cx="867" cy="262" r="4"/></g>
+  <text x="730" y="277" text-anchor="middle" class="label" fill="#2C5880">6 SUBMAIN</text><text x="845" y="118" text-anchor="middle" class="small" fill="#2E6A3E" font-weight="700">LDPE LATERALS</text><text x="845" y="282" text-anchor="middle" class="small">7 EMITTERS · 2–8 L h⁻¹</text>
+
+  <text x="24" y="324" class="label" fill="#8B4724">WETTING PATTERN BELOW ONE EMITTER  ·  EQUAL WATER VOLUME, DIFFERENT GEOMETRY</text>
+  <rect x="24" y="337" width="292" height="181" rx="6" class="panel"/><rect x="330" y="337" width="292" height="181" rx="6" class="panel"/><rect x="638" y="337" width="258" height="181" rx="6" class="panel"/>
+  <text x="40" y="359" class="label" fill="#9A6B1E">SANDY SOIL · VERTICAL DOMINANCE</text><text x="346" y="359" class="label" fill="#8B4724">CLAY SOIL · LATERAL DOMINANCE</text>
+  <rect x="40" y="373" width="260" height="95" fill="#FAF3E3"/><rect x="346" y="373" width="260" height="95" fill="#F7ECE5"/>
+  <g stroke="#D6D0C4"><path d="M40 396H300M40 420H300M40 444H300"/><path d="M346 388H606M346 405H606M346 422H606M346 439H606M346 456H606"/></g>
+  <path d="M169 373C145 391 153 407 159 425C163 441 165 452 170 463C175 452 177 441 181 425C187 407 195 391 171 373Z" fill="#E7F0F8" stroke="#2C5880" stroke-width="1.5"/>
+  <path d="M475 373C432 376 404 389 408 410C413 432 445 443 476 445C507 443 539 432 544 410C548 389 520 376 477 373Z" fill="#E7F0F8" stroke="#2C5880" stroke-width="1.5"/>
+  <path d="M40 373H300M346 373H606" stroke="#8B4724" stroke-width="2"/><circle cx="170" cy="373" r="5" fill="#1C2520"/><circle cx="476" cy="373" r="5" fill="#1C2520"/>
+  <path d="M94 373H143M197 373H246" stroke="#9A6B1E" stroke-width="1.5" marker-end="url(#water)"/><text x="170" y="486" text-anchor="middle" class="label" fill="#2C5880">NARROW + DEEP “CARROT”</text><text x="170" y="505" text-anchor="middle" class="small" fill="#9A6B1E">CLOSE EMITTERS · 20–30 cm</text>
+  <path d="M381 373H425M527 373H571" stroke="#8B4724" stroke-width="1.5"/><text x="476" y="486" text-anchor="middle" class="label" fill="#2C5880">WIDE + SHALLOW “ONION”</text><text x="476" y="505" text-anchor="middle" class="small" fill="#8B4724">WIDER EMITTERS · 40–60 cm</text>
+  <text x="654" y="359" class="label" fill="#A02E4E">CLOGGING FIRST AID</text>
+  <rect x="654" y="373" width="226" height="58" rx="5" fill="#FAF3E3"/><text x="666" y="391" class="label" fill="#9A6B1E">ACID · CaCO₃ SCALE</text><text x="666" y="409" class="small muted">Low-pH treatment dissolves</text><text x="666" y="425" class="small muted">carbonates; test compatibility.</text>
+  <rect x="654" y="442" width="226" height="59" rx="5" fill="#E9F3EC"/><text x="666" y="460" class="label" fill="#2E6A3E">CHLORINE · ALGAE</text><text x="666" y="478" class="small muted">Oxidizes biological slime;</text><text x="666" y="494" class="small muted">flush laterals after treatment.</text>
+  <text x="654" y="514" class="small" fill="#A02E4E">Flush ends routinely; never mix concentrates.</text>
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">Filter before fertigating and monitor pressure drop; sandy soils need closer emitters than clay because capillary spread differs.</text>
+</svg>

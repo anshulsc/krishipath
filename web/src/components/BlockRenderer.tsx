@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   AlertTriangle,
+  BookmarkCheck,
   BookmarkPlus,
   Calculator,
   ChevronDown,
@@ -24,6 +25,8 @@ interface BlockRendererProps {
   accentDark: string;
   accentTint: string;
   blurRecallMode?: boolean;
+  highlightFacts?: boolean;
+  showSectionJump?: boolean;
   onLeafClick: (leafId: string) => void;
   onFigureClick: (fig: Extract<Block, { type: 'figure' }>) => void;
   onFigureRefClick?: (unitId: string, figNum: string) => void;
@@ -39,6 +42,8 @@ export function BlockRenderer({
   accentDark,
   accentTint,
   blurRecallMode = false,
+  highlightFacts = true,
+  showSectionJump = true,
   onLeafClick,
   onFigureClick,
   onFigureRefClick,
@@ -49,6 +54,15 @@ export function BlockRenderer({
   const [expandedDeeper, setExpandedDeeper] = useState<Record<number, boolean>>({});
   const [unblurredCells, setUnblurredCells] = useState<Record<string, boolean>>({});
   const [savedNotice, setSavedNotice] = useState<number | null>(null);
+  const [showAllSections, setShowAllSections] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const headings = blocks.flatMap((block, idx) =>
+    block.type === 'heading' ? [{ block, idx }] : []
+  );
+  const figures = blocks.flatMap((block, idx) =>
+    block.type === 'figure' ? [{ block, idx }] : []
+  );
+  const visibleHeadings = showAllSections ? headings : headings.slice(0, 8);
 
   const richOpts: RichTextOptions = {
     hindiMode,
@@ -64,20 +78,91 @@ export function BlockRenderer({
     },
   };
 
+  const jumpTo = (id: string) => {
+    containerRef.current
+      ?.querySelector<HTMLElement>(`#${id}`)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
-    <div className="space-y-4">
+    <div
+      ref={containerRef}
+      className={highlightFacts ? 'highlights-on space-y-4' : 'space-y-4'}
+      data-highlights={highlightFacts ? 'on' : 'off'}
+    >
+      {showSectionJump && headings.length >= 3 && (
+        <nav
+          aria-label="In this lesson"
+          className="bg-[var(--bg-subtle)]/55 border border-[var(--border-subtle)] rounded-md px-4 py-3 mb-6 font-sans-ui"
+        >
+          <div className="flex items-center justify-between gap-3 mb-2.5">
+            <span className="text-[11px] font-bold uppercase tracking-[0.09em] text-[var(--ink-secondary)]">
+              In this lesson
+            </span>
+            {figures.length > 0 && (
+              <a
+                href={`#lesson-fig-${figures[0].idx}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  jumpTo(`lesson-fig-${figures[0].idx}`);
+                }}
+                className="shrink-0 text-[11px] font-mono-code text-[var(--ink-muted)] hover:text-[var(--ink-primary)] underline decoration-dotted underline-offset-4"
+              >
+                {figures.length} diagram{figures.length === 1 ? '' : 's'}
+              </a>
+            )}
+          </div>
+          <div className="grid sm:grid-cols-2 gap-x-5 gap-y-1">
+            {visibleHeadings.map(({ block, idx }, outlineIdx) => {
+              const text = auditMode && block.auditText ? block.auditText : block.text;
+              return (
+                <a
+                  key={idx}
+                  href={`#lesson-sec-${idx}`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    jumpTo(`lesson-sec-${idx}`);
+                  }}
+                  className="flex items-baseline gap-2.5 py-1.5 text-xs leading-5 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                >
+                  <span className="shrink-0 font-mono-code text-[10px] text-[var(--ink-muted)]">
+                    {String(outlineIdx + 1).padStart(2, '0')}
+                  </span>
+                  <span>{renderInline(text, richOpts)}</span>
+                </a>
+              );
+            })}
+          </div>
+          {headings.length > 8 && (
+            <button
+              type="button"
+              onClick={() => setShowAllSections((open) => !open)}
+              aria-expanded={showAllSections}
+              className="mt-2 pt-2 border-t border-[var(--border-subtle)] w-full flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+            >
+              {showAllSections ? 'Show fewer sections' : 'Show all sections'}
+              <ChevronDown className={`w-3.5 h-3.5 ${showAllSections ? 'rotate-180' : ''}`} />
+            </button>
+          )}
+        </nav>
+      )}
       {blocks.map((block, idx) => {
         if (block.type === 'heading') {
           const text = auditMode && block.auditText ? block.auditText : block.text;
           return block.level === 3 ? (
             <h4
               key={idx}
-              className="font-editorial text-[1.22rem] font-bold text-[var(--ink-primary)] mt-8 mb-3 pb-1.5 border-b border-[var(--border-subtle)] leading-snug"
+              id={`lesson-sec-${idx}`}
+              className="scroll-mt-20 font-editorial text-[1.22rem] font-bold text-[var(--ink-primary)] mt-8 mb-3 pb-1.5 border-b border-[var(--border-subtle)] leading-snug"
             >
               {renderInline(text, richOpts)}
             </h4>
           ) : (
-            <h5 key={idx} className="font-sans-ui font-bold text-[0.98rem] text-[var(--ink-primary)] pt-3 tracking-tight">
+            <h5
+              key={idx}
+              id={`lesson-sec-${idx}`}
+              className="scroll-mt-20 font-sans-ui font-bold text-[0.98rem] text-[var(--ink-primary)] pt-3 tracking-tight"
+            >
               {renderInline(text, richOpts)}
             </h5>
           );
@@ -165,22 +250,30 @@ export function BlockRenderer({
         if (block.type === 'figure') {
           const caption = auditMode && block.auditCaption ? block.auditCaption : block.caption;
           const credit = auditMode && block.auditCredit ? block.auditCredit : block.credit;
+          const isSvg = block.url.toLowerCase().endsWith('.svg');
           return (
             <figure
               key={idx}
-              className="my-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden"
+              id={`lesson-fig-${idx}`}
+              className="scroll-mt-20 my-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden"
             >
               <button
                 type="button"
                 onClick={() => onFigureClick(block)}
-                className="relative w-full bg-white p-4 flex items-center justify-center cursor-zoom-in"
+                className={`relative w-full flex items-center justify-center cursor-zoom-in ${
+                  isSvg ? 'bg-[#FCFBF7] p-2 sm:p-3' : 'bg-white p-4'
+                }`}
                 aria-label={`Enlarge Figure ${block.figNum}`}
               >
                 <img
                   src={block.url}
                   alt={caption}
                   loading="lazy"
-                  className="max-h-[420px] w-auto object-contain"
+                  className={
+                    isSvg
+                      ? 'w-full max-w-[820px] h-auto max-h-[540px] object-contain'
+                      : 'max-h-[420px] w-auto object-contain'
+                  }
                 />
                 <span className="absolute top-3 right-3 w-7 h-7 rounded-md border border-[var(--border-subtle)] bg-white text-[#374151] flex items-center justify-center">
                   <Maximize2 className="w-3.5 h-3.5" />
@@ -195,6 +288,11 @@ export function BlockRenderer({
                     >
                       Fig. {block.figNum}
                     </span>
+                    {isSvg && (
+                      <span className="inline-block mr-1.5 px-1.5 py-0.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[9px] font-mono-code font-medium uppercase tracking-wide text-[var(--ink-muted)] align-middle">
+                        Visual Diagram
+                      </span>
+                    )}
                     <span className="text-[var(--ink-primary)]">
                       {renderInline(caption, richOpts)}
                     </span>
@@ -225,6 +323,48 @@ export function BlockRenderer({
 
         if (block.type === 'callout') {
           const content = auditMode && block.auditContent ? block.auditContent : block.content;
+
+          if (block.kind === 'fact') {
+            return (
+              <div
+                key={idx}
+                className="my-4 rounded-md border border-[var(--border-subtle)] border-l-[3px] p-4 sm:px-5"
+                style={{
+                  borderLeftColor: 'var(--fact-border)',
+                  backgroundColor: 'var(--fact-bg)',
+                }}
+              >
+                <div className="flex items-center justify-between gap-3 mb-2 flex-wrap">
+                  <div
+                    className="flex items-center gap-2 text-sm font-semibold"
+                    style={{ color: 'var(--fact-ink)' }}
+                  >
+                    <BookmarkCheck className="w-4 h-4" />
+                    <span>{block.label || 'Key Exam Fact'}</span>
+                  </div>
+                  {onSaveTrapCard && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onSaveTrapCard(block.content, block.leafId);
+                        setSavedNotice(idx);
+                        setTimeout(() => setSavedNotice(null), 1800);
+                      }}
+                      className="flex items-center gap-1.5 text-[11px] font-medium px-2 py-1 rounded-md border border-[var(--fact-border)]/25 bg-[var(--bg-surface)]/70 hover:bg-[var(--bg-surface)] text-[var(--fact-ink)] cursor-pointer"
+                    >
+                      <BookmarkPlus className="w-3.5 h-3.5" />
+                      {savedNotice === idx ? 'Saved' : 'Save to revision cards'}
+                    </button>
+                  )}
+                </div>
+                <RichMarkdown
+                  text={content}
+                  options={richOpts}
+                  className="text-sm leading-7 text-[var(--ink-primary)]"
+                />
+              </div>
+            );
+          }
 
           if (block.kind === 'trap') {
             return (

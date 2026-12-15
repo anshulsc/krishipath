@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Indian agricultural revolutions and pioneers visual grid</title>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">Indian Agricultural Revolutions &amp; Pioneers</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">Colour → commodity → pioneer: build the association in that order</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+  <!-- Green -->
+  <rect x="24" y="82" width="160" height="208" rx="8" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <circle cx="104" cy="137" r="38" fill="#2E6A3E"/>
+  <path d="M104 157V120M104 131Q88 120 85 128Q88 139 104 137M104 142Q120 130 124 138Q120 149 104 149M103 120q-9-13 0-19 9 7 1 19" fill="#E9F3EC" stroke="#E9F3EC" stroke-width="1.5"/>
+  <text x="104" y="193" text-anchor="middle" font-size="15" font-weight="700" fill="#2E6A3E">GREEN</text>
+  <text x="104" y="215" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">FOODGRAINS</text>
+  <text x="104" y="239" text-anchor="middle" font-size="11.5" fill="#1C2520">M.S. Swaminathan</text><text x="104" y="257" text-anchor="middle" font-size="11.5" fill="#1C2520">Norman Borlaug</text>
+  <text x="104" y="278" text-anchor="middle" font-size="11.5" fill="#5A6560">HYV seed revolution</text>
+  <!-- White -->
+  <rect x="200" y="82" width="160" height="208" rx="8" fill="#F1F3F0" stroke="#9EA9A1"/>
+  <circle cx="280" cy="137" r="38" fill="#FFFFFF" stroke="#9EA9A1"/>
+  <path d="M270 113H290L288 159H272ZM273 122H287M275 115V108H285V115" fill="#E7F0F8" stroke="#2C5880" stroke-width="1.6"/>
+  <path d="M276 127q4-7 8 0v15q-4 7-8 0Z" fill="#FFFFFF"/>
+  <text x="280" y="193" text-anchor="middle" font-size="15" font-weight="700" fill="#5A6560">WHITE</text>
+  <text x="280" y="215" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">MILK</text>
+  <text x="280" y="239" text-anchor="middle" font-size="11.5" fill="#1C2520">Verghese Kurien</text>
+  <text x="280" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2C5880">Operation Flood</text><text x="280" y="278" text-anchor="middle" font-size="11.5" fill="#5A6560">dairy cooperatives</text>
+  <!-- Blue -->
+  <rect x="376" y="82" width="160" height="208" rx="8" fill="#E7F0F8" stroke="#2C5880"/>
+  <circle cx="456" cy="137" r="38" fill="#2C5880"/>
+  <path d="M430 138Q451 118 471 138Q450 158 430 138ZM430 138L418 125V151ZM449 134l5-3" fill="#E7F0F8" stroke="#E7F0F8" stroke-width="1.5"/>
+  <circle cx="464" cy="135" r="2" fill="#2C5880"/>
+  <text x="456" y="193" text-anchor="middle" font-size="15" font-weight="700" fill="#2C5880">BLUE</text>
+  <text x="456" y="215" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">FISH</text>
+  <text x="456" y="239" text-anchor="middle" font-size="11.5" fill="#1C2520">Hiralal Chaudhuri</text><text x="456" y="257" text-anchor="middle" font-size="11.5" fill="#1C2520">Arun Krishnan</text>
+  <text x="456" y="278" text-anchor="middle" font-size="11.5" fill="#5A6560">induced fish breeding</text>
+  <!-- Yellow -->
+  <rect x="552" y="82" width="160" height="208" rx="8" fill="#FAF3E3" stroke="#C1A04B"/>
+  <circle cx="632" cy="137" r="38" fill="#D8B94F"/>
+  <circle cx="632" cy="137" r="11" fill="#8B6A28"/>
+  <g stroke="#FAF3E3" stroke-width="7" stroke-linecap="round"><path d="M632 114V103M632 171V160M609 137H598M666 137H655M616 121L608 113M656 161L648 153M616 153L608 161M656 113L648 121"/></g>
+  <text x="632" y="193" text-anchor="middle" font-size="15" font-weight="700" fill="#9A6B1E">YELLOW</text>
+  <text x="632" y="215" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">OILSEEDS</text>
+  <text x="632" y="239" text-anchor="middle" font-size="11.5" fill="#1C2520">Sam Pitroda</text>
+  <text x="632" y="263" text-anchor="middle" font-size="11.5" fill="#5A6560">oilseed production</text><text x="632" y="280" text-anchor="middle" font-size="11.5" fill="#5A6560">mission</text>
+  <!-- Golden -->
+  <rect x="728" y="82" width="160" height="208" rx="8" fill="#FAF3E3" stroke="#B58B35"/>
+  <circle cx="808" cy="137" r="38" fill="#B58B35"/>
+  <path d="M790 132Q785 113 802 114Q809 95 821 110Q838 114 825 130Q826 146 810 143Q795 151 790 132Z" fill="#E9F3EC"/>
+  <path d="M800 115q-2-10 7-13M813 111q5-9 12-9" stroke="#2E6A3E" stroke-width="2" fill="none"/>
+  <path d="M798 151h24l-3 9h-18Z" fill="#FAF3E3" stroke="#FAF3E3"/>
+  <text x="808" y="193" text-anchor="middle" font-size="15" font-weight="700" fill="#9A6B1E">GOLDEN</text>
+  <text x="808" y="215" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">HORTICULTURE / HONEY</text>
+  <text x="808" y="239" text-anchor="middle" font-size="11.5" fill="#1C2520">Nirpakh Tutej</text>
+  <text x="808" y="263" text-anchor="middle" font-size="11.5" fill="#5A6560">fruits, vegetables</text><text x="808" y="280" text-anchor="middle" font-size="11.5" fill="#5A6560">and apiculture</text>
+  <!-- Silver -->
+  <rect x="24" y="302" width="160" height="208" rx="8" fill="#F1F0EB" stroke="#8F938F"/>
+  <circle cx="104" cy="357" r="38" fill="#C7CBC6" stroke="#8F938F"/>
+  <path d="M85 361Q85 335 104 331Q123 335 123 361Q119 376 104 378Q89 376 85 361Z" fill="#FFFFFF" stroke="#8F938F"/>
+  <path d="M93 349q4-6 8 0m3 0h9M101 354l-1 6 6 1m-9 5h13" fill="none" stroke="#8B4724"/>
+  <text x="104" y="413" text-anchor="middle" font-size="15" font-weight="700" fill="#5A6560">SILVER</text>
+  <text x="104" y="435" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">EGGS / POULTRY</text>
+  <text x="104" y="459" text-anchor="middle" font-size="11.5" fill="#1C2520">Indira Gandhi</text>
+  <text x="104" y="483" text-anchor="middle" font-size="11.5" fill="#5A6560">poultry production</text><text x="104" y="500" text-anchor="middle" font-size="11.5" fill="#5A6560">expansion</text>
+  <!-- Red -->
+  <rect x="200" y="302" width="160" height="208" rx="8" fill="#F9E9EE" stroke="#A02E4E"/>
+  <circle cx="280" cy="357" r="38" fill="#A02E4E"/>
+  <circle cx="280" cy="359" r="22" fill="#F7ECE5"/>
+  <path d="M280 337l4 10 11-4-6 9 10 5-12 1 1 11-8-8-8 8 1-11-12-1 10-5-6-9 11 4Z" fill="#2E6A3E"/>
+  <text x="280" y="413" text-anchor="middle" font-size="15" font-weight="700" fill="#A02E4E">RED</text>
+  <text x="280" y="435" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">MEAT / TOMATO</text>
+  <text x="280" y="459" text-anchor="middle" font-size="11.5" fill="#1C2520">Vishal Tewari</text>
+  <text x="280" y="483" text-anchor="middle" font-size="11.5" fill="#5A6560">meat production</text><text x="280" y="500" text-anchor="middle" font-size="11.5" fill="#5A6560">and tomato crop</text>
+  <!-- Brown -->
+  <rect x="376" y="302" width="160" height="208" rx="8" fill="#F2EAE3" stroke="#7B5135"/>
+  <circle cx="456" cy="357" r="38" fill="#7B5135"/>
+  <path d="M447 328H465L464 340Q477 351 469 367L473 378H440L445 367Q435 350 448 340Z" fill="#F7ECE5"/>
+  <path d="M448 346H465M446 363H469" stroke="#7B5135"/>
+  <text x="456" y="413" text-anchor="middle" font-size="15" font-weight="700" fill="#7B5135">BROWN</text>
+  <text x="456" y="435" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">LEATHER / COCOA</text>
+  <text x="456" y="459" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1C2520">FERTILIZER</text>
+  <text x="456" y="486" text-anchor="middle" font-size="11.5" fill="#5A6560">multiple commodity</text><text x="456" y="503" text-anchor="middle" font-size="11.5" fill="#5A6560">associations</text>
+  <!-- Pink -->
+  <rect x="552" y="302" width="160" height="208" rx="8" fill="#F8E7ED" stroke="#B4647D"/>
+  <circle cx="632" cy="357" r="38" fill="#B4647D"/>
+  <path d="M618 343Q621 330 632 337Q643 330 646 343L641 374Q632 387 623 374Z" fill="#F8E7ED"/>
+  <path d="M620 347Q632 354 644 347M621 357Q632 364 643 357M624 367Q632 372 640 367M632 338V332" fill="none" stroke="#B4647D"/>
+  <text x="632" y="413" text-anchor="middle" font-size="15" font-weight="700" fill="#A02E4E">PINK</text>
+  <text x="632" y="435" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">ONION / PRAWNS</text>
+  <text x="632" y="459" text-anchor="middle" font-size="11.5" fill="#1C2520">Durgesh Patel</text>
+  <text x="632" y="486" text-anchor="middle" font-size="11.5" fill="#5A6560">onion production</text><text x="632" y="503" text-anchor="middle" font-size="11.5" fill="#5A6560">and prawn farming</text>
+  <!-- Evergreen -->
+  <rect x="728" y="302" width="160" height="208" rx="8" fill="#E3EFE6" stroke="#225637"/>
+  <circle cx="808" cy="357" r="38" fill="#225637"/>
+  <path d="M808 381V331M808 345L791 333Q787 350 808 353M808 359L825 345Q830 363 808 367M808 375L793 363Q789 378 808 382" fill="#E9F3EC" stroke="#E9F3EC" stroke-width="1.5"/>
+  <path d="M788 387Q808 379 828 387" fill="none" stroke="#E9F3EC"/>
+  <text x="808" y="413" text-anchor="middle" font-size="15" font-weight="700" fill="#225637">EVERGREEN</text>
+  <text x="808" y="435" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">SUSTAINABLE AGRI</text>
+  <text x="808" y="459" text-anchor="middle" font-size="11.5" fill="#1C2520">M.S. Swaminathan</text>
+  <text x="808" y="483" text-anchor="middle" font-size="11.5" fill="#5A6560">productivity with</text><text x="808" y="500" text-anchor="middle" font-size="11.5" fill="#5A6560">ecological balance</text>
+  <rect x="24" y="540" width="872" height="28" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="559" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">KEY EXAM TAKEAWAY </tspan><tspan dx="8">Green = foodgrains • White = milk/Kurien • Blue = fish • Yellow = oilseeds • Evergreen = sustainability.</tspan></text>
+</svg>

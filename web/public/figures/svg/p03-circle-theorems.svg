@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Six core SSC circle theorems visual sheet</title>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">Six Core SSC Circle Theorems</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">Radii, chords and tangents — read the marked arc or right angle before applying a formula</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+  <!-- Central angle -->
+  <rect x="24" y="82" width="280" height="210" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="42" y="106" font-size="12.5" font-weight="700" fill="#2C5880">1 • CENTRAL vs INSCRIBED</text>
+  <g fill="none" stroke-linejoin="round">
+    <circle cx="120" cy="180" r="58" stroke="#1C2520" stroke-width="1.6"/>
+    <path d="M120 180L76 149A58 58 0 0 1 164 149Z" fill="#E7F0F8" stroke="#2C5880" stroke-width="1.5"/>
+    <path d="M76 149L174 205 164 149" fill="none" stroke="#2E6A3E" stroke-width="1.5"/>
+    <path d="M105 169A19 19 0 0 1 135 169" stroke="#A02E4E" stroke-width="2"/>
+    <path d="M150 177A35 35 0 0 1 166 170" stroke="#9A6B1E" stroke-width="2"/>
+    <circle cx="120" cy="180" r="3" fill="#2C5880"/>
+  </g>
+  <g font-size="11.5" fill="#1C2520"><text x="113" y="203" text-anchor="middle">O</text><text x="179" y="213">P</text><text x="60" y="145">A</text><text x="169" y="145">B</text></g>
+  <text x="214" y="146" text-anchor="middle" font-size="11.5" fill="#A02E4E">2θ at O</text>
+  <text x="214" y="169" text-anchor="middle" font-size="11.5" fill="#9A6B1E">θ at P</text>
+  <text x="214" y="199" text-anchor="middle" font-size="11.5" fill="#5A6560">same arc AB</text>
+  <rect x="40" y="249" width="248" height="30" rx="5" fill="#E7F0F8"/>
+  <text x="164" y="269" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2C5880">∠AOB = 2 × ∠APB</text>
+  <!-- Semicircle -->
+  <rect x="320" y="82" width="280" height="210" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="338" y="106" font-size="12.5" font-weight="700" fill="#2E6A3E">2 • ANGLE IN A SEMICIRCLE</text>
+  <circle cx="460" cy="182" r="58" fill="#E9F3EC" stroke="#1C2520" stroke-width="1.6"/>
+  <path d="M402 182H518M402 182L460 134 518 182" fill="#FFFFFF" fill-opacity="0.4" stroke="#2E6A3E" stroke-width="1.7"/>
+  <circle cx="460" cy="182" r="3" fill="#2C5880"/>
+  <path d="M450 143L460 153 470 143" fill="none" stroke="#A02E4E" stroke-width="1.5"/>
+  <text x="460" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#A02E4E">90°</text>
+  <g font-size="11.5" fill="#1C2520"><text x="391" y="200">A</text><text x="522" y="200">B</text><text x="442" y="132">P</text><text x="464" y="197">O</text></g>
+  <text x="460" y="222" text-anchor="middle" font-size="11.5" fill="#5A6560">AB is a diameter; P lies on the circle</text>
+  <rect x="336" y="249" width="248" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="460" y="269" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2E6A3E">Thales: ∠APB = 90°</text>
+  <!-- Same segment -->
+  <rect x="616" y="82" width="280" height="210" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="634" y="106" font-size="12.5" font-weight="700" fill="#8B4724">3 • ANGLES IN SAME SEGMENT</text>
+  <circle cx="756" cy="180" r="58" fill="#F7ECE5" stroke="#1C2520" stroke-width="1.6"/>
+  <path d="M715 209L734 136 799 208M715 209L772 132 799 208" fill="none" stroke="#8B4724" stroke-width="1.5"/>
+  <path d="M715 209Q756 225 799 208" fill="none" stroke="#2C5880" stroke-width="2"/>
+  <path d="M728 150l8-1M733 158l8-1M767 146l8 1M762 154l8 1" stroke="#A02E4E"/>
+  <text x="742" y="160" font-size="12" font-weight="700" fill="#A02E4E">θ</text><text x="783" y="157" font-size="12" font-weight="700" fill="#A02E4E">θ</text>
+  <g font-size="11.5" fill="#1C2520"><text x="699" y="219">A</text><text x="801" y="218">B</text><text x="725" y="130">P</text><text x="766" y="126">Q</text></g>
+  <text x="756" y="241" text-anchor="middle" font-size="11.5" fill="#5A6560">P and Q on the same arc</text>
+  <rect x="632" y="249" width="248" height="30" rx="5" fill="#F7ECE5"/>
+  <text x="756" y="269" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8B4724">∠APB = ∠AQB</text>
+  <!-- Cyclic quadrilateral -->
+  <rect x="24" y="308" width="280" height="216" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="42" y="332" font-size="12.5" font-weight="700" fill="#A02E4E">4 • CYCLIC QUADRILATERAL</text>
+  <circle cx="120" cy="409" r="57" fill="#F9E9EE" stroke="#1C2520" stroke-width="1.6"/>
+  <path d="M74 383L128 355 176 407 106 464Z" fill="#FFFFFF" fill-opacity="0.45" stroke="#A02E4E" stroke-width="1.5"/>
+  <path d="M81 383A13 13 0 0 1 87 393M114 459A15 15 0 0 1 111 445M126 365A14 14 0 0 1 139 364M164 403A15 15 0 0 1 164 417" fill="none" stroke="#2C5880"/>
+  <text x="102" y="400" font-size="12" fill="#2C5880">A</text><text x="145" y="398" font-size="12" fill="#2C5880">B</text><text x="139" y="433" font-size="12" fill="#2C5880">C</text><text x="86" y="437" font-size="12" fill="#2C5880">D</text>
+  <text x="221" y="384" text-anchor="middle" font-size="12.5" font-weight="700" fill="#A02E4E">A + C = 180°</text>
+  <text x="221" y="407" text-anchor="middle" font-size="12.5" font-weight="700" fill="#A02E4E">B + D = 180°</text>
+  <text x="221" y="435" text-anchor="middle" font-size="11.5" fill="#5A6560">Opposite angles</text>
+  <text x="221" y="452" text-anchor="middle" font-size="11.5" fill="#5A6560">are supplementary</text>
+  <rect x="40" y="485" width="248" height="27" rx="5" fill="#F9E9EE"/>
+  <text x="164" y="504" text-anchor="middle" font-size="12" font-weight="700" fill="#A02E4E">All four vertices lie on one circle</text>
+  <!-- Tangents -->
+  <rect x="320" y="308" width="280" height="216" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="338" y="332" font-size="12.5" font-weight="700" fill="#9A6B1E">5 • TANGENT, RADIUS &amp; EXTERNAL POINT</text>
+  <circle cx="402" cy="410" r="46" fill="#FAF3E3" stroke="#1C2520" stroke-width="1.6"/>
+  <path d="M402 410L424 370M402 410L424 450M402 410H498" stroke="#2C5880" stroke-width="1.5"/>
+  <path d="M424 370L498 410L424 450" fill="none" stroke="#9A6B1E" stroke-width="1.8"/>
+  <path d="M416 375L422 381 428 375M417 445L423 439 429 445" fill="none" stroke="#A02E4E" stroke-width="1.4"/>
+  <circle cx="402" cy="410" r="3" fill="#2C5880"/><circle cx="498" cy="410" r="4" fill="#9A6B1E"/>
+  <g font-size="11.5" fill="#1C2520"><text x="384" y="402">O</text><text x="416" y="364">A</text><text x="416" y="465">B</text><text x="507" y="415">P</text></g>
+  <text x="525" y="380" text-anchor="middle" font-size="11.5" fill="#2C5880">OA ⟂ PA</text>
+  <rect x="336" y="485" width="248" height="27" rx="5" fill="#FAF3E3"/>
+  <text x="460" y="504" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9A6B1E">PA = PB • OP bisects ∠APB</text>
+  <!-- Chords and secant -->
+  <rect x="616" y="308" width="280" height="216" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="634" y="332" font-size="12.5" font-weight="700" fill="#2E6A3E">6 • INTERSECTING CHORDS + SECANT</text>
+  <circle cx="699" cy="410" r="45" fill="#E9F3EC" stroke="#1C2520" stroke-width="1.5"/>
+  <path d="M665 382L738 432M668 439L730 378" stroke="#2E6A3E" stroke-width="1.4"/>
+  <circle cx="701" cy="409" r="3" fill="#2E6A3E"/>
+  <text x="654" y="377" font-size="11.5">A</text><text x="740" y="442" font-size="11.5">B</text><text x="654" y="451" font-size="11.5">D</text><text x="730" y="371" font-size="11.5">C</text><text x="704" y="403" font-size="11.5">P</text>
+  <text x="699" y="474" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6A3E">PA · PB = PC · PD</text>
+  <circle cx="820" cy="415" r="30" fill="#F7ECE5" stroke="#1C2520" stroke-width="1.4"/>
+  <path d="M775 460L850 385" fill="none" stroke="#8B4724" stroke-width="1.4"/>
+  <path d="M775 460L829 444" fill="none" stroke="#2E6A3E" stroke-width="1.8"/>
+  <circle cx="829" cy="444" r="2.5" fill="#A02E4E"/>
+  <g font-size="11.5"><text x="765" y="472">P</text><text x="834" y="454">T</text><text x="789" y="449">A</text><text x="847" y="392">B</text></g>
+  <text x="822" y="496" text-anchor="middle" font-size="12" font-weight="700" fill="#8B4724">PT² = PA · PB</text>
+  <rect x="24" y="540" width="872" height="28" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="559" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">KEY EXAM TAKEAWAY </tspan><tspan dx="8">Centre angle = 2θ • diameter → 90° • tangent ⟂ radius • chord products stay equal.</tspan></text>
+</svg>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Indus Valley Civilization: key sites, rivers and archaeological finds</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#2C5880"/></marker>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0 H0 V38" fill="none" stroke="#E4DFD3" stroke-width="0.6"/></pattern>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">Indus Valley Civilization • Key Sites &amp; River Matrix</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">Schematic north-to-south geography paired with the seven highest-yield exam associations</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+
+  <rect x="24" y="84" width="577" height="420" rx="9" fill="#FAF3E3" stroke="#D6D0C4"/>
+  <rect x="25" y="85" width="575" height="418" rx="8" fill="url(#grid)"/>
+  <path d="M60 115 L111 92 L179 108 L240 94 L321 111 L390 94 L470 111 L558 90 L584 128 L550 180 L568 225 L522 260 L550 304 L509 355 L532 407 L471 481 L386 471 L338 488 L275 461 L213 480 L160 444 L107 421 L87 366 L47 318 L61 264 L40 213 L65 174 Z" fill="#FFFFFF" fill-opacity="0.65" stroke="#D9CBAE"/>
+  <text x="47" y="111" font-size="13" font-weight="700" fill="#1C2520">SCHEMATIC SITE MAP</text>
+  <text x="47" y="130" font-size="11.5" fill="#5A6560">Position is approximate • rivers are illustrative</text>
+  <g transform="translate(557 105)"><path d="M0 32 V0" stroke="#1C2520" stroke-width="1.5" marker-end="url(#arrow)"/><text x="0" y="-5" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">N</text></g>
+
+  <!-- Rivers -->
+  <path d="M181 135 C167 178 189 203 161 244 S164 317 142 364 S156 431 131 475" fill="none" stroke="#2C5880" stroke-width="5" stroke-linecap="round"/>
+  <path d="M310 132 C291 164 299 206 257 230 S206 265 166 284" fill="none" stroke="#2C5880" stroke-width="3"/>
+  <path d="M413 132 C385 169 395 211 357 255 S350 324 321 353" fill="none" stroke="#2C5880" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M485 375 C461 395 477 423 446 454" fill="none" stroke="#2C5880" stroke-width="3"/>
+  <g font-size="11.5" font-weight="700" fill="#2C5880">
+    <text x="120" y="359" transform="rotate(-79 120 359)">INDUS</text>
+    <text x="274" y="212" transform="rotate(-35 274 212)">RAVI</text>
+    <text x="374" y="252" transform="rotate(-65 374 252)">GHAGGAR</text>
+    <text x="462" y="441" transform="rotate(-55 462 441)">BHOGAVA</text>
+  </g>
+  <path d="M127 473 L137 466 L145 478" fill="#E7F0F8"/>
+  <text x="79" y="491" font-size="11.5" fill="#2C5880">Arabian Sea</text>
+
+  <!-- Site markers and labels -->
+  <g>
+    <circle cx="306" cy="169" r="7" fill="#A02E4E" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="190" y="147" width="108" height="37" rx="5" fill="#F9E9EE" stroke="#A02E4E"/>
+    <text x="244" y="163" text-anchor="middle" font-size="12" font-weight="700" fill="#A02E4E">HARAPPA</text><text x="244" y="178" text-anchor="middle" font-size="11.5" fill="#1C2520">Ravi • granaries</text>
+
+    <circle cx="150" cy="283" r="7" fill="#2C5880" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="42" y="270" width="96" height="50" rx="5" fill="#E7F0F8" stroke="#2C5880"/>
+    <text x="90" y="287" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2C5880">MOHENJO-DARO</text><text x="90" y="303" text-anchor="middle" font-size="11.5" fill="#1C2520">Indus • Great Bath</text><text x="90" y="316" text-anchor="middle" font-size="11.5" fill="#1C2520">Dancing Girl</text>
+
+    <circle cx="399" cy="158" r="7" fill="#9A6B1E" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M405 157 L433 151" stroke="#9A6B1E"/>
+    <rect x="431" y="132" width="135" height="38" rx="5" fill="#FAF3E3" stroke="#9A6B1E"/>
+    <text x="498" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#9A6B1E">KALIBANGAN</text><text x="498" y="164" text-anchor="middle" font-size="11.5" fill="#1C2520">Ghaggar • ploughed field</text>
+
+    <circle cx="488" cy="207" r="7" fill="#2E6A3E" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="415" y="216" width="151" height="35" rx="5" fill="#E9F3EC" stroke="#2E6A3E"/>
+    <text x="490" y="231" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6A3E">RAKHIGARHI</text><text x="490" y="245" text-anchor="middle" font-size="11.5" fill="#1C2520">largest site in India</text>
+
+    <circle cx="423" cy="257" r="7" fill="#8B4724" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M426 264 L441 278" stroke="#8B4724"/>
+    <rect x="407" y="277" width="154" height="35" rx="5" fill="#F7ECE5" stroke="#8B4724"/>
+    <text x="484" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="#8B4724">BANAWALI</text><text x="484" y="306" text-anchor="middle" font-size="11.5" fill="#1C2520">barley evidence</text>
+
+    <circle cx="341" cy="378" r="7" fill="#A02E4E" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="188" y="360" width="140" height="53" rx="5" fill="#F9E9EE" stroke="#A02E4E"/>
+    <text x="258" y="377" text-anchor="middle" font-size="12" font-weight="700" fill="#A02E4E">DHOLAVIRA</text><text x="258" y="392" text-anchor="middle" font-size="11.5" fill="#1C2520">3-tier town • reservoirs</text><text x="258" y="406" text-anchor="middle" font-size="11.5" fill="#1C2520">UNESCO's 40th for India</text>
+
+    <circle cx="455" cy="427" r="7" fill="#2E6A3E" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="466" y="413" width="109" height="50" rx="5" fill="#E9F3EC" stroke="#2E6A3E"/>
+    <text x="520" y="430" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6A3E">LOTHAL</text><text x="520" y="445" text-anchor="middle" font-size="11.5" fill="#1C2520">Bhogava • dockyard</text><text x="520" y="458" text-anchor="middle" font-size="11.5" fill="#1C2520">bead factory</text>
+  </g>
+
+  <rect x="617" y="84" width="279" height="420" rx="9" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <rect x="617" y="84" width="279" height="43" rx="9" fill="#1C2520"/>
+  <text x="756" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">SITE → RIVER / FEATURE → EXAM HOOK</text>
+  <g font-size="11.5">
+    <rect x="629" y="139" width="255" height="43" rx="5" fill="#F9E9EE"/><text x="641" y="157" font-size="12" font-weight="700" fill="#A02E4E">Harappa</text><text x="641" y="174" fill="#1C2520">Ravi → Granaries</text>
+    <rect x="629" y="189" width="255" height="54" rx="5" fill="#E7F0F8"/><text x="641" y="207" font-size="12" font-weight="700" fill="#2C5880">Mohenjo-daro</text><text x="641" y="224" fill="#1C2520">Indus → Great Bath + Dancing Girl</text><text x="641" y="237" fill="#5A6560">Bronze figure; Sindh, Pakistan</text>
+    <rect x="629" y="250" width="255" height="43" rx="5" fill="#FAF3E3"/><text x="641" y="268" font-size="12" font-weight="700" fill="#9A6B1E">Kalibangan</text><text x="641" y="285" fill="#1C2520">Ghaggar → Ploughed field + fire altars</text>
+    <rect x="629" y="300" width="255" height="43" rx="5" fill="#E9F3EC"/><text x="641" y="318" font-size="12" font-weight="700" fill="#2E6A3E">Rakhigarhi</text><text x="641" y="335" fill="#1C2520">Haryana → Largest IVC site in India</text>
+    <rect x="629" y="350" width="255" height="37" rx="5" fill="#F7ECE5"/><text x="641" y="367" font-size="12" font-weight="700" fill="#8B4724">Banawali</text><text x="641" y="381" fill="#1C2520">Ghaggar belt → Barley</text>
+    <rect x="629" y="394" width="255" height="51" rx="5" fill="#F9E9EE"/><text x="641" y="412" font-size="12" font-weight="700" fill="#A02E4E">Dholavira</text><text x="641" y="428" fill="#1C2520">3-tier town + water reservoirs</text><text x="641" y="441" fill="#5A6560">India's 40th UNESCO site (2021)</text>
+    <rect x="629" y="452" width="255" height="40" rx="5" fill="#E9F3EC"/><text x="641" y="469" font-size="12" font-weight="700" fill="#2E6A3E">Lothal</text><text x="641" y="485" fill="#1C2520">Bhogava → Dockyard + bead factory</text>
+  </g>
+
+  <rect x="24" y="525" width="872" height="39" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="541" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6A3E">MEMORY ANCHORS</text>
+  <text x="460" y="557" text-anchor="middle" font-size="11.5" fill="#1C2520">Bath = Mohenjo-daro • Dock = Lothal • Plough = Kalibangan • Water reservoirs = Dholavira</text>
+</svg>

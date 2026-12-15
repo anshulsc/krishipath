@@ -14,6 +14,7 @@ import {
   EyeOff,
   Flag,
   Globe,
+  Highlighter,
   Menu,
   Mic,
   Pencil,
@@ -83,6 +84,10 @@ export function SyllabusWorkbench() {
   const [pictureQuizMode, setPictureQuizMode] = useState(false);
   const [revealedPics, setRevealedPics] = useState<Record<string, boolean>>({});
   const [blurRecall, setBlurRecall] = useState(false);
+  const [highlightFacts, setHighlightFacts] = useState<boolean>(() => {
+    const stored = localStorage.getItem('krishipath_highlights');
+    return stored === null ? true : stored === 'true';
+  });
 
   const [practiceFilter, setPracticeFilter] = useState<'all' | 'practice' | 'pyq' | 'unattempted'>('all');
   const [aiExtraMcqs, setAiExtraMcqs] = useState<QuestionItem[]>([]);
@@ -107,6 +112,10 @@ export function SyllabusWorkbench() {
     setReadProgress(0);
     readerRef.current?.scrollTo({ top: 0 });
   }, [selectedLeafId, selectedUnitId, subTab]);
+
+  useEffect(() => {
+    localStorage.setItem('krishipath_highlights', String(highlightFacts));
+  }, [highlightFacts]);
 
   useEffect(() => {
     setRailBook(selectedBook);
@@ -558,8 +567,24 @@ export function SyllabusWorkbench() {
             })}
           </div>
 
-          {/* Right: ONLY 2 Calm Actions — Download PDF + Display Options Popover */}
+          {/* Right: Reading controls, PDF export, and display options */}
           <div className="flex items-center gap-1.5 shrink-0">
+            {subTab === 'notes' && (
+              <button
+                type="button"
+                onClick={() => setHighlightFacts((enabled) => !enabled)}
+                aria-pressed={highlightFacts}
+                title={highlightFacts ? 'Hide main-fact highlights' : 'Highlight main facts'}
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${
+                  highlightFacts
+                    ? 'border-[var(--fact-border)]/25 bg-[var(--fact-bg)] text-[var(--fact-ink)]'
+                    : 'border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]'
+                }`}
+              >
+                <Highlighter className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Highlights</span>
+              </button>
+            )}
             <button
               type="button"
               disabled={!chapter}
@@ -830,6 +855,7 @@ export function SyllabusWorkbench() {
                         auditMode={settings.auditMode}
                         hindiMode={settings.hindiMode}
                         foldDeeper={settings.foldDeeper}
+                        highlightFacts={highlightFacts}
                         accentDark={accentDark}
                         accentTint={accentTint}
                         onLeafClick={(lid) => navigateToLeaf(lid, { subTab: 'notes' })}
@@ -1283,6 +1309,7 @@ export function SyllabusWorkbench() {
                                 auditMode={settings.auditMode}
                                 hindiMode={settings.hindiMode}
                                 foldDeeper={settings.foldDeeper}
+                                highlightFacts={highlightFacts}
                                 accentDark={accentDark}
                                 accentTint={accentTint}
                                 onLeafClick={(lid) => navigateToLeaf(lid, { subTab: 'notes' })}
@@ -1426,6 +1453,7 @@ export function SyllabusWorkbench() {
                     auditMode={settings.auditMode}
                     hindiMode={settings.hindiMode}
                     foldDeeper={false}
+                    showSectionJump={false}
                     accentDark={accentDark}
                     accentTint={accentTint}
                     blurRecallMode={blurRecall}
@@ -1448,6 +1476,7 @@ export function SyllabusWorkbench() {
                       auditMode={settings.auditMode}
                       hindiMode={settings.hindiMode}
                       foldDeeper={false}
+                      showSectionJump={false}
                       accentDark={accentDark}
                       accentTint={accentTint}
                       onLeafClick={(lid) => navigateToLeaf(lid)}
@@ -1471,6 +1500,7 @@ export function SyllabusWorkbench() {
                         auditMode={settings.auditMode}
                         hindiMode={settings.hindiMode}
                         foldDeeper={false}
+                        showSectionJump={false}
                         accentDark={accentDark}
                         accentTint={accentTint}
                         onLeafClick={(lid) => navigateToLeaf(lid)}
@@ -1660,6 +1690,7 @@ export function SyllabusWorkbench() {
                         auditMode={settings.auditMode}
                         hindiMode={settings.hindiMode}
                         foldDeeper={false}
+                        showSectionJump={false}
                         accentDark={accentDark}
                         accentTint={accentTint}
                         blurRecallMode={blurRecall}

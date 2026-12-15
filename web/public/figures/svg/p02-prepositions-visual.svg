@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Visual guide to spatial and time prepositions</title>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5A6560"/></marker>
+    <marker id="arrow-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3.5 L0,7 Z" fill="#2C5880"/></marker>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">Prepositions, Visualised • Space, Movement &amp; Time</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">See the relationship first; then attach the word to that mental picture</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+
+  <!-- in / on / at -->
+  <rect x="24" y="82" width="503" height="208" rx="9" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="42" y="106" font-size="13" font-weight="700" fill="#2E6A3E">POSITION • in / on / at</text>
+  <g>
+    <rect x="40" y="120" width="146" height="152" rx="7" fill="#E9F3EC"/>
+    <rect x="76" y="152" width="74" height="57" fill="#FFFFFF" stroke="#2E6A3E" stroke-width="2"/>
+    <path d="M76 152 L95 137 H169 L150 152 M150 152 L169 137 V191 L150 209" fill="#F5F8F5" stroke="#2E6A3E" stroke-width="1.5"/>
+    <circle cx="114" cy="179" r="12" fill="#A02E4E"/>
+    <text x="113" y="231" text-anchor="middle" font-size="17" font-weight="700" fill="#2E6A3E">in</text><text x="113" y="250" text-anchor="middle" font-size="11.5" fill="#1C2520">inside / enclosed</text><text x="113" y="266" text-anchor="middle" font-size="11.5" fill="#5A6560">in a room</text>
+
+    <rect x="202" y="120" width="146" height="152" rx="7" fill="#E7F0F8"/>
+    <line x1="224" y1="192" x2="326" y2="192" stroke="#2C5880" stroke-width="3"/>
+    <circle cx="275" cy="176" r="16" fill="#A02E4E"/>
+    <text x="275" y="231" text-anchor="middle" font-size="17" font-weight="700" fill="#2C5880">on</text><text x="275" y="250" text-anchor="middle" font-size="11.5" fill="#1C2520">touching a surface</text><text x="275" y="266" text-anchor="middle" font-size="11.5" fill="#5A6560">on the table</text>
+
+    <rect x="364" y="120" width="147" height="152" rx="7" fill="#F7ECE5"/>
+    <path d="M388 203 V153 H485 V203" fill="none" stroke="#8B4724" stroke-width="2"/>
+    <circle cx="436" cy="191" r="6" fill="#A02E4E"/><path d="M449 178 L481 148" stroke="#A02E4E" stroke-width="1.5"/><text x="480" y="143" text-anchor="end" font-size="11.5" fill="#A02E4E">point</text>
+    <text x="437" y="231" text-anchor="middle" font-size="17" font-weight="700" fill="#8B4724">at</text><text x="437" y="250" text-anchor="middle" font-size="11.5" fill="#1C2520">a specific point</text><text x="437" y="266" text-anchor="middle" font-size="11.5" fill="#5A6560">at the gate</text>
+  </g>
+
+  <!-- Time pyramid -->
+  <rect x="543" y="82" width="353" height="208" rx="9" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="561" y="106" font-size="13" font-weight="700" fill="#9A6B1E">TIME PYRAMID • broad → exact</text>
+  <path d="M686 122 L646 162 H726 Z" fill="#F7ECE5" stroke="#8B4724"/>
+  <path d="M638 173 H734 L774 213 H598 Z" fill="#FAF3E3" stroke="#9A6B1E"/>
+  <path d="M590 224 H782 L822 264 H550 Z" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="686" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#8B4724">at</text>
+  <text x="686" y="186" text-anchor="middle" font-size="14" font-weight="700" fill="#9A6B1E">on</text><text x="686" y="204" text-anchor="middle" font-size="11.5" fill="#1C2520">day / date</text>
+  <text x="686" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#2E6A3E">in</text><text x="686" y="257" text-anchor="middle" font-size="11.5" fill="#1C2520">year / month</text>
+  <text x="814" y="148" text-anchor="end" font-size="11.5" fill="#5A6560">at 6 pm</text>
+  <text x="832" y="189" text-anchor="end" font-size="11.5" fill="#5A6560">on Monday</text>
+  <text x="832" y="243" text-anchor="end" font-size="11.5" fill="#5A6560">in 2026</text>
+
+  <!-- Vertical relations -->
+  <rect x="24" y="307" width="271" height="133" rx="9" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="42" y="331" font-size="13" font-weight="700" fill="#2C5880">VERTICAL RELATIONSHIPS</text>
+  <line x1="63" y1="383" x2="256" y2="383" stroke="#8B4724" stroke-width="2"/>
+  <circle cx="91" cy="352" r="10" fill="#A02E4E"/><path d="M76 344 Q91 334 106 344" fill="none" stroke="#A02E4E"/>
+  <text x="91" y="374" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A02E4E">over</text>
+  <circle cx="146" cy="347" r="10" fill="#2C5880"/>
+  <text x="146" y="374" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2C5880">above</text>
+  <circle cx="196" cy="401" r="10" fill="#2E6A3E"/><path d="M181 411 Q196 420 211 411" fill="none" stroke="#2E6A3E"/>
+  <text x="196" y="431" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2E6A3E">under</text>
+  <circle cx="250" cy="406" r="10" fill="#9A6B1E"/>
+  <text x="250" y="431" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9A6B1E">below</text>
+  <text x="91" y="421" text-anchor="middle" font-size="11.5" fill="#5A6560">covering</text><text x="146" y="421" text-anchor="middle" font-size="11.5" fill="#5A6560">higher</text>
+  <text x="196" y="394" text-anchor="middle" font-size="11.5" fill="#5A6560">contact</text><text x="250" y="394" text-anchor="middle" font-size="11.5" fill="#5A6560">lower</text>
+
+  <!-- Movement -->
+  <rect x="310" y="307" width="355" height="133" rx="9" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="328" y="331" font-size="13" font-weight="700" fill="#8B4724">MOVEMENT &amp; DIRECTION</text>
+  <g text-anchor="middle" font-size="11.5">
+    <text x="358" y="358" font-size="13" font-weight="700" fill="#2E6A3E">into</text><rect x="338" y="375" width="40" height="33" fill="#E9F3EC" stroke="#2E6A3E"/><path d="M318 391 H353" stroke="#2E6A3E" stroke-width="2" marker-end="url(#arrow)"/><text x="358" y="426" fill="#5A6560">entry</text>
+    <text x="443" y="358" font-size="13" font-weight="700" fill="#A02E4E">out of</text><rect x="423" y="375" width="40" height="33" fill="#F9E9EE" stroke="#A02E4E"/><path d="M442 391 H477" stroke="#A02E4E" stroke-width="2" marker-end="url(#arrow)"/><text x="443" y="426" fill="#5A6560">exit</text>
+    <rect x="520" y="372" width="46" height="46" rx="23" fill="#E7F0F8" stroke="#2C5880"/><text x="543" y="356" font-size="13" font-weight="700" fill="#2C5880">through</text><path d="M518 395 H568" stroke="#2C5880" stroke-width="2" marker-end="url(#arrow-blue)"/><text x="543" y="426" fill="#5A6560">inside passage</text>
+    <path d="M598 380 H647 M598 410 H647" stroke="#9A6B1E" stroke-width="2"/><text x="623" y="356" font-size="13" font-weight="700" fill="#9A6B1E">across</text><path d="M601 416 L645 374" stroke="#9A6B1E" stroke-width="2" marker-end="url(#arrow)"/><text x="623" y="426" fill="#5A6560">side to side</text>
+  </g>
+
+  <!-- Between and among -->
+  <rect x="680" y="307" width="216" height="133" rx="9" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="698" y="331" font-size="13" font-weight="700" fill="#A02E4E">NUMBER OF ITEMS</text>
+  <g fill="#2C5880"><circle cx="709" cy="371" r="10"/><circle cx="786" cy="371" r="10"/><circle cx="747" cy="371" r="11" fill="#A02E4E"/></g>
+  <text x="747" y="399" text-anchor="middle" font-size="13" font-weight="700" fill="#A02E4E">between (2)</text>
+  <g fill="#2E6A3E"><circle cx="707" cy="420" r="5"/><circle cx="722" cy="415" r="5"/><circle cx="738" cy="421" r="5"/><circle cx="757" cy="417" r="5"/><circle cx="776" cy="422" r="5"/></g>
+  <text x="828" y="425" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6A3E">among (3+)</text>
+
+  <!-- Since and for -->
+  <rect x="24" y="456" width="872" height="54" rx="9" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="43" y="480" font-size="13" font-weight="700" fill="#A02E4E">since</text><text x="43" y="497" font-size="11.5" fill="#5A6560">starting point</text>
+  <line x1="159" y1="483" x2="380" y2="483" stroke="#A02E4E" stroke-width="4"/><circle cx="159" cy="483" r="7" fill="#A02E4E"/><path d="M380 483 L391 483" stroke="#A02E4E" marker-end="url(#arrow)"/>
+  <text x="159" y="474" text-anchor="middle" font-size="11.5" fill="#1C2520">Monday / 2020</text><text x="278" y="501" text-anchor="middle" font-size="11.5" fill="#5A6560">since Monday = from then until now</text>
+  <line x1="459" y1="462" x2="459" y2="504" stroke="#E4DFD3"/>
+  <text x="486" y="480" font-size="13" font-weight="700" fill="#2C5880">for</text><text x="486" y="497" font-size="11.5" fill="#5A6560">duration</text>
+  <line x1="579" y1="483" x2="755" y2="483" stroke="#2C5880" stroke-width="8" stroke-linecap="round"/><path d="M579 474 V492 M755 474 V492" stroke="#2C5880"/><text x="667" y="474" text-anchor="middle" font-size="11.5" fill="#1C2520">two years / three hours</text><text x="775" y="488" font-size="11.5" fill="#5A6560">for two years</text>
+
+  <rect x="24" y="528" width="872" height="36" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="551" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">EXAM LOCK </tspan><tspan dx="8">in = months / years • on = days / dates • at = clock time • since = point • for = duration</tspan></text>
+</svg>

@@ -139,7 +139,7 @@ export type Block =
     }
   | {
       type: 'callout';
-      kind: 'trap' | 'worked' | 'memo' | 'note' | 'deeper';
+      kind: 'trap' | 'worked' | 'memo' | 'note' | 'deeper' | 'fact';
       label: string;
       title?: string | null;
       content: string;

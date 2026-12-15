@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs>
+    <marker id="waterArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2C5880"/></marker>
+    <style>
+      text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px} text:not([fill]){fill:#1C2520}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{fill:#5A6560;font-size:12px}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.panel{fill:#FFFFFF;stroke:#D6D0C4}
+    </style>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">Clay Mineral Crystal Lattices &amp; Soil Moisture Tension Scale</text>
+  <text x="24" y="54" class="subtitle">Layer bonding controls expansion and exchange capacity; tension controls plant water availability</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+  <text x="24" y="92" class="label" fill="#8B4724">SILICATE CLAY ARCHITECTURE  ·  CEC IN cmol(p⁺) kg⁻¹</text>
+  <rect x="24" y="105" width="548" height="415" rx="7" class="panel"/>
+  <line x1="207" y1="119" x2="207" y2="457" stroke="#E4DFD3"/><line x1="389" y1="119" x2="389" y2="457" stroke="#E4DFD3"/>
+  <text x="40" y="133" class="label">1:1 · KAOLINITE</text><text x="223" y="133" class="label">2:1 · ILLITE</text><text x="405" y="133" class="label">2:1 · MONTMORILLONITE</text>
+  <!-- kaolinite -->
+  <g stroke="#2C5880" fill="#E7F0F8"><path d="M49 178L76 151L103 178L130 151L157 178L184 151" fill="none" stroke-width="3"/><path d="M49 178H184L169 194H64Z" stroke-width="1.2"/></g>
+  <text x="50" y="214" class="small" fill="#2C5880">Si tetrahedral sheet</text>
+  <path d="M59 235H174L183 257H50Z" fill="#F7ECE5" stroke="#8B4724"/><path d="M50 257H183" stroke="#8B4724" stroke-width="3"/>
+  <text x="50" y="278" class="small" fill="#8B4724">Al octahedral sheet</text>
+  <path d="M49 316L76 289L103 316L130 289L157 316L184 289" fill="none" stroke="#2C5880" stroke-width="3"/><path d="M49 316H184L169 332H64Z" fill="#E7F0F8" stroke="#2C5880"/>
+  <g stroke="#A02E4E" stroke-width="1.5" stroke-dasharray="3 3"><line x1="77" y1="262" x2="77" y2="287"/><line x1="116" y1="262" x2="116" y2="287"/><line x1="155" y1="262" x2="155" y2="287"/></g>
+  <text x="54" y="354" class="small" fill="#A02E4E">fixed H-bonds</text><text x="51" y="372" class="small muted">tight, non-expanding</text>
+  <rect x="40" y="388" width="151" height="43" rx="5" fill="#E9F3EC"/><text x="115" y="406" text-anchor="middle" class="small" fill="#2E6A3E">LOW SHRINK–SWELL</text><text x="115" y="423" text-anchor="middle" class="label" fill="#2E6A3E">CEC 3–15</text>
+  <text x="40" y="455" class="small muted">One Si + one Al sheet;</text><text x="40" y="472" class="small muted">little isomorphic substitution.</text><text x="40" y="497" class="small" fill="#8B4724">Low plasticity · stable aggregates</text>
+  <!-- illite -->
+  <g fill="#E7F0F8" stroke="#2C5880" stroke-width="1.2"><path d="M232 174H370L355 190H247Z"/><path d="M232 309H370L355 325H247Z"/></g>
+  <g fill="none" stroke="#2C5880" stroke-width="3"><path d="M231 174L258 147L285 174L312 147L339 174L366 147"/><path d="M231 325L258 352L285 325L312 352L339 325L366 352"/></g>
+  <g fill="#F7ECE5" stroke="#8B4724"><path d="M239 206H363L371 226H231Z"/><path d="M239 277H363L371 297H231Z"/></g>
+  <g class="small"><text x="235" y="202" fill="#2C5880">Si</text><text x="281" y="223" fill="#8B4724">Al</text><text x="340" y="202" fill="#2C5880">Si</text><text x="235" y="273" fill="#2C5880">Si</text><text x="281" y="294" fill="#8B4724">Al</text><text x="340" y="273" fill="#2C5880">Si</text></g>
+  <g fill="#9A6B1E" stroke="#FFFFFF"><circle cx="259" cy="251" r="14"/><circle cx="302" cy="251" r="14"/><circle cx="345" cy="251" r="14"/></g><g class="small" text-anchor="middle" fill="#FFFFFF" font-weight="700"><text x="259" y="255" fill="#FFFFFF">K⁺</text><text x="302" y="255" fill="#FFFFFF">K⁺</text><text x="345" y="255" fill="#FFFFFF">K⁺</text></g>
+  <text x="237" y="372" class="small" fill="#9A6B1E">K⁺ locks interlayers</text><rect x="223" y="388" width="151" height="43" rx="5" fill="#FAF3E3"/><text x="298" y="406" text-anchor="middle" class="small" fill="#9A6B1E">NON-EXPANDING</text><text x="298" y="423" text-anchor="middle" class="label" fill="#9A6B1E">CEC 15–40</text>
+  <text x="223" y="455" class="small muted">Two Si sheets flank Al;</text><text x="223" y="472" class="small muted">K⁺ bridges adjacent units.</text><text x="223" y="497" class="small" fill="#8B4724">Moderate CEC · K reservoir</text>
+  <!-- montmorillonite -->
+  <g fill="#E7F0F8" stroke="#2C5880" stroke-width="1.2"><path d="M414 169H552L537 185H429Z"/><path d="M414 341H552L537 357H429Z"/></g>
+  <g fill="none" stroke="#2C5880" stroke-width="3"><path d="M413 169L440 142L467 169L494 142L521 169L548 142"/><path d="M413 357L440 384L467 357L494 384L521 357L548 384"/></g>
+  <g fill="#F7ECE5" stroke="#8B4724"><path d="M421 200H545L553 220H413Z"/><path d="M421 310H545L553 330H413Z"/></g>
+  <g class="small"><text x="417" y="197" fill="#2C5880">Si</text><text x="477" y="217" fill="#8B4724">Al</text><text x="534" y="197" fill="#2C5880">Si</text><text x="417" y="307" fill="#2C5880">Si</text><text x="477" y="327" fill="#8B4724">Al</text><text x="534" y="307" fill="#2C5880">Si</text></g>
+  <g fill="#E7F0F8" stroke="#2C5880" stroke-width="1.5"><ellipse cx="446" cy="244" rx="20" ry="12"/><ellipse cx="514" cy="244" rx="20" ry="12"/><ellipse cx="446" cy="281" rx="20" ry="12"/><ellipse cx="514" cy="281" rx="20" ry="12"/></g><g class="small" text-anchor="middle" fill="#2C5880"><text x="446" y="248" fill="#2C5880">H₂O</text><text x="514" y="248" fill="#2C5880">H₂O</text><text x="446" y="285" fill="#2C5880">H₂O</text><text x="514" y="285" fill="#2C5880">H₂O</text></g>
+  <path d="M480 223V300" stroke="#2C5880" stroke-width="1.5" stroke-dasharray="4 3" marker-start="url(#waterArrow)" marker-end="url(#waterArrow)"/>
+  <rect x="405" y="398" width="151" height="33" rx="5" fill="#F9E9EE"/><text x="480" y="419" text-anchor="middle" class="label" fill="#A02E4E">CEC 80–150</text>
+  <text x="405" y="455" class="small muted">Hydrated cations and water</text><text x="405" y="472" class="small muted">enter; interlayer expands.</text><text x="405" y="494" class="small" fill="#A02E4E">VERTISOLS</text><text x="405" y="512" class="small muted">High shrink–swell</text>
+
+  <rect x="588" y="80" width="308" height="440" rx="7" class="panel"/>
+  <text x="606" y="106" class="label" fill="#2C5880">SOIL WATER ENERGY STATUS</text>
+  <text x="606" y="125" class="small muted">More negative = stronger retention</text>
+  <rect x="620" y="144" width="28" height="326" rx="14" fill="#F1EFE9" stroke="#D6D0C4"/>
+  <rect x="620" y="144" width="28" height="38" rx="14" fill="#E7F0F8"/><rect x="620" y="182" width="28" height="166" fill="#E9F3EC"/><rect x="620" y="348" width="28" height="72" fill="#F7ECE5"/><rect x="620" y="420" width="28" height="50" rx="14" fill="#F9E9EE"/>
+  <g stroke="#5A6560"><line x1="648" y1="144" x2="671" y2="144"/><line x1="648" y1="182" x2="671" y2="182"/><line x1="648" y1="348" x2="671" y2="348"/><line x1="648" y1="420" x2="671" y2="420"/><line x1="648" y1="470" x2="671" y2="470"/></g>
+  <text x="680" y="140" class="label">SATURATION · 0 bar</text><text x="680" y="157" class="small muted">pores full; drainage begins</text>
+  <text x="680" y="180" class="label" fill="#2E6A3E">FIELD CAPACITY</text><text x="680" y="197" class="label" fill="#2E6A3E">−0.33 bar</text><text x="680" y="214" class="small muted">after free drainage</text>
+  <path d="M663 231V320" stroke="#2E6A3E" stroke-width="3"/><path d="M663 231L658 239M663 231L668 239M663 320L658 312M663 320L668 312" stroke="#2E6A3E" stroke-width="2"/>
+  <text x="680" y="245" class="label" fill="#2E6A3E">AVAILABLE WATER</text><text x="680" y="262" class="label" fill="#2E6A3E">WINDOW</text><text x="680" y="282" class="small muted">FC to PWP</text><text x="680" y="299" class="small muted">readily + less readily</text><text x="680" y="316" class="small muted">available fractions</text>
+  <text x="680" y="344" class="label" fill="#8B4724">PWP · −15 bar</text><text x="680" y="361" class="small muted">permanent wilting point</text><text x="680" y="378" class="small muted">unavailable water remains</text>
+  <text x="680" y="416" class="label" fill="#A02E4E">HYGROSCOPIC</text><text x="680" y="433" class="label" fill="#A02E4E">−31 bar</text><text x="680" y="450" class="small muted">tightly adsorbed films</text><text x="680" y="467" class="small muted">oven-dry approaches ∞</text>
+  <rect x="606" y="487" width="272" height="21" rx="4" fill="#E7F0F8"/><text x="742" y="502" text-anchor="middle" class="small" fill="#2C5880">Available water = θFC − θPWP</text>
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">Kaolinite is H-bonded, illite K⁺-locked and montmorillonite expanding; plants extract water between field capacity and wilting point.</text>
+</svg>

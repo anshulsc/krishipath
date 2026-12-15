@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs>
+    <style>
+      text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px} text:not([fill]){fill:#1C2520}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{fill:#5A6560;font-size:12px}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.panel{fill:#FFFFFF;stroke:#D6D0C4}.math{font-family:Georgia,serif;font-style:italic}
+    </style>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">Three Stages of Production &amp; ICAR/CACP Cost Ladder</text>
+  <text x="24" y="54" class="subtitle">Elasticity locates the rational input zone; increasingly comprehensive cost concepts move from paid-out cash to full management</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+  <!-- stage bands -->
+  <rect x="63" y="86" width="167" height="424" fill="#F7F5EF"/><rect x="230" y="86" width="160" height="424" fill="#E9F3EC"/><rect x="390" y="86" width="145" height="424" fill="#F9E9EE"/>
+  <text x="146" y="108" text-anchor="middle" class="label">STAGE I</text><text x="146" y="125" text-anchor="middle" class="small">Eₚ &gt;1 · MPP &gt; APP</text>
+  <text x="310" y="105" text-anchor="middle" class="label" fill="#2E6A3E">STAGE II · RATIONAL ZONE</text><text x="310" y="122" text-anchor="middle" class="small" fill="#2E6A3E">0 ≤ Eₚ ≤ 1 · MVP = MIC</text>
+  <text x="462" y="108" text-anchor="middle" class="label" fill="#A02E4E">STAGE III</text><text x="462" y="125" text-anchor="middle" class="small" fill="#A02E4E">Eₚ &lt;0 · MPP &lt;0</text>
+  <!-- TPP axes -->
+  <path d="M63 144V251H535" fill="none" stroke="#5A6560" stroke-width="1.4"/><text x="45" y="151" class="label" transform="rotate(-90 45 151)">TPP</text><text x="530" y="246" text-anchor="end" class="small muted">variable input X</text>
+  <path d="M63 246C105 210 155 153 230 141C302 128 349 118 390 118C448 117 487 144 535 191" fill="none" stroke="#2C5880" stroke-width="3"/>
+  <circle cx="230" cy="141" r="4" fill="#2E6A3E"/><circle cx="390" cy="118" r="4" fill="#A02E4E"/>
+  <text x="240" y="151" class="small" fill="#2C5880">APP maximum</text><text x="400" y="140" class="small" fill="#A02E4E">TPP maximum · MPP = 0</text>
+  <text x="90" y="193" class="small" fill="#2C5880">increasing then</text><text x="90" y="209" class="small" fill="#2C5880">diminishing returns</text><text x="433" y="183" class="small" fill="#A02E4E">excess input</text><text x="433" y="199" class="small" fill="#A02E4E">reduces output</text>
+  <!-- APP MPP axes -->
+  <path d="M63 289V459H535" fill="none" stroke="#5A6560" stroke-width="1.4"/><path d="M63 459H535" stroke="#8B4724" stroke-width="1.5"/><text x="45" y="333" class="label" transform="rotate(-90 45 333)">APP / MPP</text><text x="545" y="455" class="small muted">X</text>
+  <path d="M63 453C111 406 165 342 230 336C293 330 340 367 390 401C439 431 488 440 535 446" fill="none" stroke="#2E6A3E" stroke-width="3"/>
+  <path d="M63 448C113 377 163 331 230 336C292 337 340 408 390 459C435 504 484 495 535 486" fill="none" stroke="#8B4724" stroke-width="3"/>
+  <circle cx="230" cy="336" r="4" fill="#2E6A3E"/><circle cx="390" cy="459" r="4" fill="#A02E4E"/>
+  <text x="342" y="322" class="small" fill="#2E6A3E" font-weight="700">APP = TPP/X</text><text x="406" y="372" class="small" fill="#8B4724" font-weight="700">MPP = ΔTPP/ΔX</text><text x="239" y="352" class="small" fill="#2E6A3E">MPP = APP</text><text x="398" y="477" class="small" fill="#A02E4E">MPP = 0</text><text x="428" y="506" class="small" fill="#A02E4E">MPP negative below axis</text>
+  <path d="M230 86V510M390 86V510" stroke="#8B4724" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="80" y="496" class="small muted">Add input while marginal return exceeds marginal cost.</text>
+  <!-- cost ladder -->
+  <rect x="555" y="80" width="341" height="440" rx="7" class="panel"/>
+  <text x="571" y="105" class="label" fill="#8B4724">PROGRESSIVELY WIDER COST COVERAGE</text>
+  <text x="571" y="122" class="small muted">Each rung adds imputed family or owned-resource costs</text>
+  <path d="M580 487H866M580 487V161" stroke="#D6D0C4" stroke-width="1.3"/>
+  <g>
+    <rect x="580" y="444" width="124" height="36" rx="4" fill="#E7F0F8" stroke="#2C5880"/><text x="593" y="459" class="label" fill="#2C5880">A1</text><text x="593" y="474" class="small" fill="#2C5880">paid-out cash</text>
+    <rect x="580" y="401" width="155" height="36" rx="4" fill="#E7F0F8" stroke="#2C5880"/><text x="593" y="416" class="label" fill="#2C5880">A2</text><text x="593" y="431" class="small" fill="#2C5880">A1 + leased-in land rent</text>
+    <rect x="580" y="358" width="197" height="36" rx="4" fill="#E9F3EC" stroke="#2E6A3E"/><text x="593" y="373" class="label" fill="#2E6A3E">A2+FL</text><text x="593" y="389" class="small" fill="#2E6A3E">+ family labour · MSP ≥1.5×</text>
+    <rect x="580" y="315" width="216" height="36" rx="4" fill="#FAF3E3" stroke="#9A6B1E"/><text x="593" y="330" class="label" fill="#9A6B1E">B1</text><text x="593" y="346" class="small" fill="#9A6B1E">A1 + owned capital interest</text>
+    <rect x="580" y="272" width="244" height="36" rx="4" fill="#FAF3E3" stroke="#9A6B1E"/><text x="593" y="287" class="label" fill="#9A6B1E">B2</text><text x="593" y="303" class="small" fill="#9A6B1E">B1 + owned-land rental value</text>
+    <rect x="580" y="229" width="273" height="36" rx="4" fill="#F7ECE5" stroke="#8B4724"/><text x="593" y="244" class="label" fill="#8B4724">C1</text><text x="593" y="260" class="small" fill="#8B4724">B1 + family labour imputation</text>
+    <rect x="580" y="186" width="301" height="36" rx="4" fill="#F7ECE5" stroke="#8B4724"/><text x="593" y="201" class="label" fill="#8B4724">C2 · SWAMINATHAN BASIS</text><text x="593" y="217" class="small" fill="#8B4724">B2 + family labour · comprehensive cost</text>
+    <rect x="580" y="143" width="301" height="36" rx="4" fill="#F9E9EE" stroke="#A02E4E"/><text x="593" y="158" class="label" fill="#A02E4E">C3 · C2 +10% MANAGEMENT</text><text x="593" y="174" class="small" fill="#A02E4E">managerial input of the farmer</text>
+  </g>
+  <text x="776" y="497" text-anchor="end" class="small" fill="#A02E4E">MORE COMPREHENSIVE ↑</text>
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">Stage II ends where MPP = 0; economic optimum satisfies MVP = MIC. C2 is comprehensive, while C3 adds 10% management.</text>
+</svg>

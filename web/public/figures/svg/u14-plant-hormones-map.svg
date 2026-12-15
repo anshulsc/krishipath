@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs><style>text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#1C2520;font-size:12px}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{font-size:12px;fill:#5A6560}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.col{fill:#fff;stroke:#D6D0C4}</style></defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">Five Plant Growth Regulators · Complete Visual Map</text>
+  <text x="24" y="54" class="subtitle">Precursor → signature bioassay or diagnostic response → high-value agricultural use</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+
+  <rect x="24" y="80" width="164" height="440" rx="7" class="col"/><rect x="24" y="80" width="164" height="38" rx="7" fill="#E9F3EC"/><rect x="24" y="110" width="164" height="8" fill="#E9F3EC"/>
+  <text x="106" y="104" text-anchor="middle" class="label" fill="#2E6A3E">AUXIN</text>
+  <path d="M106 208V136M106 157L82 146M106 174L132 161M106 194L81 181" stroke="#2E6A3E" stroke-width="3" fill="none"/><path d="M82 146Q66 133 64 151Q75 158 82 146M132 161Q148 146 151 165Q140 174 132 161M81 181Q63 167 62 187Q73 195 81 181" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <path d="M111 135L129 145" stroke="#9A6B1E" stroke-width="2"/><text x="106" y="226" text-anchor="middle" class="small muted">Apical growth</text>
+  <text x="38" y="251" class="small muted">PRECURSOR / FACTOR</text><text x="38" y="270" class="label">Tryptophan + Zn</text>
+  <line x1="38" y1="282" x2="174" y2="282" stroke="#E4DFD3"/>
+  <text x="38" y="304" class="small muted">CLASSIC BIOASSAY</text><text x="38" y="323" class="label" font-style="italic">Avena coleoptile</text><text x="38" y="341" class="small">curvature toward light</text>
+  <line x1="38" y1="353" x2="174" y2="353" stroke="#E4DFD3"/>
+  <text x="38" y="375" class="small muted">FIELD ACTIONS</text><text x="38" y="394" class="label">IBA → rooting</text><text x="38" y="413" class="small">2,4-D → herbicide</text><text x="38" y="431" class="small">cell elongation</text><text x="38" y="449" class="small">apical dominance</text>
+  <rect x="38" y="470" width="136" height="34" rx="4" fill="#E9F3EC"/><text x="106" y="491" text-anchor="middle" class="small" font-weight="700">Made in shoot tips</text>
+
+  <rect x="200" y="80" width="164" height="440" rx="7" class="col"/><rect x="200" y="80" width="164" height="38" rx="7" fill="#FAF3E3"/><rect x="200" y="110" width="164" height="8" fill="#FAF3E3"/>
+  <text x="282" y="104" text-anchor="middle" class="label" fill="#9A6B1E">GIBBERELLIN</text>
+  <path d="M282 208V143M282 169L259 156M282 184L307 169" stroke="#9A6B1E" stroke-width="3"/><path d="M259 156Q242 143 240 161Q251 170 259 156M307 169Q324 154 326 174Q314 182 307 169" fill="#FAF3E3" stroke="#9A6B1E"/>
+  <path d="M262 136H302L294 118H270Z" fill="#FAF3E3" stroke="#9A6B1E"/><g stroke="#9A6B1E"><path d="M273 131L279 123M281 133L287 123M289 132L293 126"/></g><text x="282" y="226" text-anchor="middle" class="small muted">Stem + seed action</text>
+  <text x="214" y="251" class="small muted">BIOSYNTHESIS</text><text x="214" y="270" class="label">Mevalonic acid</text>
+  <line x1="214" y1="282" x2="350" y2="282" stroke="#E4DFD3"/>
+  <text x="214" y="304" class="small muted">CLASSIC BIOASSAY</text><text x="214" y="323" class="label">Barley α-amylase</text><text x="214" y="341" class="small">endosperm mobilised</text>
+  <line x1="214" y1="353" x2="350" y2="353" stroke="#E4DFD3"/>
+  <text x="214" y="375" class="small muted">FIELD ACTIONS</text><text x="214" y="394" class="label">Grape elongation</text><text x="214" y="413" class="small">bolting · internodes</text><text x="214" y="431" class="small">seed germination</text><text x="214" y="449" class="small">breaks dormancy</text>
+  <rect x="214" y="470" width="136" height="34" rx="4" fill="#FAF3E3"/><text x="282" y="491" text-anchor="middle" class="small" font-weight="700">GA₃ spray</text>
+
+  <rect x="376" y="80" width="164" height="440" rx="7" class="col"/><rect x="376" y="80" width="164" height="38" rx="7" fill="#E7F0F8"/><rect x="376" y="110" width="164" height="8" fill="#E7F0F8"/>
+  <text x="458" y="104" text-anchor="middle" class="label" fill="#2C5880">CYTOKININ</text>
+  <path d="M458 208V172M458 188L434 174M458 193L482 179" stroke="#2C5880" stroke-width="3"/><path d="M434 174Q417 159 415 180Q426 187 434 174M482 179Q500 165 501 185Q490 194 482 179" fill="#E7F0F8" stroke="#2C5880"/>
+  <path d="M432 135Q458 117 484 135L477 164H439Z" fill="#F7ECE5" stroke="#8B4724"/><path d="M446 146L455 156L472 137" fill="none" stroke="#2C5880" stroke-width="2"/><text x="458" y="226" text-anchor="middle" class="small muted">Shoot buds + green leaf</text>
+  <text x="390" y="251" class="small muted">CHEMICAL BASE</text><text x="390" y="270" class="label">Adenine derivative</text>
+  <line x1="390" y1="282" x2="526" y2="282" stroke="#E4DFD3"/>
+  <text x="390" y="304" class="small muted">CLASSIC BIOASSAY</text><text x="390" y="323" class="label">Richmond–Lang</text><text x="390" y="341" class="small">delays leaf senescence</text>
+  <line x1="390" y1="353" x2="526" y2="353" stroke="#E4DFD3"/>
+  <text x="390" y="375" class="small muted">FIELD ACTIONS</text><text x="390" y="394" class="label">Shoot buds</text><text x="390" y="413" class="small">cell division</text><text x="390" y="431" class="small">lateral bud growth</text><text x="390" y="449" class="small">nutrient mobilisation</text>
+  <rect x="390" y="470" width="136" height="34" rx="4" fill="#E7F0F8"/><text x="458" y="491" text-anchor="middle" class="small" font-weight="700">Root → shoot signal</text>
+
+  <rect x="552" y="80" width="164" height="440" rx="7" class="col"/><rect x="552" y="80" width="164" height="38" rx="7" fill="#F9E9EE"/><rect x="552" y="110" width="164" height="8" fill="#F9E9EE"/>
+  <text x="634" y="104" text-anchor="middle" class="label" fill="#A02E4E">ABA</text>
+  <path d="M610 131Q634 119 658 131Q650 158 634 167Q618 158 610 131Z" fill="#F9E9EE" stroke="#A02E4E"/><path d="M634 162V196M634 185Q612 166 604 184Q616 200 634 185M634 185Q656 166 664 184Q652 200 634 185" fill="#F7ECE5" stroke="#8B4724"/>
+  <path d="M610 213Q634 190 658 213" fill="none" stroke="#A02E4E" stroke-width="3"/><text x="634" y="229" text-anchor="middle" class="small muted">Drought + dormancy</text>
+  <text x="566" y="251" class="small muted">BIOSYNTHESIS</text><text x="566" y="270" class="label">Violaxanthin</text>
+  <line x1="566" y1="282" x2="702" y2="282" stroke="#E4DFD3"/>
+  <text x="566" y="304" class="small muted">DIAGNOSTIC ROLE</text><text x="566" y="323" class="label">“Stress hormone”</text><text x="566" y="341" class="small">rapid ABA accumulation</text>
+  <line x1="566" y1="353" x2="702" y2="353" stroke="#E4DFD3"/>
+  <text x="566" y="375" class="small muted">FIELD ACTIONS</text><text x="566" y="394" class="label">Closes stomata</text><text x="566" y="413" class="small">seed dormancy</text><text x="566" y="431" class="small">water-loss control</text><text x="566" y="449" class="small">antagonises GA</text>
+  <rect x="566" y="470" width="136" height="34" rx="4" fill="#F9E9EE"/><text x="634" y="491" text-anchor="middle" class="small" font-weight="700">Abscisic acid</text>
+
+  <rect x="728" y="80" width="168" height="440" rx="7" class="col"/><rect x="728" y="80" width="168" height="38" rx="7" fill="#F7ECE5"/><rect x="728" y="110" width="168" height="8" fill="#F7ECE5"/>
+  <text x="812" y="104" text-anchor="middle" class="label" fill="#8B4724">ETHYLENE</text>
+  <path d="M812 191V146" stroke="#8B4724" stroke-width="3"/><path d="M790 146Q812 120 834 146Q821 160 790 146Z" fill="#E9F3EC" stroke="#2E6A3E"/><circle cx="812" cy="176" r="24" fill="#FAF3E3" stroke="#9A6B1E"/><path d="M799 170Q812 162 825 170" fill="none" stroke="#9A6B1E"/>
+  <g stroke="#8B4724" fill="none"><path d="M777 178Q763 167 776 156M847 178Q861 167 848 156"/><path d="M780 194Q765 190 770 181M844 194Q859 190 854 181"/></g><text x="812" y="226" text-anchor="middle" class="small muted">Gaseous ripening signal</text>
+  <text x="742" y="251" class="small muted">PRECURSOR / FORM</text><text x="742" y="270" class="label">Methionine · gas</text>
+  <line x1="742" y1="282" x2="882" y2="282" stroke="#E4DFD3"/>
+  <text x="742" y="304" class="small muted">CLASSIC RESPONSE</text><text x="742" y="323" class="label">Pea triple response</text><text x="742" y="341" class="small">short, thick, horizontal</text>
+  <line x1="742" y1="353" x2="882" y2="353" stroke="#E4DFD3"/>
+  <text x="742" y="375" class="small muted">FIELD ACTIONS</text><text x="742" y="394" class="label">Fruit ripening</text><text x="742" y="413" class="small">pineapple flowering</text><text x="742" y="431" class="small">abscission</text><text x="742" y="449" class="small">climacteric rise</text>
+  <rect x="742" y="470" width="140" height="34" rx="4" fill="#F7ECE5"/><text x="812" y="491" text-anchor="middle" class="small" font-weight="700">Ethephon releases it</text>
+
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">Auxin elongates, GA mobilises seed reserves, cytokinin divides, ABA conserves water, and ethylene ripens and senesces.</text>
+</svg>

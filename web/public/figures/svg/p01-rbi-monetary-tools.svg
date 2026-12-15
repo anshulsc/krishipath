@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>RBI monetary policy tools and the inflation-growth lever</title>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#5A6560"/></marker></defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">RBI Monetary Policy Engine</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">Tools change the cost and quantity of money — steering inflation and growth</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+
+  <rect x="24" y="84" width="540" height="274" rx="9" fill="#E7F0F8" stroke="#2C5880"/>
+  <text x="42" y="108" font-size="14" font-weight="700" fill="#2C5880">QUANTITATIVE TOOLS</text>
+  <text x="42" y="128" font-size="11.5" fill="#1C2520">Control money supply, credit and liquidity across the system</text>
+  <g text-anchor="middle">
+    <rect x="40" y="143" width="119" height="83" rx="7" fill="#FFFFFF" stroke="#B8CDD9"/>
+    <text x="99" y="165" font-size="13" font-weight="700" fill="#2C5880">REPO RATE</text><text x="99" y="186" font-size="11.5" fill="#1C2520">RBI lends to banks</text><text x="99" y="203" font-size="11.5" fill="#1C2520">against securities</text><text x="99" y="219" font-size="11.5" fill="#5A6560">policy signal</text>
+    <rect x="170" y="143" width="119" height="83" rx="7" fill="#FFFFFF" stroke="#B8CDD9"/>
+    <text x="229" y="165" font-size="12" font-weight="700" fill="#2C5880">REVERSE REPO</text><text x="229" y="184" font-size="12" font-weight="700" fill="#2C5880">/ SDF</text><text x="229" y="204" font-size="11.5" fill="#1C2520">Absorbs surplus</text><text x="229" y="220" font-size="11.5" fill="#1C2520">bank liquidity</text>
+    <rect x="300" y="143" width="119" height="83" rx="7" fill="#FFFFFF" stroke="#B8CDD9"/>
+    <text x="359" y="165" font-size="13" font-weight="700" fill="#2C5880">BANK RATE</text><text x="359" y="187" font-size="11.5" fill="#1C2520">Long-term lending</text><text x="359" y="204" font-size="11.5" fill="#1C2520">rate signal</text><text x="359" y="220" font-size="11.5" fill="#5A6560">no collateral</text>
+    <rect x="430" y="143" width="119" height="83" rx="7" fill="#FFFFFF" stroke="#B8CDD9"/>
+    <text x="489" y="165" font-size="13" font-weight="700" fill="#2C5880">MSF</text><text x="489" y="187" font-size="11.5" fill="#1C2520">Overnight emergency</text><text x="489" y="204" font-size="11.5" fill="#1C2520">funds for banks</text><text x="489" y="220" font-size="11.5" fill="#5A6560">above repo</text>
+
+    <rect x="69" y="239" width="133" height="101" rx="7" fill="#FFFFFF" stroke="#B8CDD9"/>
+    <text x="135" y="262" font-size="13" font-weight="700" fill="#2C5880">CRR</text><text x="135" y="283" font-size="11.5" fill="#1C2520">Cash reserve kept</text><text x="135" y="300" font-size="11.5" fill="#1C2520">with the RBI</text><text x="135" y="325" font-size="11.5" font-weight="700" fill="#8B4724">↑ CRR = less credit</text>
+    <rect x="227" y="239" width="133" height="101" rx="7" fill="#FFFFFF" stroke="#B8CDD9"/>
+    <text x="293" y="262" font-size="13" font-weight="700" fill="#2C5880">SLR</text><text x="293" y="283" font-size="11.5" fill="#1C2520">Liquid assets held</text><text x="293" y="300" font-size="11.5" fill="#1C2520">by banks themselves</text><text x="293" y="325" font-size="11.5" font-weight="700" fill="#8B4724">↑ SLR = less lending</text>
+    <rect x="385" y="239" width="133" height="101" rx="7" fill="#FFFFFF" stroke="#B8CDD9"/>
+    <text x="451" y="262" font-size="13" font-weight="700" fill="#2C5880">OMO</text><text x="451" y="283" font-size="11.5" fill="#1C2520">Open-market sale /</text><text x="451" y="300" font-size="11.5" fill="#1C2520">purchase of securities</text><text x="451" y="325" font-size="11.5" font-weight="700" fill="#8B4724">Sell = absorb money</text>
+  </g>
+
+  <rect x="584" y="84" width="312" height="274" rx="9" fill="#FAF3E3" stroke="#9A6B1E"/>
+  <text x="602" y="108" font-size="14" font-weight="700" fill="#9A6B1E">QUALITATIVE TOOLS</text>
+  <text x="602" y="128" font-size="11.5" fill="#1C2520">Direct credit to selected uses</text>
+  <rect x="601" y="147" width="278" height="84" rx="7" fill="#FFFFFF" stroke="#D9CBAE"/>
+  <circle cx="624" cy="174" r="13" fill="#9A6B1E"/><text x="624" y="179" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="648" y="171" font-size="13" font-weight="700" fill="#9A6B1E">MARGIN REQUIREMENTS</text>
+  <text x="616" y="196" font-size="11.5" fill="#1C2520">Change loan value offered against collateral:</text>
+  <text x="616" y="215" font-size="11.5" fill="#1C2520">higher margin → smaller loan for the borrower</text>
+  <rect x="601" y="244" width="278" height="84" rx="7" fill="#FFFFFF" stroke="#D9CBAE"/>
+  <circle cx="624" cy="271" r="13" fill="#9A6B1E"/><text x="624" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="648" y="268" font-size="13" font-weight="700" fill="#9A6B1E">MORAL SUASION</text>
+  <text x="616" y="293" font-size="11.5" fill="#1C2520">RBI persuades banks through advice,</text>
+  <text x="616" y="312" font-size="11.5" fill="#1C2520">discussion and requests — without compulsion</text>
+
+  <text x="26" y="383" font-size="13" font-weight="700" fill="#1C2520">THE POLICY LEVER IN ACTION</text>
+  <g text-anchor="middle">
+    <rect x="24" y="397" width="176" height="50" rx="8" fill="#F9E9EE" stroke="#A02E4E"/><text x="112" y="418" font-size="13" font-weight="700" fill="#A02E4E">INFLATION HIGH</text><text x="112" y="436" font-size="11.5" fill="#1C2520">prices rise too fast</text>
+    <rect x="229" y="397" width="176" height="50" rx="8" fill="#F9E9EE"/><text x="317" y="418" font-size="12" font-weight="700" fill="#A02E4E">RBI RAISES REPO / CRR</text><text x="317" y="436" font-size="11.5" fill="#1C2520">dearer loans; locked cash</text>
+    <rect x="434" y="397" width="176" height="50" rx="8" fill="#F9E9EE"/><text x="522" y="418" font-size="12" font-weight="700" fill="#A02E4E">LESS MONEY SUPPLY</text><text x="522" y="436" font-size="11.5" fill="#1C2520">credit contracts</text>
+    <rect x="639" y="397" width="257" height="50" rx="8" fill="#F9E9EE"/><text x="767" y="418" font-size="13" font-weight="700" fill="#A02E4E">DEMAND &amp; PRICES COOL</text><text x="767" y="436" font-size="11.5" fill="#1C2520">inflation moves toward target</text>
+
+    <rect x="24" y="463" width="176" height="48" rx="8" fill="#E9F3EC" stroke="#2E6A3E"/><text x="112" y="484" font-size="13" font-weight="700" fill="#2E6A3E">GROWTH SLOWS</text><text x="112" y="502" font-size="11.5" fill="#1C2520">weak demand / slowdown</text>
+    <rect x="229" y="463" width="176" height="48" rx="8" fill="#E9F3EC"/><text x="317" y="484" font-size="12" font-weight="700" fill="#2E6A3E">RBI CUTS RATES</text><text x="317" y="502" font-size="11.5" fill="#1C2520">borrowing becomes cheaper</text>
+    <rect x="434" y="463" width="176" height="48" rx="8" fill="#E9F3EC"/><text x="522" y="484" font-size="12" font-weight="700" fill="#2E6A3E">MORE CREDIT &amp; DEMAND</text><text x="522" y="502" font-size="11.5" fill="#1C2520">investment gets support</text>
+    <rect x="639" y="463" width="257" height="48" rx="8" fill="#E9F3EC"/><text x="767" y="484" font-size="13" font-weight="700" fill="#2E6A3E">GROWTH IS SUPPORTED</text><text x="767" y="502" font-size="11.5" fill="#1C2520">watch inflation trade-off</text>
+  </g>
+  <g stroke="#5A6560" stroke-width="1.7"><line x1="202" y1="422" x2="224" y2="422" marker-end="url(#arrow)"/><line x1="407" y1="422" x2="429" y2="422" marker-end="url(#arrow)"/><line x1="612" y1="422" x2="634" y2="422" marker-end="url(#arrow)"/><line x1="202" y1="487" x2="224" y2="487" marker-end="url(#arrow)"/><line x1="407" y1="487" x2="429" y2="487" marker-end="url(#arrow)"/><line x1="612" y1="487" x2="634" y2="487" marker-end="url(#arrow)"/></g>
+  <rect x="24" y="529" width="872" height="35" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="552" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">EXAM LOCK </tspan><tspan dx="8">CRR = cash with RBI • SLR = liquid assets with banks • tight policy reduces liquidity; easy policy expands it</tspan></text>
+</svg>

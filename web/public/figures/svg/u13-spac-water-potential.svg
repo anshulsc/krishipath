@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2C5880"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2E6A3E"/></marker>
+    <style>text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#1C2520;font-size:12px}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{font-size:12px;fill:#5A6560}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.panel{fill:#fff;stroke:#D6D0C4}</style>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">SPAC Water Potential, Root Pathways &amp; Guard Cells</text>
+  <text x="24" y="54" class="subtitle">Water moves down a free-energy gradient; selective membranes regulate the route and stomatal aperture</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+
+  <rect x="24" y="80" width="280" height="440" rx="7" class="panel"/>
+  <text x="40" y="104" class="label" fill="#2C5880">A · SPAC CONTINUUM</text>
+  <text x="40" y="123" class="small muted">Ψw becomes more negative upward</text>
+  <path d="M144 452V259M144 303L102 242M144 278L193 219M144 250L144 171" stroke="#8B4724" stroke-width="7" fill="none"/>
+  <g fill="#E9F3EC" stroke="#2E6A3E" stroke-width="1.5"><ellipse cx="97" cy="218" rx="50" ry="42"/><ellipse cx="151" cy="176" rx="58" ry="48"/><ellipse cx="196" cy="219" rx="50" ry="42"/><ellipse cx="142" cy="231" rx="57" ry="43"/></g>
+  <path d="M144 445V188" stroke="#2C5880" stroke-width="2.5" marker-end="url(#b)"/>
+  <g stroke="#2C5880" stroke-width="1.3" fill="none"><path d="M137 421Q132 390 120 370M151 394Q160 364 172 348M143 310Q133 282 122 269"/><path d="M144 194L125 181M144 207L168 194" marker-end="url(#b)"/></g>
+  <rect x="40" y="438" width="248" height="48" rx="4" fill="#F7ECE5"/>
+  <path d="M40 454Q80 440 120 455T200 454T288 452V486H40Z" fill="#FAF3E3"/>
+  <g fill="#8B4724" opacity=".45"><circle cx="63" cy="469" r="2"/><circle cx="90" cy="461" r="2"/><circle cx="207" cy="468" r="2"/><circle cx="264" cy="459" r="2"/></g>
+  <rect x="174" y="133" width="114" height="38" rx="4" fill="#E7F0F8"/><text x="184" y="149" class="small" font-weight="700" fill="#2C5880">DRY AIR</text><text x="184" y="164" class="small" fill="#2C5880">−95 MPa</text>
+  <rect x="40" y="256" width="118" height="40" rx="4" fill="#E9F3EC"/><text x="50" y="272" class="small" font-weight="700">LEAF MESOPHYLL</text><text x="50" y="288" class="small">−1.2 MPa</text>
+  <rect x="164" y="349" width="124" height="40" rx="4" fill="#E7F0F8"/><text x="174" y="365" class="small" font-weight="700">ROOT XYLEM</text><text x="174" y="381" class="small">−0.5 MPa</text>
+  <rect x="174" y="450" width="114" height="40" rx="4" fill="#FAF3E3"/><text x="184" y="466" class="small" font-weight="700">MOIST SOIL</text><text x="184" y="482" class="small">−0.03 MPa</text>
+  <text x="40" y="508" class="small" fill="#A02E4E">Evaporation at leaf powers ascent.</text>
+
+  <rect x="320" y="80" width="280" height="440" rx="7" class="panel"/>
+  <text x="336" y="104" class="label" fill="#2E6A3E">B · ROOT CROSS-SECTION</text>
+  <text x="336" y="123" class="small muted">Two radial routes to the xylem</text>
+  <circle cx="460" cy="289" r="132" fill="#FAF3E3" stroke="#9A6B1E" stroke-width="2"/>
+  <circle cx="460" cy="289" r="104" fill="#FFFFFF" stroke="#8B4724" stroke-width="5" stroke-dasharray="10 4"/>
+  <circle cx="460" cy="289" r="78" fill="#F7ECE5" stroke="#D6D0C4"/>
+  <g fill="#E9F3EC" stroke="#2E6A3E"><rect x="440" y="225" width="40" height="128" rx="16"/><rect x="396" y="269" width="128" height="40" rx="16"/></g>
+  <circle cx="460" cy="289" r="22" fill="#E7F0F8" stroke="#2C5880"/>
+  <path d="M349 203Q385 179 420 180Q451 182 460 252" fill="none" stroke="#2C5880" stroke-width="3" marker-end="url(#b)"/>
+  <path d="M348 226Q382 215 402 228L421 245" fill="none" stroke="#2C5880" stroke-width="3" marker-end="url(#b)"/>
+  <path d="M562 199Q526 181 503 201Q484 221 467 260" fill="none" stroke="#2E6A3E" stroke-width="3" marker-end="url(#g)"/>
+  <path d="M386 186L400 204" stroke="#A02E4E" stroke-width="5"/>
+  <rect x="336" y="428" width="248" height="30" rx="4" fill="#E7F0F8"/><circle cx="350" cy="443" r="4" fill="#2C5880"/><text x="362" y="447" class="small">Apoplast · cell walls / spaces</text>
+  <rect x="336" y="464" width="248" height="30" rx="4" fill="#E9F3EC"/><circle cx="350" cy="479" r="4" fill="#2E6A3E"/><text x="362" y="483" class="small">Symplast · plasmodesmata</text>
+  <text x="460" y="511" text-anchor="middle" class="small" fill="#A02E4E">Casparian strip blocks apoplast at endodermis.</text>
+  <text x="460" y="153" text-anchor="middle" class="small muted">Epidermis</text><path d="M460 158V161" stroke="#5A6560"/>
+  <text x="460" y="237" text-anchor="middle" class="small" font-weight="700">Xylem</text>
+
+  <rect x="616" y="80" width="280" height="440" rx="7" class="panel"/>
+  <text x="632" y="104" class="label" fill="#A02E4E">C · STOMATAL SWITCH</text>
+  <text x="632" y="123" class="small muted">Solute gain changes turgor</text>
+  <rect x="632" y="139" width="248" height="164" rx="6" fill="#E9F3EC"/>
+  <text x="756" y="160" text-anchor="middle" class="label" fill="#2E6A3E">OPEN · TURGID</text>
+  <path d="M676 187Q747 166 805 197Q765 205 720 241Q681 253 676 187Z" fill="#FFFFFF" stroke="#2E6A3E" stroke-width="3"/>
+  <path d="M696 264Q736 224 805 222Q834 277 766 285Q724 289 696 264Z" fill="#FFFFFF" stroke="#2E6A3E" stroke-width="3"/>
+  <ellipse cx="766" cy="231" rx="11" ry="26" fill="#FCFBF7" stroke="#2E6A3E" stroke-width="2"/>
+  <text x="648" y="188" class="small" fill="#2E6A3E">K⁺ + malate in</text><text x="648" y="205" class="small">water follows</text><path d="M698 211L716 218" stroke="#2E6A3E" marker-end="url(#g)"/>
+  <text x="756" y="299" text-anchor="middle" class="small" font-weight="700">Stoma opens</text>
+  <rect x="632" y="318" width="248" height="164" rx="6" fill="#F9E9EE"/>
+  <text x="756" y="339" text-anchor="middle" class="label" fill="#A02E4E">CLOSED · FLACCID</text>
+  <path d="M676 367Q751 345 822 370Q773 405 695 414Q672 405 676 367Z" fill="#FFFFFF" stroke="#A02E4E" stroke-width="3"/>
+  <path d="M695 423Q771 404 822 430Q802 466 735 460Q696 457 695 423Z" fill="#FFFFFF" stroke="#A02E4E" stroke-width="3"/>
+  <path d="M755 405Q765 415 755 424" fill="none" stroke="#A02E4E" stroke-width="2"/>
+  <text x="648" y="449" class="small" fill="#A02E4E">ABA signal</text><text x="735" y="475" class="small" fill="#A02E4E">K⁺ out → water out</text>
+  <text x="756" y="504" text-anchor="middle" class="small muted">Guard-cell walls shape the pore.</text>
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">Water flows toward lower Ψw; Casparian strip forces selectivity, while K⁺-driven guard-cell turgor controls transpiration.</text>
+</svg>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Plant diagnostic map for all seventeen essential nutrients</title>
+  <defs>
+    <marker id="arrow-forest" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#2E6A3E"/></marker>
+    <marker id="arrow-berry" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#A02E4E"/></marker>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">Plant Diagnostic Map • All 17 Essential Nutrients</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">Locate symptoms by phloem mobility: mobile nutrients move to new growth, leaving older leaves symptomatic</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+  <!-- Terminal card -->
+  <rect x="618" y="82" width="278" height="99" rx="8" fill="#F9E9EE" stroke="#A02E4E"/>
+  <text x="634" y="105" font-size="12.5" font-weight="700" fill="#A02E4E">TERMINAL BUDS / GROWING TIPS</text>
+  <text x="634" y="131" font-size="16" font-weight="700" fill="#1C2520">Ca, B</text><text x="699" y="131" font-size="11.5" fill="#A02E4E">STRICTLY IMMOBILE</text>
+  <text x="634" y="153" font-size="11.5" fill="#1C2520">Ca → Blossom-End Rot (BER)</text>
+  <text x="634" y="172" font-size="11.5" fill="#1C2520">B → Hollow Heart • growing point dies</text>
+  <!-- Young card -->
+  <rect x="24" y="82" width="292" height="124" rx="8" fill="#F7ECE5" stroke="#8B4724"/>
+  <text x="40" y="105" font-size="12.5" font-weight="700" fill="#8B4724">YOUNGER UPPER LEAVES</text>
+  <text x="40" y="131" font-size="15" font-weight="700" fill="#1C2520">S, Fe, Mn, Cu, Cl</text><text x="208" y="131" font-size="11.5" fill="#8B4724">IMMOBILE</text>
+  <text x="40" y="154" font-size="11.5" fill="#1C2520">S → uniform yellowing of young leaf</text>
+  <text x="40" y="174" font-size="11.5" fill="#1C2520">Fe → interveinal chlorosis, green veins</text>
+  <text x="40" y="194" font-size="11.5" fill="#5A6560">Mn, Cu, Cl deficiencies also appear here</text>
+  <!-- Middle card -->
+  <rect x="618" y="202" width="278" height="95" rx="8" fill="#FAF3E3" stroke="#9A6B1E"/>
+  <text x="634" y="225" font-size="12.5" font-weight="700" fill="#9A6B1E">MIDDLE LEAVES • DIAGNOSTIC Zn</text>
+  <text x="634" y="251" font-size="17" font-weight="700" fill="#1C2520">Zn</text><text x="677" y="251" font-size="11.5" fill="#9A6B1E">Little leaf • rosetting</text>
+  <text x="634" y="274" font-size="12" fill="#1C2520">Rice: Khaira • Maize: White Bud</text>
+  <text x="634" y="291" font-size="11.5" fill="#5A6560">Short internodes; small, discoloured leaves</text>
+  <!-- Older card -->
+  <rect x="24" y="326" width="292" height="179" rx="8" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="40" y="349" font-size="12.5" font-weight="700" fill="#2E6A3E">OLDER LOWER LEAVES • MOBILE</text>
+  <text x="40" y="373" font-size="15" font-weight="700" fill="#1C2520">N, P, K, Mg, Mo, Ni</text>
+  <text x="40" y="398" font-size="11.5" fill="#1C2520">N → pale plant; V-shaped yellowing</text>
+  <text x="40" y="419" font-size="11.5" fill="#1C2520">P → purpling; stunting</text>
+  <text x="40" y="440" font-size="11.5" fill="#1C2520">K → marginal chlorosis then burn</text>
+  <text x="40" y="461" font-size="11.5" fill="#1C2520">Mg → interveinal chlorosis</text>
+  <text x="40" y="482" font-size="11.5" fill="#1C2520">Mo → N-like symptoms; whiptail in cauliflower</text>
+  <text x="40" y="500" font-size="11.5" fill="#5A6560">Ni → urea accumulation / leaf-tip necrosis</text>
+  <!-- Structural card -->
+  <rect x="618" y="318" width="278" height="107" rx="8" fill="#E7F0F8" stroke="#2C5880"/>
+  <text x="634" y="341" font-size="12.5" font-weight="700" fill="#2C5880">STRUCTURAL / NON-MINERAL INPUTS</text>
+  <text x="634" y="369" font-size="17" font-weight="700" fill="#1C2520">C, H, O</text><text x="720" y="369" font-size="11.5" fill="#2C5880">photosynthesis frame</text>
+  <text x="634" y="392" font-size="12" fill="#1C2520">CO₂ supplies C + O • H₂O supplies H + O</text>
+  <text x="634" y="413" font-size="11.5" fill="#5A6560">These complete the 17-nutrient checklist.</text>
+  <rect x="618" y="445" width="278" height="60" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="634" y="468" font-size="12" font-weight="700" fill="#2E6A3E">MOBILITY DIAGNOSTIC</text>
+  <text x="634" y="489" font-size="11.5" fill="#1C2520">Old symptoms = mobile • Young = immobile</text>
+  <text x="634" y="503" font-size="11.5" fill="#5A6560">Confirm with soil / tissue testing.</text>
+  <!-- Botanical plant -->
+  <ellipse cx="460" cy="510" rx="90" ry="15" fill="#F1F0EB"/>
+  <path d="M460 497Q456 415 462 338T464 223Q467 169 460 127" fill="none" stroke="#2E6A3E" stroke-width="7" stroke-linecap="round"/>
+  <path d="M461 446Q411 424 373 409Q371 454 414 467Q443 474 461 446Z" fill="#C4D49E" stroke="#2E6A3E" stroke-width="1.5"/>
+  <path d="M461 446Q415 440 383 422" fill="none" stroke="#2E6A3E"/>
+  <path d="M381 417Q374 433 383 450M396 431l-5 22" stroke="#A02E4E" stroke-width="4"/>
+  <path d="M460 419Q508 397 548 380Q550 425 507 438Q480 445 460 419Z" fill="#EBD9A7" stroke="#2E6A3E" stroke-width="1.5"/>
+  <path d="M461 419Q505 412 536 393" fill="none" stroke="#2E6A3E"/>
+  <path d="M547 382Q548 408 528 425M537 393l1 27" stroke="#8B4724" stroke-width="5"/>
+  <path d="M461 383Q423 359 392 343Q386 381 421 398Q442 405 461 383Z" fill="#D8BD88" stroke="#2E6A3E" stroke-width="1.5"/>
+  <path d="M461 383Q430 371 401 352" fill="none" stroke="#2E6A3E"/>
+  <path d="M461 366Q500 338 529 320Q534 360 500 380Q481 388 461 366Z" fill="#BFCB9D" stroke="#2E6A3E" stroke-width="1.5"/>
+  <path d="M462 365Q493 351 519 330" fill="none" stroke="#2E6A3E"/>
+  <path d="M492 350l9 20M503 342l8 14" stroke="#9A6B1E" stroke-width="4"/>
+  <path d="M463 318Q427 289 401 276Q394 311 425 329Q447 339 463 318Z" fill="#EBE6A7" stroke="#2E6A3E" stroke-width="1.5"/>
+  <path d="M463 318Q435 302 410 284" fill="none" stroke="#2E6A3E"/>
+  <path d="M464 294Q498 265 526 251Q532 286 501 305Q479 315 464 294Z" fill="#DEE29B" stroke="#2E6A3E" stroke-width="1.5"/>
+  <path d="M465 293Q493 280 517 260" fill="none" stroke="#2E6A3E"/>
+  <path d="M464 247Q435 221 412 212Q408 243 432 257Q450 264 464 247Z" fill="#E9DD88" stroke="#2E6A3E" stroke-width="1.5"/>
+  <path d="M464 247Q440 235 420 219" fill="none" stroke="#8B4724"/>
+  <path d="M465 232Q490 208 513 199Q517 228 495 241Q478 251 465 232Z" fill="#E9E6A2" stroke="#2E6A3E" stroke-width="1.5"/>
+  <path d="M466 231Q489 221 505 206" fill="none" stroke="#2E6A3E"/>
+  <path d="M465 181Q445 161 430 157Q427 180 444 190Q457 196 465 181Z" fill="#E6D97A" stroke="#2E6A3E"/>
+  <path d="M463 163Q479 143 494 139Q497 161 480 170Q469 175 463 163Z" fill="#DAE59D" stroke="#2E6A3E"/>
+  <path d="M460 130Q451 115 458 99Q469 112 466 128M459 123Q444 113 441 99" fill="#BFD893" stroke="#2E6A3E" stroke-width="1.5"/>
+  <path d="M459 498q-17 6-31 24m32-24q16 8 28 23m-28-12v22" fill="none" stroke="#9A6B1E" stroke-width="2"/>
+  <!-- Callout leaders -->
+  <path d="M618 138H548L470 119" fill="none" stroke="#A02E4E" stroke-width="1.5" marker-end="url(#arrow-berry)"/>
+  <path d="M316 160H352L414 218" fill="none" stroke="#8B4724" stroke-width="1.5" marker-end="url(#arrow-forest)"/>
+  <path d="M618 252H560L520 335" fill="none" stroke="#9A6B1E" stroke-width="1.5" marker-end="url(#arrow-forest)"/>
+  <path d="M316 408H344L378 425" fill="none" stroke="#2E6A3E" stroke-width="1.5" marker-end="url(#arrow-forest)"/>
+  <rect x="24" y="540" width="872" height="28" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="559" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">KEY EXAM TAKEAWAY </tspan><tspan dx="8">Ca/B hit tips • Fe/S hit young leaves • Zn marks middle • mobile N/P/K/Mg/Mo/Ni start old.</tspan></text>
+</svg>

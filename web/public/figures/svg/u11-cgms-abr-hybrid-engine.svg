@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2E6A3E"/></marker>
+    <style>text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#1C2520;font-size:12px}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{font-size:12px;fill:#5A6560}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.panel{fill:#fff;stroke:#D6D0C4}</style>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">Three-Line CGMS Hybrid Seed Production · A · B · R</text>
+  <text x="24" y="54" class="subtitle">Cytoplasmic–genetic male sterility maintained in one plot and restored for farmers in another</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+
+  <rect x="24" y="80" width="420" height="322" rx="7" class="panel"/>
+  <rect x="24" y="80" width="420" height="36" rx="7" fill="#E9F3EC"/><rect x="24" y="109" width="420" height="7" fill="#E9F3EC"/>
+  <text x="40" y="103" class="label" fill="#2E6A3E">PLOT 1 · MAINTENANCE — MULTIPLY STERILE A</text>
+  <text x="40" y="137" class="small muted">Isolated crossing block · alternate A and B rows</text>
+  <rect x="40" y="151" width="388" height="130" rx="5" fill="#FAF3E3"/>
+  <g stroke="#9A6B1E" stroke-width="1.3"><path d="M67 259V199M57 259V213M77 259V213M97 259V199M87 259V213M107 259V213M127 259V199M117 259V213M137 259V213"/><path d="M323 259V199M313 259V213M333 259V213M353 259V199M343 259V213M363 259V213M383 259V199M373 259V213M393 259V213"/></g>
+  <g fill="#E9F3EC" stroke="#2E6A3E"><ellipse cx="57" cy="219" rx="12" ry="5" transform="rotate(25 57 219)"/><ellipse cx="77" cy="219" rx="12" ry="5" transform="rotate(-25 77 219)"/><ellipse cx="87" cy="225" rx="12" ry="5" transform="rotate(25 87 225)"/><ellipse cx="107" cy="225" rx="12" ry="5" transform="rotate(-25 107 225)"/><ellipse cx="117" cy="219" rx="12" ry="5" transform="rotate(25 117 219)"/><ellipse cx="137" cy="219" rx="12" ry="5" transform="rotate(-25 137 219)"/></g>
+  <g fill="#E7F0F8" stroke="#2C5880"><ellipse cx="313" cy="219" rx="12" ry="5" transform="rotate(25 313 219)"/><ellipse cx="333" cy="219" rx="12" ry="5" transform="rotate(-25 333 219)"/><ellipse cx="343" cy="225" rx="12" ry="5" transform="rotate(25 343 225)"/><ellipse cx="363" cy="225" rx="12" ry="5" transform="rotate(-25 363 225)"/><ellipse cx="373" cy="219" rx="12" ry="5" transform="rotate(25 373 219)"/><ellipse cx="393" cy="219" rx="12" ry="5" transform="rotate(-25 393 219)"/></g>
+  <text x="97" y="177" text-anchor="middle" class="label" fill="#2E6A3E">A-line · ♀</text><text x="97" y="192" text-anchor="middle" class="small">S, rr · male sterile</text>
+  <text x="363" y="177" text-anchor="middle" class="label" fill="#2C5880">B-line · ♂</text><text x="363" y="192" text-anchor="middle" class="small">N, rr · maintainer</text>
+  <path d="M322 238H165" fill="none" stroke="#2E6A3E" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#a)"/>
+  <text x="241" y="227" text-anchor="middle" class="small" fill="#2E6A3E">viable pollen</text>
+  <path d="M97 267V286H231" fill="none" stroke="#2E6A3E" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="60" y="300" width="348" height="82" rx="6" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="234" y="323" text-anchor="middle" class="label" fill="#2E6A3E">A × B → 100% STERILE A-LINE SEED</text>
+  <text x="234" y="344" text-anchor="middle" class="small">Offspring remain S, rr: sterile cytoplasm inherited,</text>
+  <text x="234" y="361" text-anchor="middle" class="small">no restorer allele supplied by B · harvest A rows only</text>
+
+  <rect x="460" y="80" width="436" height="322" rx="7" class="panel"/>
+  <rect x="460" y="80" width="436" height="36" rx="7" fill="#E7F0F8"/><rect x="460" y="109" width="436" height="7" fill="#E7F0F8"/>
+  <text x="476" y="103" class="label" fill="#2C5880">PLOT 2 · COMMERCIAL HYBRID — RESTORE FERTILITY</text>
+  <text x="476" y="137" class="small muted">Separate isolated plot · A seed parent × R pollen parent</text>
+  <rect x="476" y="151" width="404" height="130" rx="5" fill="#FAF3E3"/>
+  <g stroke="#9A6B1E" stroke-width="1.3"><path d="M503 259V199M493 259V213M513 259V213M533 259V199M523 259V213M543 259V213M563 259V199M553 259V213M573 259V213"/><path d="M775 259V199M765 259V213M785 259V213M805 259V199M795 259V213M815 259V213M835 259V199M825 259V213M845 259V213"/></g>
+  <g fill="#E9F3EC" stroke="#2E6A3E"><ellipse cx="493" cy="219" rx="12" ry="5" transform="rotate(25 493 219)"/><ellipse cx="513" cy="219" rx="12" ry="5" transform="rotate(-25 513 219)"/><ellipse cx="523" cy="225" rx="12" ry="5" transform="rotate(25 523 225)"/><ellipse cx="543" cy="225" rx="12" ry="5" transform="rotate(-25 543 225)"/><ellipse cx="553" cy="219" rx="12" ry="5" transform="rotate(25 553 219)"/><ellipse cx="573" cy="219" rx="12" ry="5" transform="rotate(-25 573 219)"/></g>
+  <g fill="#F7ECE5" stroke="#8B4724"><ellipse cx="765" cy="219" rx="12" ry="5" transform="rotate(25 765 219)"/><ellipse cx="785" cy="219" rx="12" ry="5" transform="rotate(-25 785 219)"/><ellipse cx="795" cy="225" rx="12" ry="5" transform="rotate(25 795 225)"/><ellipse cx="815" cy="225" rx="12" ry="5" transform="rotate(-25 815 225)"/><ellipse cx="825" cy="219" rx="12" ry="5" transform="rotate(25 825 219)"/><ellipse cx="845" cy="219" rx="12" ry="5" transform="rotate(-25 845 219)"/></g>
+  <text x="533" y="177" text-anchor="middle" class="label" fill="#2E6A3E">A-line · ♀</text><text x="533" y="192" text-anchor="middle" class="small">S, rr · male sterile</text>
+  <text x="815" y="177" text-anchor="middle" class="label" fill="#8B4724">R-line · ♂</text><text x="815" y="192" text-anchor="middle" class="small">N/S, RR · restorer</text>
+  <path d="M770 238H601" fill="none" stroke="#2E6A3E" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#a)"/>
+  <text x="684" y="227" text-anchor="middle" class="small" fill="#8B4724">R-bearing pollen</text>
+  <path d="M533 267V286H687" fill="none" stroke="#2E6A3E" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="492" y="300" width="372" height="82" rx="6" fill="#E7F0F8" stroke="#2C5880"/>
+  <text x="678" y="323" text-anchor="middle" class="label" fill="#2C5880">A × R → 100% FERTILE F₁ HYBRID</text>
+  <text x="678" y="344" text-anchor="middle" class="small">S, Rr · dominant R restores pollen fertility</text>
+  <text x="678" y="361" text-anchor="middle" class="small" font-weight="700">Harvest A rows → vigorous hybrid seed for farmers</text>
+
+  <rect x="24" y="416" width="872" height="100" rx="7" fill="#F9E9EE" stroke="#A02E4E"/>
+  <text x="40" y="439" class="label" fill="#A02E4E">TGMS TWO-LINE SHORTCUT · TEMPERATURE SWITCHES THE SAME LINE</text>
+  <rect x="40" y="451" width="202" height="48" rx="5" fill="#FFFFFF"/><text x="141" y="471" text-anchor="middle" class="label">Critical low temperature</text><text x="141" y="489" text-anchor="middle" class="small" fill="#2E6A3E">Fertile → multiply TGMS line</text>
+  <path d="M251 475H292" stroke="#A02E4E" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="302" y="451" width="220" height="48" rx="5" fill="#FFFFFF"/><text x="412" y="471" text-anchor="middle" class="label">Critical high temperature</text><text x="412" y="489" text-anchor="middle" class="small" fill="#A02E4E">Sterile → use as seed parent</text>
+  <path d="M531 475H572" stroke="#A02E4E" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="582" y="451" width="298" height="48" rx="5" fill="#FFFFFF"/><text x="731" y="471" text-anchor="middle" class="label">TGMS sterile × any fertile pollinator</text><text x="731" y="489" text-anchor="middle" class="small" fill="#2C5880">F₁ hybrid · no separate B maintainer needed</text>
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">B maintains sterility (A × B → A); R restores fertility (A × R → fertile S, Rr F₁). Keep both crossing plots isolated.</text>
+</svg>

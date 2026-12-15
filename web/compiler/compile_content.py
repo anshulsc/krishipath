@@ -78,6 +78,21 @@ from deep_u01_u05 import DEEP_U01_U05
 from deep_u06_u10 import DEEP_U06_U10
 from deep_u11_u15 import DEEP_U11_U15
 from deep_u16_u20 import DEEP_U16_U20
+from main_facts_highlights import FLAGSHIP_MAIN_FACTS
+from svg_map_p01_p02 import SVG_DIAGRAMS_P01_P02
+from svg_map_p03_p04 import SVG_DIAGRAMS_P03_P04
+from svg_map_u01_u10 import SVG_DIAGRAMS_U01_U10
+from svg_map_u11_u20 import SVG_DIAGRAMS_U11_U20
+
+ALL_SVG_DIAGRAMS: List[Dict[str, Any]] = (
+    SVG_DIAGRAMS_P01_P02
+    + SVG_DIAGRAMS_P03_P04
+    + SVG_DIAGRAMS_U01_U10
+    + SVG_DIAGRAMS_U11_U20
+)
+SVG_BY_LEAF: Dict[str, List[Dict[str, Any]]] = {}
+for svg_spec in ALL_SVG_DIAGRAMS:
+    SVG_BY_LEAF.setdefault(svg_spec["leafId"], []).append(svg_spec)
 
 DEEP_CHAPTER_ELABORATIONS: Dict[str, str] = {
     **DEEP_P01_P02,
@@ -339,6 +354,7 @@ class Compiler:
         self.all_bilingual_terms: Dict[str, Dict[str, Any]] = {}
         self.all_flashcards: List[Dict[str, Any]] = []
         self.search_docs: List[Dict[str, Any]] = []
+        self.svg_atlas_entries: List[Dict[str, Any]] = []
 
     def optimize_figure(self, src_path: Path, unit_hint: str) -> Dict[str, Any]:
         key = str(src_path.resolve())
@@ -504,6 +520,16 @@ class Compiler:
             title = re.sub(r"^worked(?:\s+(?:example|calculation))?\s*[—–:-]?\s*", "", lead, flags=re.I)
             title = title.strip("() ")
             return "worked", "Worked example", body, (title[:1].upper() + title[1:]) if title else None
+        if len(lead) <= 95 and low.startswith(("memory aid", "mnemonic", "quick spotter", "mental splitting")):
+            return "memo", "Memory Aid", body, None
+        if len(lead) <= 95 and low.startswith((
+            "key fact", "key exam", "takeaway", "remember", "core insight", "golden rule",
+            "the golden", "policy milestone", "exam insight", "exam habit", "important rule",
+            "key distinction", "critical exam distinction", "critical distinction",
+            "helpful conversion", "four crucial", "five essential", "three core",
+            "three classic", "instant combinatorial", "rule ",
+        )):
+            return "fact", lead, body, None
         if len(lead) > 40:
             return None
         if "trap" in low:
@@ -582,6 +608,81 @@ class Compiler:
                 })
             i += 1
         return out
+
+    def inject_main_facts_for_leaf(
+        self,
+        lid: str,
+        parsed_blocks: List[Dict[str, Any]],
+    ) -> None:
+        if lid not in FLAGSHIP_MAIN_FACTS:
+            return
+        parsed_blocks.insert(0, {
+            "type": "callout",
+            "kind": "fact",
+            "label": "Main Exam Facts at a Glance",
+            "title": None,
+            "content": self.clean_inline(FLAGSHIP_MAIN_FACTS[lid], False),
+            "auditContent": self.clean_inline(FLAGSHIP_MAIN_FACTS[lid], True),
+            "leafId": lid,
+        })
+
+    def inject_svg_diagrams_for_leaf(
+        self,
+        meta: Dict[str, Any],
+        uid: str,
+        lid: str,
+        parsed_blocks: List[Dict[str, Any]],
+        chapter_figs: List[Dict[str, Any]],
+        next_fig_num: int,
+    ) -> int:
+        if lid not in SVG_BY_LEAF:
+            return next_fig_num
+
+        used_labels = {fg["figNum"] for fg in chapter_figs}
+        for spec in SVG_BY_LEAF[lid]:
+            svg_path = WEB_PUBLIC / "figures" / "svg" / spec["filename"]
+            if not svg_path.is_file():
+                raise FileNotFoundError(f"Missing SVG figure {svg_path}")
+
+            fig_label = f"{meta['number']}.{next_fig_num}"
+            while fig_label in used_labels:
+                next_fig_num += 1
+                fig_label = f"{meta['number']}.{next_fig_num}"
+            next_fig_num += 1
+            used_labels.add(fig_label)
+            fig_obj = {
+                "type": "figure",
+                "figId": spec["figId"],
+                "figNum": fig_label,
+                "url": f"./figures/svg/{spec['filename']}",
+                "width": int(spec.get("width", 920)),
+                "height": int(spec.get("height", 540)),
+                "caption": spec["caption"],
+                "auditCaption": spec["caption"],
+                "credit": spec.get("credit", "KrishiPath Editorial Visual Diagram"),
+                "auditCredit": spec.get("credit", "KrishiPath Editorial Visual Diagram"),
+                "unitId": uid,
+                "leafId": lid,
+                "category": spec.get("category") or infer_figure_category(spec["caption"], uid),
+            }
+
+            after_heading = spec.get("afterHeading", "").lower()
+            heading_idx = next((
+                idx for idx, block in enumerate(parsed_blocks)
+                if after_heading
+                and block["type"] == "heading"
+                and after_heading in block["text"].lower()
+            ), None)
+            if heading_idx is None:
+                insert_at = min(2, len(parsed_blocks))
+            else:
+                insert_at = heading_idx + 1
+                if insert_at < len(parsed_blocks) and parsed_blocks[insert_at]["type"] == "prose":
+                    insert_at += 1
+            parsed_blocks.insert(insert_at, fig_obj)
+            chapter_figs.append(fig_obj)
+            self.svg_atlas_entries.append(fig_obj)
+        return next_fig_num
 
     def parse_question_chunk(self, lines: List[str], qid: str, unit_id: str) -> Dict[str, Any]:
         lines = list(lines)
@@ -700,9 +801,10 @@ class Compiler:
         leaves_data: List[Dict[str, Any]] = []
         current_leaf_blocks: List[str] = []
         current_leaf_meta = None
+        next_svg_fig_num = 1
 
         def flush_leaf():
-            nonlocal current_leaf_blocks, current_leaf_meta
+            nonlocal current_leaf_blocks, current_leaf_meta, next_svg_fig_num
             if current_leaf_meta is None:
                 return
             lid = current_leaf_meta["id"]
@@ -717,6 +819,10 @@ class Compiler:
                     split_blocks(DEEP_CHAPTER_ELABORATIONS[lid]), uid, lid, chapter_figs
                 )
                 parsed_blocks.extend(deep_blocks)
+            next_svg_fig_num = self.inject_svg_diagrams_for_leaf(
+                meta, uid, lid, parsed_blocks, chapter_figs, next_svg_fig_num
+            )
+            self.inject_main_facts_for_leaf(lid, parsed_blocks)
             leaf_figs = [b for b in parsed_blocks if b["type"] == "figure"]
             # Estimate reading minutes (~170 wpm for technical material; include table words)
             wc = 0
@@ -916,6 +1022,10 @@ class Compiler:
                         split_blocks(DEEP_CHAPTER_ELABORATIONS[lid]), uid, lid, chapter_figs
                     )
                     parsed_blocks.extend(deep_blocks)
+                next_svg_fig_num = self.inject_svg_diagrams_for_leaf(
+                    meta, uid, lid, parsed_blocks, chapter_figs, next_svg_fig_num
+                )
+                self.inject_main_facts_for_leaf(lid, parsed_blocks)
                 wc = 0
                 for b in parsed_blocks:
                     if b["type"] == "table":
@@ -936,7 +1046,7 @@ class Compiler:
                     "hindi": spec["hindi"],
                     "visual": bool(spec.get("visual", False)),
                     "blocks": parsed_blocks,
-                    "figureCount": 0,
+                    "figureCount": sum(1 for b in parsed_blocks if b["type"] == "figure"),
                     "estimatedMinutes": est_min,
                     "wordCount": wc,
                     "exercises": [],
@@ -1269,6 +1379,22 @@ class Compiler:
                     "leaves": t_leaves,
                 })
 
+        raster_fig_labels = {
+            fg["figNum"] for fg in chapter_figs if not fg["url"].endswith(".svg")
+        }
+        assigned_svg_labels = set()
+        next_svg_fig_num = 1
+        for fg in chapter_figs:
+            if not fg["url"].endswith(".svg"):
+                continue
+            fig_label = f"{meta['number']}.{next_svg_fig_num}"
+            while fig_label in raster_fig_labels or fig_label in assigned_svg_labels:
+                next_svg_fig_num += 1
+                fig_label = f"{meta['number']}.{next_svg_fig_num}"
+            fg["figNum"] = fig_label
+            assigned_svg_labels.add(fig_label)
+            next_svg_fig_num += 1
+
         # Deduplicate chapter figures
         seen_f, unique_figs = set(), []
         for fg in chapter_figs:
@@ -1525,7 +1651,7 @@ class Compiler:
             elif cur_v is not None and not b.startswith("# "):
                 cur_v["notes"].append(self.clean_inline(b, False))
 
-        # 6. Picture Atlas (all 304 figures)
+        # 6. Picture Atlas
         atlas = []
         pa_text = (APPENDICES_DIR / "picture_atlas.md").read_text(encoding="utf-8")
         cur_unit, cur_topic, cur_leaf = "", "", ""
@@ -1587,6 +1713,37 @@ class Compiler:
                 "leafId": cur_l_m,
                 "url": img_info["url"],
                 "body": f"{caption} {item['leafTitle']} {cat}",
+            })
+
+        for fig in self.svg_atlas_entries:
+            uid = fig["unitId"]
+            lid = fig["leafId"]
+            leaf_info = self.leaf_map.get(lid, {})
+            item = {
+                "figId": fig["figId"],
+                "figNum": fig["figNum"],
+                "unitId": uid,
+                "bookId": self.chapter_meta[uid]["bookId"],
+                "chapterTitle": self.chapter_meta[uid]["title"],
+                "leafId": lid,
+                "sectionNum": leaf_info.get("sectionNum", ""),
+                "leafTitle": leaf_info.get("title", ""),
+                "url": fig["url"],
+                "width": fig["width"],
+                "height": fig["height"],
+                "caption": fig["caption"],
+                "credit": fig["credit"],
+                "category": fig["category"],
+            }
+            atlas.append(item)
+            self.search_docs.append({
+                "id": f"fig:{fig['figId']}",
+                "kind": "figure",
+                "title": f"{fig['figId']} — {item['chapterTitle']}",
+                "unitId": uid,
+                "leafId": lid,
+                "url": fig["url"],
+                "body": f"{fig['caption']} {item['leafTitle']} {fig['category']}",
             })
 
         # Add curated Picture-ID flashcards (every 2nd or high-value visual across atlas, ~120 cards)
@@ -2033,7 +2190,7 @@ class Compiler:
                 "parts": parts_out,
             }
 
-        print("Compiling reference vaults & 304-figure Picture Atlas...")
+        print("Compiling reference vaults & Picture Atlas...")
         vaults = self.compile_vaults()
         (OUT_DATA / "vaults.json").write_text(json.dumps(vaults, ensure_ascii=False), encoding="utf-8")
 

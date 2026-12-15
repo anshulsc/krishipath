@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2C5880"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2E6A3E"/></marker>
+    <style>text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#1C2520;font-size:12px}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{font-size:12px;fill:#5A6560}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.panel{fill:#fff;stroke:#D6D0C4}</style>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">Z-Scheme Light Reactions &amp; C₄ Kranz Carbon Pump</text>
+  <text x="24" y="54" class="subtitle">Light-driven electron flow makes ATP + NADPH; spatial CO₂ concentration protects RuBisCO from oxygenation</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+
+  <rect x="24" y="80" width="478" height="440" rx="7" class="panel"/>
+  <text x="40" y="104" class="label" fill="#2C5880">A · NON-CYCLIC ELECTRON FLOW</text>
+  <line x1="58" y1="369" x2="58" y2="133" stroke="#5A6560"/><text x="48" y="152" transform="rotate(-90 48 152)" class="small muted">Increasing redox energy</text>
+  <g stroke="#E4DFD3" stroke-dasharray="3 4"><line x1="78" y1="341" x2="448" y2="341"/><line x1="78" y1="275" x2="448" y2="275"/><line x1="78" y1="210" x2="448" y2="210"/><line x1="78" y1="145" x2="448" y2="145"/></g>
+  <path d="M93 343H141L190 220H239L279 300H321L363 164H408" fill="none" stroke="#2C5880" stroke-width="3"/>
+  <g fill="#FFFFFF" stroke="#2C5880" stroke-width="2"><circle cx="93" cy="343" r="6"/><circle cx="141" cy="343" r="6"/><circle cx="190" cy="220" r="8" fill="#E9F3EC" stroke="#2E6A3E"/><circle cx="239" cy="220" r="6"/><circle cx="279" cy="300" r="6"/><circle cx="321" cy="300" r="6"/><circle cx="363" cy="164" r="8" fill="#E9F3EC" stroke="#2E6A3E"/><circle cx="408" cy="164" r="6"/></g>
+  <path d="M142 326L183 232M322 284L358 178" stroke="#9A6B1E" stroke-width="3" marker-end="url(#a)"/>
+  <g stroke="#9A6B1E" stroke-width="2"><path d="M151 176L164 157M164 176L177 157M331 120L344 101M344 120L357 101"/></g>
+  <text x="116" y="191" class="small" fill="#9A6B1E">hν · light</text><text x="337" y="137" class="small" fill="#9A6B1E">hν · light</text>
+  <g class="small" font-weight="700"><text x="83" y="365">H₂O</text><text x="153" y="231">PS-II · P680</text><text x="211" y="205">PQ</text><text x="254" y="323">Cyt b₆f</text><text x="326" y="317">PC</text><text x="337" y="143">PS-I · P700</text></g>
+  <path d="M93 343L72 343L72 321" stroke="#2C5880" marker-end="url(#a)"/><text x="78" y="309" class="small">OEC · Mn/Ca/Cl</text><text x="78" y="326" class="small">O₂ + 4H⁺ + 4e⁻</text>
+  <path d="M409 164H443V207" fill="none" stroke="#2C5880" stroke-width="2" marker-end="url(#a)"/><text x="451" y="155" text-anchor="middle" class="small">Fd</text><text x="451" y="220" text-anchor="middle" class="small" font-weight="700">NADPH</text>
+  <rect x="74" y="387" width="390" height="15" rx="3" fill="#FAF3E3" stroke="#9A6B1E"/>
+  <text x="82" y="380" class="small muted">Thylakoid lumen · H⁺ accumulates</text><text x="456" y="423" text-anchor="end" class="small muted">Stroma</text>
+  <path d="M266 395V420H299V395M277 387V365" fill="#E7F0F8" stroke="#2C5880" stroke-width="2"/>
+  <path d="M277 414V370" stroke="#2E6A3E" stroke-width="2" marker-end="url(#g)"/>
+  <text x="310" y="378" class="small" font-weight="700" fill="#2C5880">ATP synthase</text><text x="310" y="396" class="small">ADP + Pi → ATP</text>
+  <rect x="40" y="449" width="446" height="52" rx="5" fill="#E9F3EC"/>
+  <text x="54" y="470" class="label" fill="#2E6A3E">PHOTOLYSIS + TWO PHOTOSYSTEMS</text><text x="54" y="490" class="small">Water supplies electrons; ATP and NADPH leave for the Calvin cycle.</text>
+
+  <rect x="518" y="80" width="378" height="440" rx="7" class="panel"/>
+  <text x="534" y="104" class="label" fill="#2E6A3E">B · KRANZ ANATOMY · C₄ LOOP</text>
+  <ellipse cx="618" cy="252" rx="75" ry="126" fill="#E9F3EC" stroke="#2E6A3E" stroke-width="2"/>
+  <ellipse cx="796" cy="252" rx="75" ry="126" fill="#FAF3E3" stroke="#9A6B1E" stroke-width="2"/>
+  <text x="618" y="150" text-anchor="middle" class="label" fill="#2E6A3E">MESOPHYLL CELL</text><text x="796" y="150" text-anchor="middle" class="label" fill="#9A6B1E">BUNDLE SHEATH</text>
+  <text x="618" y="181" text-anchor="middle" class="small">CO₂ + PEP</text><text x="618" y="200" text-anchor="middle" class="small" font-weight="700">PEP carboxylase</text><text x="618" y="220" text-anchor="middle" class="small">↓</text><text x="618" y="239" text-anchor="middle" class="small">OAA → Malate (4C)</text><text x="618" y="262" text-anchor="middle" class="small muted">Initial fixation</text>
+  <text x="796" y="185" text-anchor="middle" class="small">Malate → Pyruvate</text><text x="796" y="206" text-anchor="middle" class="small" font-weight="700">CO₂ released</text><text x="796" y="226" text-anchor="middle" class="small">↓</text><text x="796" y="247" text-anchor="middle" class="label" fill="#2E6A3E">RuBisCO</text><text x="796" y="267" text-anchor="middle" class="small">Calvin cycle → sugars</text>
+  <path d="M671 286Q707 306 742 286" fill="none" stroke="#2E6A3E" stroke-width="2.5" marker-end="url(#g)"/><text x="707" y="324" text-anchor="middle" class="small" fill="#2E6A3E">Malate in</text>
+  <path d="M742 335Q707 355 671 335" fill="none" stroke="#9A6B1E" stroke-width="2" marker-end="url(#a)"/><text x="707" y="374" text-anchor="middle" class="small" fill="#9A6B1E">Pyruvate back · ATP cost</text>
+  <rect x="534" y="395" width="346" height="30" rx="5" fill="#F9E9EE"/><text x="707" y="415" text-anchor="middle" class="label" fill="#A02E4E">HIGH CO₂ AT RuBisCO → ZERO PHOTORESPIRATION</text>
+  <rect x="534" y="438" width="165" height="62" rx="5" fill="#E7F0F8"/><text x="616" y="460" text-anchor="middle" class="label" fill="#2C5880">C₃ · per 6 CO₂</text><text x="616" y="482" text-anchor="middle" class="label">18 ATP + 12 NADPH</text>
+  <rect x="715" y="438" width="165" height="62" rx="5" fill="#FAF3E3"/><text x="797" y="460" text-anchor="middle" class="label" fill="#9A6B1E">C₄ · per 6 CO₂</text><text x="797" y="482" text-anchor="middle" class="label">30 ATP + 12 NADPH</text>
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">PS-II → PS-I yields NADPH and a proton gradient for ATP; C₄ spends 12 extra ATP per glucose to suppress photorespiration.</text>
+</svg>

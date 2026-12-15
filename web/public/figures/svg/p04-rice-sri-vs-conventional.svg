@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Rice cultivation systems and submerged soil chemistry</title>
+  <defs>
+    <marker id="arrow-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#2C5880"/></marker>
+    <g id="rice-one" fill="none" stroke="#2E6A3E" stroke-width="1.7" stroke-linecap="round"><path d="M0 0Q-5-15-13-22M0 0Q0-21 3-30M0 0Q8-16 15-21M0 0Q-10-6-17-8"/></g>
+    <g id="rice-clump" fill="none" stroke="#2E6A3E" stroke-width="1.5" stroke-linecap="round"><path d="M-5 0Q-10-14-16-20M-5 0Q-3-17-3-26M0 0Q-4-18-10-25M0 0Q4-20 7-28M5 0Q9-15 18-20M5 0Q4-13 3-24"/></g>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">Rice Cultivation Systems &amp; Submerged Soil Chemistry</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">Plant architecture above ground and nitrogen placement below water determine efficiency</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+  <rect x="24" y="82" width="510" height="440" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="42" y="106" font-size="13" font-weight="700" fill="#2E6A3E">FIELD ESTABLISHMENT • TWO SYSTEMS</text>
+  <rect x="40" y="122" width="231" height="382" rx="7" fill="#E7F0F8"/>
+  <rect x="287" y="122" width="231" height="382" rx="7" fill="#E9F3EC"/>
+  <text x="155" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#2C5880">CONVENTIONAL</text>
+  <text x="155" y="165" text-anchor="middle" font-size="12" fill="#1C2520">Transplanting</text>
+  <text x="402" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#2E6A3E">SRI</text>
+  <text x="402" y="165" text-anchor="middle" font-size="12" fill="#1C2520">System of Rice Intensification</text>
+  <path d="M52 289Q155 274 259 289V327H52Z" fill="#CFC0A0"/>
+  <path d="M52 281Q155 266 259 281V294H52Z" fill="#A9C6DC"/>
+  <path d="M299 313Q402 298 506 313V351H299Z" fill="#CFC0A0"/>
+  <path d="M299 313Q402 298 506 313" fill="none" stroke="#9A6B1E"/>
+  <!-- Conventional dense clumps -->
+  <g>
+    <use href="#rice-clump" transform="translate(73 280)"/><use href="#rice-clump" transform="translate(112 276)"/><use href="#rice-clump" transform="translate(151 272)"/><use href="#rice-clump" transform="translate(190 276)"/><use href="#rice-clump" transform="translate(229 280)"/>
+    <use href="#rice-clump" transform="translate(73 239) scale(.85)"/><use href="#rice-clump" transform="translate(112 235) scale(.85)"/><use href="#rice-clump" transform="translate(151 232) scale(.85)"/><use href="#rice-clump" transform="translate(190 235) scale(.85)"/><use href="#rice-clump" transform="translate(229 239) scale(.85)"/>
+    <use href="#rice-clump" transform="translate(73 206) scale(.66)"/><use href="#rice-clump" transform="translate(112 202) scale(.66)"/><use href="#rice-clump" transform="translate(151 200) scale(.66)"/><use href="#rice-clump" transform="translate(190 202) scale(.66)"/><use href="#rice-clump" transform="translate(229 206) scale(.66)"/>
+  </g>
+  <!-- SRI single square plants -->
+  <g>
+    <use href="#rice-one" transform="translate(322 311)"/><use href="#rice-one" transform="translate(402 301)"/><use href="#rice-one" transform="translate(482 311)"/>
+    <use href="#rice-one" transform="translate(322 263) scale(.86)"/><use href="#rice-one" transform="translate(402 253) scale(.86)"/><use href="#rice-one" transform="translate(482 263) scale(.86)"/>
+    <use href="#rice-one" transform="translate(322 221) scale(.7)"/>
+    <use href="#rice-one" transform="translate(402 211) scale(.7)"/><use href="#rice-one" transform="translate(482 221) scale(.7)"/>
+  </g>
+  <path d="M322 339H482M322 334V344M482 334V344" stroke="#2E6A3E"/>
+  <text x="402" y="360" text-anchor="middle" font-size="11.5" fill="#2E6A3E">25 × 25 cm square spacing</text>
+  <path d="M68 335H243M68 330V340M243 330V340" stroke="#2C5880"/>
+  <text x="155" y="356" text-anchor="middle" font-size="11.5" fill="#2C5880">20 × 10 cm • dense clumps</text>
+  <g font-size="12" fill="#1C2520">
+    <text x="54" y="389"><tspan font-weight="700" fill="#2C5880">Age</tspan><tspan dx="8">21–25 days</tspan></text><text x="54" y="411"><tspan font-weight="700" fill="#2C5880">Hill</tspan><tspan dx="8">2–3 seedlings</tspan></text><text x="54" y="433"><tspan font-weight="700" fill="#2C5880">Seed</tspan><tspan dx="8">40–50 kg/ha</tspan></text><text x="54" y="455"><tspan font-weight="700" fill="#2C5880">Water</tspan><tspan dx="8">continuous flooding</tspan></text><text x="54" y="482" fill="#5A6560">More seed and standing water</text>
+    <text x="301" y="389"><tspan font-weight="700" fill="#2E6A3E">Age</tspan><tspan dx="8">8–12 days</tspan></text><text x="301" y="411"><tspan font-weight="700" fill="#2E6A3E">Hill</tspan><tspan dx="8">ONE seedling</tspan></text><text x="301" y="433"><tspan font-weight="700" fill="#2E6A3E">Seed</tspan><tspan dx="8">5–8 kg/ha</tspan></text><text x="301" y="455"><tspan font-weight="700" fill="#2E6A3E">Water</tspan><tspan dx="8">AWD moist</tspan></text><text x="301" y="477"><tspan font-weight="700" fill="#2E6A3E">Soil</tspan><tspan dx="8">Cono-weeder aeration</tspan></text><text x="301" y="496" fill="#5A6560">Wide square grid; young plant</text>
+  </g>
+  <rect x="550" y="82" width="346" height="440" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="568" y="106" font-size="13" font-weight="700" fill="#2C5880">FLOODED PADDY • SOIL CROSS-SECTION</text>
+  <g transform="translate(575 129)">
+    <path d="M0 48Q26 39 52 48T104 48T156 48T208 48T280 48V90H0Z" fill="#DCEBF4"/>
+    <path d="M0 90H280V111H0Z" fill="#A87545"/>
+    <path d="M0 111H280V278H0Z" fill="#66584A"/>
+    <path d="M0 97H280" stroke="#E7F0F8" stroke-dasharray="3 4" opacity=".55"/>
+    <path d="M38 48Q38 23 24 7M38 48Q43 19 52 5M38 48Q51 29 66 25M185 48Q183 20 169 6M185 48Q188 17 196 0M185 48Q198 24 213 16" fill="none" stroke="#2E6A3E" stroke-width="2"/>
+    <path d="M38 111V143M32 122L38 143 45 122M185 111V142M178 124L185 142 192 124" fill="none" stroke="#E4DFD3"/>
+    <text x="132" y="36" font-size="11.5" fill="#2C5880">Standing water</text>
+    <text x="12" y="80" font-size="11.5" fill="#2C5880">water–soil interface</text>
+    <text x="12" y="106" font-size="12" font-weight="700" fill="#FFFFFF">OXIDIZED ZONE • only 1–10 mm</text>
+    <text x="12" y="139" font-size="12" font-weight="700" fill="#FFFFFF">REDUCED ANAEROBIC ZONE</text>
+    <text x="12" y="162" font-size="11.5" fill="#FFFFFF">Ammoniacal N is retained below oxidized layer</text>
+    <g opacity=".8"><circle cx="36" cy="199" r="4" fill="#A9C6DC"/><circle cx="52" cy="184" r="3" fill="#A9C6DC"/><circle cx="222" cy="229" r="4" fill="#A9C6DC"/><path d="M85 215H115M100 200V230" stroke="#CFC0A0"/><path d="M186 192H216M201 177V207" stroke="#CFC0A0"/></g>
+  </g>
+  <path d="M813 416H862V318" fill="none" stroke="#2C5880" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <text x="723" y="430" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6A3E">Put ammoniacal / urea N here</text>
+  <text x="723" y="450" text-anchor="middle" font-size="11.5" fill="#1C2520">Deep placement avoids loss near surface</text>
+  <rect x="568" y="466" width="310" height="40" rx="6" fill="#F7ECE5" stroke="#8B4724"/>
+  <text x="723" y="483" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8B4724">Surface oxidized layer: nitrification</text>
+  <text x="723" y="499" text-anchor="middle" font-size="11.5" fill="#8B4724">Nitrate then leaches down → denitrification loss</text>
+  <rect x="24" y="540" width="872" height="28" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="559" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">KEY EXAM TAKEAWAY </tspan><tspan dx="8">SRI = young single seedlings + wide squares + AWD; place N below oxidized layer.</tspan></text>
+</svg>

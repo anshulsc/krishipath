@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Active to passive voice conversion engine</title>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#5A6560"/></marker></defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">Active → Passive • Voice Conversion Engine</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">Exchange subject and object, identify the tense, then rebuild the verb</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+
+  <rect x="24" y="82" width="872" height="78" rx="9" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#2E6A3E">TENSE NEVER CHANGES; ALWAYS be + V3</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="43" y="114" width="95" height="31" rx="6" fill="#FFFFFF" stroke="#2E6A3E"/><text x="90" y="134" font-weight="700" fill="#2E6A3E">SUBJECT</text>
+    <rect x="153" y="114" width="88" height="31" rx="6" fill="#FFFFFF"/><text x="197" y="134" fill="#1C2520">verb</text>
+    <rect x="256" y="114" width="95" height="31" rx="6" fill="#FFFFFF" stroke="#8B4724"/><text x="303" y="134" font-weight="700" fill="#8B4724">OBJECT</text>
+    <path d="M382 130 H425" stroke="#5A6560" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="450" y="114" width="95" height="31" rx="6" fill="#FFFFFF" stroke="#8B4724"/><text x="497" y="134" font-weight="700" fill="#8B4724">OBJECT</text>
+    <rect x="560" y="114" width="108" height="31" rx="6" fill="#FFFFFF"/><text x="614" y="134" font-weight="700" fill="#2C5880">be + V3</text>
+    <rect x="683" y="114" width="193" height="31" rx="6" fill="#FFFFFF" stroke="#2E6A3E"/><text x="779" y="134" font-weight="700" fill="#2E6A3E">by + SUBJECT</text>
+  </g>
+  <path d="M91 146 C170 169 277 169 300 148" fill="none" stroke="#8B4724" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M303 111 C375 77 90 75 90 110" fill="none" stroke="#2E6A3E" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="25" y="181" font-size="13" font-weight="700" fill="#1C2520">8 TENSE SWITCHES • active verb → passive verb</text>
+  <g text-anchor="middle">
+    <rect x="24" y="193" width="205" height="82" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+    <text x="126" y="215" font-size="12.5" font-weight="700" fill="#2E6A3E">SIMPLE PRESENT</text><text x="126" y="238" font-size="11.5" fill="#1C2520">V1 / V1+s</text><text x="126" y="259" font-size="12" font-weight="700" fill="#2C5880">is / am / are + V3</text>
+    <rect x="246" y="193" width="205" height="82" rx="7" fill="#E7F0F8" stroke="#2C5880"/>
+    <text x="348" y="215" font-size="12.5" font-weight="700" fill="#2C5880">PRESENT CONTINUOUS</text><text x="348" y="238" font-size="11.5" fill="#1C2520">is / am / are + V-ing</text><text x="348" y="259" font-size="11.5" font-weight="700" fill="#2C5880">is / am / are + being + V3</text>
+    <rect x="468" y="193" width="205" height="82" rx="7" fill="#F7ECE5" stroke="#8B4724"/>
+    <text x="570" y="215" font-size="12.5" font-weight="700" fill="#8B4724">PRESENT PERFECT</text><text x="570" y="238" font-size="11.5" fill="#1C2520">has / have + V3</text><text x="570" y="259" font-size="11.5" font-weight="700" fill="#2C5880">has / have + been + V3</text>
+    <rect x="690" y="193" width="206" height="82" rx="7" fill="#F9E9EE" stroke="#A02E4E"/>
+    <text x="793" y="215" font-size="12.5" font-weight="700" fill="#A02E4E">SIMPLE PAST</text><text x="793" y="238" font-size="11.5" fill="#1C2520">V2</text><text x="793" y="259" font-size="12" font-weight="700" fill="#2C5880">was / were + V3</text>
+
+    <rect x="24" y="286" width="205" height="82" rx="7" fill="#E7F0F8" stroke="#2C5880"/>
+    <text x="126" y="308" font-size="12.5" font-weight="700" fill="#2C5880">PAST CONTINUOUS</text><text x="126" y="331" font-size="11.5" fill="#1C2520">was / were + V-ing</text><text x="126" y="352" font-size="11.5" font-weight="700" fill="#2C5880">was / were + being + V3</text>
+    <rect x="246" y="286" width="205" height="82" rx="7" fill="#F7ECE5" stroke="#8B4724"/>
+    <text x="348" y="308" font-size="12.5" font-weight="700" fill="#8B4724">PAST PERFECT</text><text x="348" y="331" font-size="11.5" fill="#1C2520">had + V3</text><text x="348" y="352" font-size="12" font-weight="700" fill="#2C5880">had + been + V3</text>
+    <rect x="468" y="286" width="205" height="82" rx="7" fill="#FAF3E3" stroke="#9A6B1E"/>
+    <text x="570" y="308" font-size="12.5" font-weight="700" fill="#9A6B1E">SIMPLE FUTURE</text><text x="570" y="331" font-size="11.5" fill="#1C2520">will / shall + V1</text><text x="570" y="352" font-size="11.5" font-weight="700" fill="#2C5880">will / shall + be + V3</text>
+    <rect x="690" y="286" width="206" height="82" rx="7" fill="#FAF3E3" stroke="#9A6B1E"/>
+    <text x="793" y="308" font-size="12.5" font-weight="700" fill="#9A6B1E">FUTURE PERFECT</text><text x="793" y="331" font-size="11.5" fill="#1C2520">will / shall have + V3</text><text x="793" y="352" font-size="11.5" font-weight="700" fill="#2C5880">will / shall have + been + V3</text>
+  </g>
+
+  <g>
+    <rect x="24" y="385" width="274" height="121" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+    <circle cx="51" cy="411" r="14" fill="#2E6A3E"/><text x="51" y="416" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">?</text>
+    <text x="75" y="416" font-size="13" font-weight="700" fill="#2E6A3E">WHO → BY WHOM</text>
+    <text x="42" y="442" font-size="12" fill="#1C2520">Who wrote this letter?</text>
+    <path d="M49 453 H270" stroke="#D6D0C4"/>
+    <text x="42" y="474" font-size="12" font-weight="700" fill="#2C5880">By whom was this letter written?</text>
+    <text x="42" y="493" font-size="11.5" fill="#5A6560">The question word also moves.</text>
+
+    <rect x="323" y="385" width="274" height="121" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+    <circle cx="350" cy="411" r="14" fill="#8B4724"/><text x="350" y="416" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">!</text>
+    <text x="374" y="416" font-size="13" font-weight="700" fill="#8B4724">IMPERATIVES</text>
+    <text x="341" y="442" font-size="12.5" font-weight="700" fill="#2C5880">Let + object + be + V3</text>
+    <text x="341" y="466" font-size="12" fill="#1C2520">Open the door.</text>
+    <text x="341" y="487" font-size="12" font-weight="700" fill="#8B4724">Let the door be opened.</text>
+
+    <rect x="622" y="385" width="274" height="121" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+    <circle cx="649" cy="411" r="14" fill="#A02E4E"/><text x="649" y="416" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">↔</text>
+    <text x="673" y="416" font-size="13" font-weight="700" fill="#A02E4E">NON-“by” PREPOSITIONS</text>
+    <text x="640" y="443" font-size="12" fill="#1C2520">known <tspan font-weight="700" fill="#A02E4E">to</tspan> • surprised <tspan font-weight="700" fill="#A02E4E">at</tspan></text>
+    <text x="640" y="465" font-size="12" fill="#1C2520">pleased <tspan font-weight="700" fill="#A02E4E">with</tspan> • contained <tspan font-weight="700" fill="#A02E4E">in</tspan></text>
+    <text x="640" y="488" font-size="11.5" fill="#5A6560">Keep the verb's fixed preposition.</text>
+  </g>
+
+  <rect x="24" y="528" width="872" height="36" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="551" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">EXAMPLE </tspan><tspan dx="8">The farmer sows seeds → Seeds are sown by the farmer.</tspan></text>
+</svg>

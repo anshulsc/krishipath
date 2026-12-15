@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#A02E4E"/></marker><style>text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#1C2520;font-size:12px}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{font-size:12px;fill:#5A6560}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.panel{fill:#fff;stroke:#D6D0C4}</style></defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">Thermal Death Kinetics, 12D Canning &amp; Hurdle Technology</text>
+  <text x="24" y="54" class="subtitle">Logarithmic survivors define D and F₀; several mild preservation stresses together stop microbial recovery</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+
+  <rect x="24" y="80" width="500" height="440" rx="7" class="panel"/>
+  <text x="40" y="104" class="label" fill="#A02E4E">A · SEMI-LOG SURVIVOR CURVE</text>
+  <text x="40" y="123" class="small muted">C. botulinum reference process at 121.1°C</text>
+  <line x1="74" y1="366" x2="488" y2="366" stroke="#1C2520" stroke-width="1.5"/><line x1="74" y1="366" x2="74" y2="140" stroke="#1C2520" stroke-width="1.5"/>
+  <g stroke="#E4DFD3" stroke-dasharray="3 4"><line x1="74" y1="148" x2="488" y2="148"/><line x1="74" y1="184" x2="488" y2="184"/><line x1="74" y1="220" x2="488" y2="220"/><line x1="74" y1="256" x2="488" y2="256"/><line x1="74" y1="292" x2="488" y2="292"/><line x1="74" y1="328" x2="488" y2="328"/></g>
+  <g class="small muted" text-anchor="end"><text x="64" y="152">0</text><text x="64" y="188">−2</text><text x="64" y="224">−4</text><text x="64" y="260">−6</text><text x="64" y="296">−8</text><text x="64" y="332">−10</text><text x="64" y="370">−12</text></g>
+  <text x="45" y="252" transform="rotate(-90 45 252)" text-anchor="middle" class="label">log₁₀ survivors</text><text x="281" y="388" text-anchor="middle" class="label">Heating time at 121.1°C →</text>
+  <path d="M90 148L454 364" stroke="#A02E4E" stroke-width="3.5"/>
+  <circle cx="90" cy="148" r="5" fill="#A02E4E"/><circle cx="208" cy="218" r="4" fill="#9A6B1E"/><circle cx="238" cy="236" r="4" fill="#9A6B1E"/><circle cx="454" cy="364" r="5" fill="#2E6A3E"/>
+  <path d="M208 218H252V236H238" fill="none" stroke="#9A6B1E" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M252 218H264M252 236H264M260 221V233M264 227H279" stroke="#9A6B1E" stroke-width="2"/>
+  <rect x="280" y="176" width="190" height="51" rx="5" fill="#FAF3E3"/><text x="375" y="197" text-anchor="middle" class="label" fill="#9A6B1E">1-LOG DROP = D-VALUE</text><text x="375" y="216" text-anchor="middle" class="small">90% reduction · D₁₂₁ = 0.21 min</text>
+  <rect x="306" y="309" width="174" height="43" rx="5" fill="#E9F3EC"/><text x="393" y="327" text-anchor="middle" class="small" font-weight="700" fill="#2E6A3E">12D C. BOTULINUM COOK</text><text x="393" y="345" text-anchor="middle" class="label">12 × 0.21 = 2.52 min = F₀</text>
+  <rect x="40" y="403" width="468" height="101" rx="6" fill="#E7F0F8"/>
+  <text x="56" y="426" class="label" fill="#2C5880">CANNING pH 4.6 CUTOFF</text>
+  <line x1="259" y1="441" x2="259" y2="489" stroke="#A02E4E" stroke-width="3"/><text x="259" y="497" text-anchor="middle" class="small" font-weight="700" fill="#A02E4E">pH 4.6</text>
+  <text x="56" y="451" class="small" font-weight="700">pH &gt; 4.6 · LOW ACID</text><text x="56" y="471" class="small">Retort 121.1°C · control spores</text>
+  <text x="278" y="451" class="small" font-weight="700">pH ≤ 4.6 · HIGH ACID</text><text x="278" y="471" class="small">Boiling-water process ~100°C</text>
+  <text x="278" y="489" class="small muted">Acidity suppresses botulinum growth.</text>
+
+  <rect x="540" y="80" width="356" height="440" rx="7" class="panel"/>
+  <text x="556" y="104" class="label" fill="#2E6A3E">B · HURDLE TECHNOLOGY</text>
+  <text x="556" y="123" class="small muted">Each barrier is mild; their sequence is decisive</text>
+  <path d="M578 190Q620 145 665 180Q710 214 746 180Q791 144 850 187" fill="none" stroke="#9A6B1E" stroke-width="2" stroke-dasharray="5 4"/>
+  <g><circle cx="582" cy="176" r="16" fill="#F9E9EE" stroke="#A02E4E"/><path d="M572 167L560 159M592 167L604 159M570 181L555 184M594 181L609 184M577 191L571 203M589 190L595 202" stroke="#A02E4E" stroke-width="2"/><circle cx="577" cy="174" r="2"/><circle cx="587" cy="174" r="2"/></g>
+  <text x="582" y="262" text-anchor="middle" class="small" fill="#A02E4E">Microbe</text><text x="582" y="279" text-anchor="middle" class="small" fill="#A02E4E">under stress</text>
+  <g stroke-width="5" fill="none"><path d="M629 240V286H658V240" stroke="#8B4724"/><path d="M686 256V302H715V256" stroke="#A02E4E"/><path d="M743 273V319H772V273" stroke="#2C5880"/><path d="M800 289V335H829V289" stroke="#9A6B1E"/><path d="M850 306V352H879V306" stroke="#2E6A3E"/></g>
+  <path d="M646 198Q659 226 644 249Q630 273 656 295M704 251Q719 280 703 308Q691 329 712 352M761 291Q775 323 757 350Q744 374 769 389M817 326Q832 356 816 380Q806 399 818 415" fill="none" stroke="#A02E4E" stroke-width="2.5" marker-end="url(#a)"/>
+  <g class="small" font-weight="700" text-anchor="middle"><text x="644" y="232">TEMPERATURE</text><text x="701" y="248">pH</text><text x="758" y="265">aᵥ</text><text x="815" y="281">MAP</text><text x="864" y="298">PRESERVATIVE</text></g>
+  <g class="small muted" text-anchor="middle"><text x="644" y="311">heat / chill</text><text x="701" y="327">acidify</text><text x="758" y="344">dry / salt</text><text x="815" y="360">low O₂</text><text x="864" y="377">chemical</text></g>
+  <rect x="556" y="431" width="324" height="73" rx="6" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <path d="M579 449L596 478H562Z" fill="#FFFFFF" stroke="#2E6A3E" stroke-width="2"/><path d="M579 457V467M579 472V474" stroke="#2E6A3E" stroke-width="2"/>
+  <text x="611" y="453" class="label" fill="#2E6A3E">HOMEOSTASIS EXHAUSTED</text><text x="611" y="474" class="small">Microbe cannot clear every barrier;</text><text x="611" y="492" class="small">growth stops with gentler processing.</text>
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">D is time for a 90% kill; the low-acid 12D reference is F₀ = 2.52 min, while hurdles combine mild stresses.</text>
+</svg>

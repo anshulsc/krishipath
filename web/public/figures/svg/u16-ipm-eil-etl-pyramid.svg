@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#A02E4E"/></marker><style>text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#1C2520;font-size:12px}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{font-size:12px;fill:#5A6560}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.panel{fill:#fff;stroke:#D6D0C4}</style></defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">IPM Decision Thresholds, Tactical Pyramid &amp; Toxicity Labels</text>
+  <text x="24" y="54" class="subtitle">Intervene before economic injury; build control upward from prevention and reserve chemicals for the narrow apex</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+
+  <rect x="24" y="80" width="494" height="440" rx="7" class="panel"/>
+  <text x="40" y="104" class="label" fill="#2C5880">A · PEST DENSITY OVER TIME</text>
+  <line x1="70" y1="450" x2="492" y2="450" stroke="#1C2520" stroke-width="1.5"/><line x1="70" y1="450" x2="70" y2="130" stroke="#1C2520" stroke-width="1.5"/>
+  <text x="281" y="478" text-anchor="middle" class="label">Time → crop growth / pest generations</text>
+  <text x="45" y="290" transform="rotate(-90 45 290)" text-anchor="middle" class="label">Pest population density</text>
+  <g stroke="#E4DFD3" stroke-dasharray="3 4"><line x1="70" y1="171" x2="492" y2="171"/><line x1="70" y1="267" x2="492" y2="267"/><line x1="70" y1="365" x2="492" y2="365"/></g>
+  <line x1="70" y1="171" x2="492" y2="171" stroke="#A02E4E" stroke-width="3"/>
+  <rect x="82" y="134" width="244" height="30" rx="4" fill="#F9E9EE"/><text x="92" y="154" class="label" fill="#A02E4E">EIL · ECONOMIC INJURY LEVEL</text><text x="482" y="151" text-anchor="end" class="small" fill="#A02E4E">NEVER CROSS!</text>
+  <line x1="70" y1="267" x2="492" y2="267" stroke="#9A6B1E" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <rect x="82" y="274" width="263" height="30" rx="4" fill="#FAF3E3"/><text x="92" y="294" class="label" fill="#9A6B1E">ETL · ACTION THRESHOLD · SPRAY HERE</text>
+  <line x1="70" y1="365" x2="492" y2="365" stroke="#2E6A3E" stroke-width="2"/>
+  <rect x="82" y="373" width="192" height="28" rx="4" fill="#E9F3EC"/><text x="92" y="392" class="label" fill="#2E6A3E">GEP · GENERAL EQUILIBRIUM</text>
+  <path d="M72 388Q108 332 145 370T213 365Q250 350 278 293Q301 245 323 214Q352 169 372 212Q397 275 422 337Q449 383 489 356" fill="none" stroke="#2C5880" stroke-width="3.5"/>
+  <circle cx="292" cy="267" r="7" fill="#9A6B1E" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M292 250V219H255" fill="none" stroke="#A02E4E" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="326" y="222" width="154" height="34" rx="4" fill="#F9E9EE"/><text x="403" y="236" text-anchor="middle" class="small" font-weight="700">TACTICAL INTERVENTION</text><text x="403" y="250" text-anchor="middle" class="small">at ETL, before EIL</text>
+  <path d="M292 267L310 306" stroke="#9A6B1E" stroke-width="2" stroke-dasharray="3 3"/>
+  <text x="82" y="426" class="small muted">Untreated rise → damaging peak</text><text x="482" y="426" text-anchor="end" class="small muted">Suppressed population recovers below EIL</text>
+  <rect x="70" y="492" width="422" height="20" rx="3" fill="#F7ECE5"/><text x="281" y="506" text-anchor="middle" class="small" fill="#8B4724">EIL = control cost = injury value · ETL is deliberately lower to allow action time.</text>
+
+  <rect x="534" y="80" width="362" height="250" rx="7" class="panel"/>
+  <text x="550" y="104" class="label" fill="#2E6A3E">B · IPM TACTICAL PYRAMID</text>
+  <text x="550" y="123" class="small muted">Prevent at base · escalate only on need</text>
+  <path d="M551 286H879L833 244H597Z" fill="#E9F3EC" stroke="#2E6A3E"/><text x="715" y="269" text-anchor="middle" class="label">CULTURAL · rotation, sanitation, timing</text>
+  <path d="M605 238H825L795 207H635Z" fill="#E7F0F8" stroke="#2C5880"/><text x="715" y="227" text-anchor="middle" class="small" font-weight="700">PHYSICAL / HOST RESISTANCE</text>
+  <path d="M643 201H787L761 173H669Z" fill="#FAF3E3" stroke="#9A6B1E"/><text x="715" y="191" text-anchor="middle" class="small" font-weight="700">BIOLOGICAL · conserve natural enemies</text>
+  <path d="M677 167H753L739 145H691Z" fill="#F7ECE5" stroke="#8B4724"/><text x="715" y="159" text-anchor="middle" class="small" font-weight="700">LEGAL</text>
+  <path d="M697 139H733L715 119Z" fill="#F9E9EE" stroke="#A02E4E"/>
+  <text x="864" y="139" text-anchor="end" class="small" font-weight="700" fill="#A02E4E">SELECTIVE</text><text x="864" y="154" text-anchor="end" class="small" fill="#A02E4E">CHEMICAL</text>
+  <text x="715" y="313" text-anchor="middle" class="small muted">Broad, durable base → narrow, last-resort top</text>
+
+  <rect x="534" y="346" width="362" height="174" rx="7" class="panel"/>
+  <text x="550" y="370" class="label" fill="#8B4724">C · INDIAN LABEL TOXICITY TRIANGLES</text>
+  <text x="550" y="388" class="small muted">Acute oral LD₅₀ (mg/kg) · signal word</text>
+  <path d="M586 398L612 431H560Z" fill="#FFFFFF" stroke="#D52736" stroke-width="4"/><path d="M586 398L596 412H576Z" fill="#D52736"/><text x="623" y="411" class="small" font-weight="700" fill="#D52736">RED · 1–50</text><text x="623" y="429" class="small" font-weight="700">POISON</text>
+  <path d="M738 398L764 431H712Z" fill="#FFFFFF" stroke="#EAB308" stroke-width="4"/><path d="M738 398L748 412H728Z" fill="#EAB308"/><text x="775" y="411" class="small" font-weight="700" fill="#9A6B1E">YELLOW · 51–500</text><text x="775" y="429" class="small" font-weight="700">POISON</text>
+  <path d="M586 462L612 495H560Z" fill="#FFFFFF" stroke="#2C75B8" stroke-width="4"/><text x="623" y="475" class="small" font-weight="700" fill="#2C75B8">BLUE · 501–5000</text><text x="623" y="493" class="small">DANGER</text>
+  <path d="M738 462L764 495H712Z" fill="#FFFFFF" stroke="#198754" stroke-width="4"/><text x="775" y="475" class="small" font-weight="700" fill="#198754">GREEN · &gt;5000</text><text x="775" y="493" class="small">CAUTION</text>
+
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">ETL triggers action before EIL; IPM exhausts preventive and biological tactics before selective chemical use.</text>
+</svg>

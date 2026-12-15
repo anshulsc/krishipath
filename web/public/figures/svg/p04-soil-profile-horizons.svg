@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Master soil profile and ideal volume composition</title>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">Master Soil Profile &amp; Ideal Volume Composition</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">Read transformation down the profile; read ideal mineral, organic, water and air shares in the donut</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+  <rect x="24" y="82" width="506" height="440" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="42" y="106" font-size="13" font-weight="700" fill="#8B4724">HORIZONS • A VERTICAL SOIL CROSS-SECTION</text>
+  <g stroke="#FFFFFF" stroke-width="1">
+    <path d="M82 128H318V166H82Z" fill="#3F4A2F"/>
+    <path d="M82 166H318V228H82Z" fill="#5B4534"/>
+    <path d="M82 228H318V270H82Z" fill="#CDBE9F"/>
+    <path d="M82 270H318V354H82Z" fill="#A46E43"/>
+    <path d="M82 354H318V424H82Z" fill="#B59872"/>
+    <path d="M82 424H318V472H82Z" fill="#77746C"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M93 137l12-5 8 7 10-5M152 139l12-7 7 7 12-5M218 138l11-6 8 7M269 137l11-5 7 7" stroke="#9A6B1E" stroke-width="2"/>
+    <path d="M105 175l-3 45M133 171l2 45M260 176l4 40" stroke="#D2BFA2" opacity=".6"/>
+    <path d="M91 246h44m7-6 22 8m44-7 45-4m14 5 31-7" stroke="#FFFFFF" opacity=".55"/>
+    <path d="M95 285q22-15 44 0t44 0 44 0 44 0M99 322q22-15 44 0t44 0 44 0 44 0" stroke="#8B4724" opacity=".65"/>
+    <path d="M103 365l22 16-17 17 23 18M166 360l-13 28 19 19M237 367l-20 16 24 24M280 359l-9 28 15 14" stroke="#80694F"/>
+    <path d="M82 443l38-11 33 24 34-28 41 10 45-21 45 26M101 473l18-28M199 472l-12-44M292 472l-19-55" stroke="#4E504A" stroke-width="2"/>
+  </g>
+  <g font-size="12">
+    <text x="98" y="146" fill="#FFFFFF"><tspan font-weight="700" font-size="14">O</tspan><tspan dx="10">Organic litter • humus-rich surface</tspan></text>
+    <text x="98" y="192" fill="#FFFFFF"><tspan font-weight="700" font-size="14">A</tspan><tspan dx="10">Topsoil • minerals + humus</tspan></text><text x="138" y="213" fill="#E9F3EC">ELUVIATION: material washes out ↓</text>
+    <text x="98" y="249" fill="#1C2520"><tspan font-weight="700" font-size="14">E</tspan><tspan dx="10">Leached zone • pale, silicate loss</tspan></text>
+    <text x="98" y="296" fill="#FFFFFF"><tspan font-weight="700" font-size="14">B</tspan><tspan dx="10">Subsoil • clay, Fe &amp; Al deposit</tspan></text><text x="138" y="326" fill="#FAF3E3">ILLUVIATION: material accumulates</text>
+    <text x="98" y="382" fill="#1C2520"><tspan font-weight="700" font-size="14">C</tspan><tspan dx="10">Weathered parent rock</tspan></text><text x="138" y="404" fill="#4E4438">partially altered; roots sparse</text>
+    <text x="98" y="453" fill="#FFFFFF"><tspan font-weight="700" font-size="14">R</tspan><tspan dx="10">Unweathered bedrock</tspan></text>
+  </g>
+  <path d="M342 166H354V354H342M354 166H366M354 354H366" fill="none" stroke="#2E6A3E" stroke-width="2"/>
+  <text x="374" y="234" font-size="13" font-weight="700" fill="#2E6A3E">SOLUM</text><text x="374" y="255" font-size="12" fill="#2E6A3E">A + B</text><text x="374" y="277" font-size="11.5" fill="#5A6560">true soil</text><text x="374" y="294" font-size="11.5" fill="#5A6560">(E transitional)</text>
+  <path d="M458 166H470V424H458M470 166H482M470 424H482" fill="none" stroke="#2C5880" stroke-width="2"/>
+  <text x="449" y="337" text-anchor="end" font-size="13" font-weight="700" fill="#2C5880">REGOLITH</text><text x="449" y="358" text-anchor="end" font-size="12" fill="#2C5880">A + B + C</text><text x="449" y="380" text-anchor="end" font-size="11.5" fill="#5A6560">loose mantle</text>
+  <path d="M86 488H484" stroke="#E4DFD3"/>
+  <text x="285" y="508" text-anchor="middle" font-size="11.5" fill="#5A6560">Soil-forming processes intensify upward; parent material dominates below.</text>
+  <rect x="546" y="82" width="350" height="440" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="564" y="106" font-size="13" font-weight="700" fill="#2E6A3E">IDEAL SOIL VOLUME</text>
+  <text x="721" y="126" text-anchor="middle" font-size="11.5" fill="#5A6560">Typical mineral soil at field condition</text>
+  <circle cx="721" cy="275" r="106" fill="#F1F0EB"/>
+  <path d="M721 275L721 169A106 106 0 0 1 753.8 375.9Z" fill="#9A6B1E"/>
+  <path d="M721 275L753.8 375.9A106 106 0 0 1 721 381Z" fill="#2E6A3E"/>
+  <path d="M721 275L721 381A106 106 0 0 1 615 275Z" fill="#2C5880"/>
+  <path d="M721 275L615 275A106 106 0 0 1 721 169Z" fill="#A9C6DC"/>
+  <circle cx="721" cy="275" r="48" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="721" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">100 cm³</text><text x="721" y="289" text-anchor="middle" font-size="11.5" fill="#5A6560">bulk soil</text>
+  <text x="744" y="204" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">45%</text><text x="774" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">5%</text>
+  <text x="666" y="329" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">25%</text><text x="665" y="216" text-anchor="middle" font-size="13" font-weight="700" fill="#1C2520">25%</text>
+  <g font-size="12">
+    <rect x="568" y="402" width="13" height="13" rx="2" fill="#9A6B1E"/><text x="589" y="413" fill="#1C2520"><tspan font-weight="700">45% Mineral</tspan><tspan fill="#5A6560"> • weathered particles</tspan></text>
+    <rect x="568" y="426" width="13" height="13" rx="2" fill="#2E6A3E"/><text x="589" y="437" fill="#1C2520"><tspan font-weight="700">5% Organic Matter</tspan><tspan fill="#5A6560"> • humus</tspan></text>
+    <rect x="568" y="450" width="13" height="13" rx="2" fill="#2C5880"/><text x="589" y="461" fill="#1C2520"><tspan font-weight="700">25% Water</tspan><tspan fill="#5A6560"> • soil solution</tspan></text>
+    <rect x="568" y="474" width="13" height="13" rx="2" fill="#A9C6DC"/><text x="589" y="485" fill="#1C2520"><tspan font-weight="700">25% Air</tspan><tspan fill="#5A6560"> • oxygen for roots</tspan></text>
+  </g>
+  <rect x="568" y="497" width="306" height="18" rx="4" fill="#E9F3EC"/>
+  <text x="721" y="510" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2E6A3E">50% SOLID + 50% PORE SPACE</text>
+  <rect x="24" y="540" width="872" height="28" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="559" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">KEY EXAM TAKEAWAY </tspan><tspan dx="8">A eluviates; B illuviates • Solum = A+B • Regolith = A+B+C • ideal pores = half soil.</tspan></text>
+</svg>

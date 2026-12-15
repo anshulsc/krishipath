@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Vertical structure of Earth's atmosphere with temperature profile</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#5A6560"/></marker>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">Vertical Structure of Earth's Atmosphere</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">Altitude boundaries marked in kilometres • layer heights are schematic, not linearly scaled</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+
+  <text x="45" y="91" font-size="11.5" fill="#5A6560">ALTITUDE</text>
+  <line x1="83" y1="490" x2="83" y2="92" stroke="#5A6560" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <g font-size="11.5" fill="#5A6560" text-anchor="end">
+    <text x="72" y="479">0 km</text><text x="72" y="425">8–18</text><text x="72" y="361">50</text><text x="72" y="293">85</text><text x="72" y="183">500</text><text x="72" y="101">500+</text>
+  </g>
+  <g stroke="#5A6560"><line x1="78" y1="474" x2="89" y2="474"/><line x1="78" y1="418" x2="89" y2="418"/><line x1="78" y1="354" x2="89" y2="354"/><line x1="78" y1="286" x2="89" y2="286"/><line x1="78" y1="176" x2="89" y2="176"/><line x1="78" y1="94" x2="89" y2="94"/></g>
+
+  <rect x="98" y="94" width="556" height="82" rx="6" fill="#F9E9EE"/>
+  <rect x="98" y="176" width="556" height="110" fill="#E7F0F8"/>
+  <rect x="98" y="286" width="556" height="68" fill="#E9F3EC"/>
+  <rect x="98" y="354" width="556" height="64" fill="#FAF3E3"/>
+  <rect x="98" y="418" width="556" height="56" rx="6" fill="#F7ECE5"/>
+  <g stroke="#FFFFFF" stroke-width="2"><line x1="98" y1="176" x2="654" y2="176"/><line x1="98" y1="286" x2="654" y2="286"/><line x1="98" y1="354" x2="654" y2="354"/><line x1="98" y1="418" x2="654" y2="418"/></g>
+  <rect x="98" y="94" width="556" height="380" rx="6" fill="none" stroke="#D6D0C4"/>
+
+  <g fill="#1C2520">
+    <text x="116" y="121" font-size="14" font-weight="700" fill="#A02E4E">EXOSPHERE</text>
+    <text x="116" y="143" font-size="11.5">Outermost zone • extremely thin air</text>
+    <text x="116" y="161" font-size="11.5">Gradually merges with outer space</text>
+    <circle cx="603" cy="132" r="13" fill="none" stroke="#A02E4E"/><path d="M582 132 H624 M603 111 V153" stroke="#A02E4E" stroke-dasharray="3 3"/><circle cx="620" cy="121" r="4" fill="#9A6B1E"/>
+
+    <text x="116" y="201" font-size="14" font-weight="700" fill="#2C5880">THERMOSPHERE / IONOSPHERE</text>
+    <text x="116" y="223" font-size="11.5">Radio-wave reflection • auroras</text>
+    <text x="116" y="241" font-size="11.5">Temperature rises sharply with altitude</text>
+    <rect x="111" y="254" width="239" height="22" rx="4" fill="#FFFFFF"/>
+    <text x="120" y="270" font-size="11.5" font-weight="700" fill="#2C5880">ISS orbits here • about 400 km</text>
+    <g transform="translate(511 215)"><rect x="-17" y="-5" width="34" height="10" fill="#5A6560"/><rect x="-59" y="-10" width="35" height="20" fill="#2C5880"/><rect x="24" y="-10" width="35" height="20" fill="#2C5880"/><circle r="8" fill="#FFFFFF" stroke="#5A6560"/></g>
+    <path d="M402 266 C420 221 430 256 446 208 S477 253 486 202" fill="none" stroke="#2E6A3E" stroke-width="3"/><path d="M416 271 C432 231 443 261 458 219 S486 254 498 213" fill="none" stroke="#A02E4E" stroke-width="2"/>
+    <text x="404" y="281" font-size="11.5" fill="#2E6A3E">aurora</text>
+
+    <text x="116" y="311" font-size="14" font-weight="700" fill="#2E6A3E">MESOSPHERE • 50–85 km</text>
+    <text x="116" y="333" font-size="11.5">Coldest layer: about −90°C • meteors burn up</text>
+    <path d="M552 300 L512 334" stroke="#8B4724" stroke-width="2"/><path d="M555 298 L563 291" stroke="#9A6B1E" stroke-width="5" stroke-linecap="round"/><circle cx="563" cy="291" r="4" fill="#9A6B1E"/>
+
+    <text x="116" y="378" font-size="14" font-weight="700" fill="#9A6B1E">STRATOSPHERE • up to 50 km</text>
+    <text x="416" y="378" font-size="11.5">Temperature rises</text>
+    <text x="116" y="399" font-size="11.5">Ozone layer: 15–35 km • jet aircraft fly here</text>
+    <path d="M550 386 L579 377 L570 386 L586 390 L578 394 L568 391 L560 401 L557 401 L560 390 L546 393 Z" fill="#5A6560"/>
+
+    <text x="116" y="439" font-size="14" font-weight="700" fill="#8B4724">TROPOSPHERE</text>
+    <text x="284" y="439" font-size="11.5">Weather • clouds • most water vapour</text>
+    <text x="116" y="461" font-size="11.5" font-weight="700">Normal lapse rate = 6.5°C per km</text>
+    <text x="490" y="461" font-size="11.5" fill="#8B4724">Height: 8–18 km</text>
+  </g>
+  <path d="M98 480 Q376 471 654 480" fill="#2E6A3E"/>
+  <path d="M115 475 L129 460 L140 475 M592 477 L605 463 L617 477" fill="#2E6A3E"/>
+  <text x="376" y="496" text-anchor="middle" font-size="11.5" fill="#5A6560">EARTH'S SURFACE</text>
+
+  <rect x="679" y="94" width="217" height="400" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="787" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#1C2520">TEMPERATURE ZIG-ZAG</text>
+  <text x="787" y="138" text-anchor="middle" font-size="11.5" fill="#5A6560">Temperature →</text>
+  <line x1="711" y1="153" x2="867" y2="153" stroke="#D6D0C4"/>
+  <text x="711" y="171" font-size="11.5" fill="#5A6560">cold</text><text x="867" y="171" text-anchor="end" font-size="11.5" fill="#5A6560">hot</text>
+  <g stroke="#E4DFD3" stroke-dasharray="3 3"><line x1="728" y1="185" x2="728" y2="467"/><line x1="844" y1="185" x2="844" y2="467"/></g>
+  <path d="M844 184 L823 224 L720 286 L844 354 L728 418 L844 474" fill="none" stroke="#A02E4E" stroke-width="3.5" stroke-linejoin="round"/>
+  <g fill="#FFFFFF" stroke="#A02E4E" stroke-width="2"><circle cx="823" cy="224" r="4"/><circle cx="720" cy="286" r="4"/><circle cx="844" cy="354" r="4"/><circle cx="728" cy="418" r="4"/><circle cx="844" cy="474" r="4"/></g>
+  <g font-size="11.5" fill="#1C2520"><text x="835" y="294">−90°C</text><text x="743" y="414">cools</text><text x="750" y="351">warms</text><text x="742" y="191">warms</text></g>
+  <text x="787" y="487" text-anchor="middle" font-size="11.5" fill="#5A6560">Direction of warm/cold reversal</text>
+
+  <rect x="24" y="528" width="872" height="36" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="551" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">EXAM LOCK </tspan><tspan dx="8">Weather = Troposphere • Ozone = Stratosphere • Meteors = Mesosphere • Auroras &amp; ISS = Thermosphere</tspan></text>
+</svg>

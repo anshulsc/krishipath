@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs>
+    <clipPath id="n1"><circle cx="110" cy="207" r="75"/></clipPath><clipPath id="n2"><circle cx="285" cy="207" r="75"/></clipPath><clipPath id="n3"><circle cx="460" cy="207" r="75"/></clipPath><clipPath id="n4"><circle cx="635" cy="207" r="75"/></clipPath><clipPath id="n5"><circle cx="810" cy="207" r="75"/></clipPath>
+    <style>
+      text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px} text:not([fill]){fill:#1C2520}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{fill:#5A6560;font-size:12px}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.panel{fill:#FFFFFF;stroke:#D6D0C4}
+    </style>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">Meiosis Prophase-I · L–Z–P–D–D Cytological Sequence</text>
+  <text x="24" y="54" class="subtitle">Homologous chromosomes pair, recombine and repackage — the cytological basis of genetic variation</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+  <text x="24" y="90" class="label" fill="#A02E4E">DNA ALREADY REPLICATED IN S PHASE  ·  EACH CHROMOSOME HAS TWO SISTER CHROMATIDS</text>
+  <g fill="#F7F5EF" stroke="#D6D0C4" stroke-width="1.5"><circle cx="110" cy="207" r="75"/><circle cx="285" cy="207" r="75"/><circle cx="460" cy="207" r="75"/><circle cx="635" cy="207" r="75"/><circle cx="810" cy="207" r="75" stroke-dasharray="6 4"/></g>
+  <g stroke="#5A6560" stroke-width="1.5" fill="none"><path d="M187 207H197M362 207H372M537 207H547M712 207H722"/><path d="M193 203L197 207L193 211M368 203L372 207L368 211M543 203L547 207L543 211M718 203L722 207L718 211"/></g>
+  <!-- Leptotene thin threads -->
+  <g clip-path="url(#n1)" fill="none" stroke="#2C5880" stroke-width="1.7"><path d="M47 162Q96 132 132 164T169 209Q133 226 100 197T49 230Q61 265 128 269"/><path d="M73 137Q117 179 83 206T140 261"/><path d="M46 194Q96 178 159 147M52 251Q95 221 166 240"/><path d="M143 138Q113 161 155 184T112 250"/></g>
+  <g clip-path="url(#n1)" fill="none" stroke="#2E6A3E" stroke-width="1.7"><path d="M57 148Q131 149 119 188T50 222Q87 254 155 275"/><path d="M171 171Q130 183 154 217T81 258"/><path d="M64 275Q89 231 66 198T145 142"/></g>
+  <!-- Zygotene pairing -->
+  <g clip-path="url(#n2)" fill="none" stroke-linecap="round"><path d="M241 151Q306 136 320 177T259 252" stroke="#2C5880" stroke-width="3"/><path d="M247 157Q311 143 325 183T265 258" stroke="#2E6A3E" stroke-width="3"/><path d="M222 214Q270 191 343 216" stroke="#2C5880" stroke-width="3"/><path d="M224 221Q272 198 345 223" stroke="#2E6A3E" stroke-width="3"/></g>
+  <g stroke="#9A6B1E" stroke-width="1.2"><path d="M276 159L281 172M295 158L299 170M258 208L260 220M287 206L289 218M316 209L316 221"/></g>
+  <text x="285" y="118" text-anchor="middle" class="small" fill="#9A6B1E">synaptonemal complex</text><path d="M285 122V145" stroke="#9A6B1E"/>
+  <!-- Pachytene bivalent crossing over -->
+  <g clip-path="url(#n3)" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M402 153L508 263M410 148L516 258" stroke="#2C5880"/><path d="M509 153L402 263M501 148L394 258" stroke="#2E6A3E"/></g>
+  <path d="M447 194L474 221" stroke="#2C5880" stroke-width="3.2"/><path d="M473 194L446 221" stroke="#2E6A3E" stroke-width="3.2"/>
+  <circle cx="460" cy="207" r="12" fill="#FCFBF7" stroke="#A02E4E" stroke-width="2"/><path d="M454 201L466 213M466 201L454 213" stroke="#A02E4E" stroke-width="2"/>
+  <text x="460" y="299" text-anchor="middle" class="small" fill="#A02E4E">crossing over between</text><text x="460" y="315" text-anchor="middle" class="small" fill="#A02E4E">non-sister chromatids</text>
+  <!-- diplotene chiasmata -->
+  <g clip-path="url(#n4)" stroke-width="4" stroke-linecap="round" fill="none"><path d="M579 151L691 263M691 151L579 263" stroke="#2C5880"/><path d="M589 146L701 258M701 146L589 258" stroke="#2E6A3E"/></g>
+  <circle cx="635" cy="207" r="9" fill="#FCFBF7" stroke="#A02E4E" stroke-width="2"/>
+  <path d="M607 207H663" stroke="#A02E4E" stroke-width="2" stroke-dasharray="3 3"/>
+  <path d="M574 174Q564 207 575 241M696 174Q706 207 695 241" fill="none" stroke="#2C5880" stroke-width="3"/>
+  <text x="635" y="299" text-anchor="middle" class="small" fill="#A02E4E">X-shaped chiasmata</text><text x="635" y="315" text-anchor="middle" class="small" fill="#A02E4E">hold homologs together</text>
+  <!-- diakinesis condensed terminalized -->
+  <g fill="none" stroke-width="6" stroke-linecap="round"><path d="M765 163L809 207M809 163L765 207" stroke="#2C5880"/><path d="M816 213L852 249M852 213L816 249" stroke="#2E6A3E"/><path d="M765 244L798 269M798 244L765 269" stroke="#8B4724"/></g>
+  <g fill="#FCFBF7" stroke="#A02E4E"><circle cx="789" cy="209" r="5"/><circle cx="834" cy="247" r="5"/></g>
+  <path d="M742 149Q810 115 878 149M742 265Q810 299 878 265" fill="none" stroke="#D6D0C4" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="810" y="299" text-anchor="middle" class="small" fill="#A02E4E">terminalization</text><text x="810" y="315" text-anchor="middle" class="small" fill="#A02E4E">nucleolus disappears</text>
+  <!-- labels and descriptions -->
+  <g text-anchor="middle"><text x="110" y="341" class="label" fill="#2C5880">1 LEPTOTENE</text><text x="110" y="359" class="small muted">thin threads</text><text x="285" y="341" class="label" fill="#2E6A3E">2 ZYGOTENE</text><text x="285" y="359" class="small muted">synapsis → bivalent / tetrad</text><text x="460" y="341" class="label" fill="#A02E4E">3 PACHYTENE</text><text x="460" y="359" class="small muted">crossing over / recombination</text><text x="635" y="341" class="label" fill="#8B4724">4 DIPLOTENE</text><text x="635" y="359" class="small muted">chiasmata become visible</text><text x="810" y="341" class="label" fill="#2C5880">5 DIAKINESIS</text><text x="810" y="359" class="small muted">maximal condensation</text></g>
+  <g>
+    <rect x="35" y="383" width="150" height="104" rx="5" fill="#E7F0F8"/><rect x="210" y="383" width="150" height="104" rx="5" fill="#E9F3EC"/><rect x="385" y="383" width="150" height="104" rx="5" fill="#F9E9EE"/><rect x="560" y="383" width="150" height="104" rx="5" fill="#F7ECE5"/><rect x="735" y="383" width="150" height="104" rx="5" fill="#E7F0F8"/>
+    <g class="small" text-anchor="middle"><text x="110" y="405">Chromosomes start</text><text x="110" y="422">to condense; appear</text><text x="110" y="439">as long single threads.</text><text x="110" y="463" fill="#2C5880">Sister chromatids are</text><text x="110" y="480" fill="#2C5880">not yet distinct.</text>
+    <text x="285" y="405">Homologous pairing</text><text x="285" y="422">begins along aligned</text><text x="285" y="439">chromosome regions.</text><text x="285" y="463" fill="#2E6A3E">Bivalent = 2 homologs;</text><text x="285" y="480" fill="#2E6A3E">tetrad = 4 chromatids.</text>
+    <text x="460" y="405">Non-sister chromatids</text><text x="460" y="422">exchange corresponding</text><text x="460" y="439">segments at random.</text><text x="460" y="463" fill="#A02E4E">Crossing over creates</text><text x="460" y="480" fill="#A02E4E">new allele combinations.</text>
+    <text x="635" y="405">Synaptonemal complex</text><text x="635" y="422">disassembles; homologs</text><text x="635" y="439">separate except X sites.</text><text x="635" y="463" fill="#8B4724">Chiasmata reveal where</text><text x="635" y="480" fill="#8B4724">exchange occurred.</text>
+    <text x="810" y="405">Chiasmata terminalize;</text><text x="810" y="422">bivalents shorten and</text><text x="810" y="439">become conspicuous.</text><text x="810" y="463" fill="#2C5880">Nuclear envelope breaks:</text><text x="810" y="480" fill="#2C5880">prophase-I ends.</text></g>
+  </g>
+  <text x="24" y="512" class="label" fill="#A02E4E">MEMORY CODE</text><text x="123" y="512" class="small"><tspan font-weight="700">L</tspan>ong thin → <tspan font-weight="700">Z</tspan>ip pairing → <tspan font-weight="700">P</tspan>art exchange → <tspan font-weight="700">D</tspan>ouble-X visible → <tspan font-weight="700">D</tspan>issolving envelope</text>
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">Synapsis starts in zygotene; non-sister chromatids cross over in pachytene; chiasmata are visible in diplotene and terminalize in diakinesis.</text>
+</svg>

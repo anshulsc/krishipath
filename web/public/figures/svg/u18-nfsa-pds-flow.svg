@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2E6A3E"/></marker><style>text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{font-size:12px;fill:#5A6560}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.panel{fill:#fff;stroke:#D6D0C4}</style></defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">India’s Food Security &amp; Public Distribution Architecture</text>
+  <text x="24" y="54" class="subtitle">Price support → procurement and stocks → portable, digitised last-mile delivery → statutory food entitlements</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+
+  <path d="M184 182H198M362 182H376M540 182H554M718 182H732" stroke="#2E6A3E" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="24" y="86" width="158" height="196" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <circle cx="103" cy="119" r="20" fill="#FFFFFF" stroke="#2E6A3E"/><path d="M92 126Q103 103 114 126M103 127V113" fill="none" stroke="#2E6A3E" stroke-width="2"/>
+  <text x="103" y="158" text-anchor="middle" class="label" fill="#2E6A3E">1 · FARMERS</text><text x="103" y="180" text-anchor="middle" class="label">MSP · 22 + 1 crops</text><text x="103" y="200" text-anchor="middle" class="small">CACP recommends</text><text x="103" y="218" text-anchor="middle" class="small">CCEA approves</text><line x1="42" y1="232" x2="164" y2="232" stroke="#2E6A3E"/><text x="103" y="252" text-anchor="middle" class="small muted">Assured remunerative</text><text x="103" y="269" text-anchor="middle" class="small muted">price for marketed surplus</text>
+
+  <rect x="202" y="86" width="158" height="196" rx="7" fill="#E7F0F8" stroke="#2C5880"/>
+  <path d="M246 137V106H316V137M239 137H323M253 106V95H309V106" fill="#FFFFFF" stroke="#2C5880" stroke-width="1.5"/><path d="M257 117H305M257 126H305" stroke="#2C5880"/>
+  <text x="281" y="158" text-anchor="middle" class="label" fill="#2C5880">2 · PROCUREMENT</text><text x="281" y="180" text-anchor="middle" class="label">FCI + State DCP</text><text x="281" y="200" text-anchor="middle" class="small">Purchase at MSP</text><text x="281" y="218" text-anchor="middle" class="small">storage + movement</text><line x1="220" y1="232" x2="342" y2="232" stroke="#2C5880"/><text x="281" y="252" text-anchor="middle" class="small muted">Central pool grain</text><text x="281" y="269" text-anchor="middle" class="small muted">Decentralised procurement</text>
+
+  <rect x="380" y="86" width="158" height="196" rx="7" fill="#FAF3E3" stroke="#9A6B1E"/>
+  <rect x="414" y="101" width="90" height="43" rx="4" fill="#FFFFFF" stroke="#9A6B1E"/><path d="M414 115H504M430 96V107M488 96V107" stroke="#9A6B1E" stroke-width="2"/><text x="459" y="135" text-anchor="middle" class="small" font-weight="700">1 JULY · PEAK</text>
+  <text x="459" y="158" text-anchor="middle" class="label" fill="#9A6B1E">3 · BUFFER STOCKS</text><text x="459" y="180" text-anchor="middle" class="label">Quarterly norms</text><text x="459" y="202" text-anchor="middle" class="small" font-weight="700">41.12 MT on 1 July</text><text x="459" y="220" text-anchor="middle" class="small">incl. 5 MT strategic</text><text x="459" y="237" text-anchor="middle" class="small">reserve</text><text x="459" y="262" text-anchor="middle" class="small muted">Operational + food-</text><text x="459" y="277" text-anchor="middle" class="small muted">security reserve</text>
+
+  <rect x="558" y="86" width="158" height="196" rx="7" fill="#F7ECE5" stroke="#8B4724"/>
+  <path d="M578 129H696M586 129V104H610V129M618 129V95H649V129M657 129V110H688V129" fill="#FFFFFF" stroke="#8B4724"/><rect x="643" y="98" width="17" height="11" rx="2" fill="#F7ECE5" stroke="#8B4724"/><circle cx="651" cy="104" r="3" fill="#8B4724"/>
+  <text x="637" y="158" text-anchor="middle" class="label" fill="#8B4724">4 · FAIR PRICE SHOPS</text><text x="637" y="180" text-anchor="middle" class="label">5.4 lakh e-PoS</text><text x="637" y="200" text-anchor="middle" class="small">Aadhaar biometric</text><text x="637" y="218" text-anchor="middle" class="small">electronic allocation</text><line x1="576" y1="232" x2="698" y2="232" stroke="#8B4724"/><text x="637" y="252" text-anchor="middle" class="small" font-weight="700">ONORC portability</text><text x="637" y="270" text-anchor="middle" class="small muted">100% fortified rice</text>
+
+  <rect x="736" y="86" width="160" height="196" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <g fill="#FFFFFF" stroke="#2E6A3E"><circle cx="792" cy="105" r="9"/><circle cx="816" cy="105" r="9"/><circle cx="840" cy="105" r="9"/><path d="M778 139Q778 117 792 117Q806 117 806 139M804 139Q804 117 816 117Q830 117 830 139M828 139Q828 117 840 117Q854 117 854 139Z"/></g>
+  <text x="816" y="158" text-anchor="middle" class="label" fill="#2E6A3E">5 · BENEFICIARIES</text><text x="816" y="180" text-anchor="middle" class="label">81.35 crore</text><text x="816" y="200" text-anchor="middle" class="small">Free PMGKAY grain</text><text x="816" y="218" text-anchor="middle" class="small">under NFSA</text><line x1="754" y1="232" x2="878" y2="232" stroke="#2E6A3E"/><text x="816" y="252" text-anchor="middle" class="small">PHH + AAY coverage</text><text x="816" y="270" text-anchor="middle" class="small muted">Nutrition-linked support</text>
+
+  <rect x="380" y="298" width="158" height="70" rx="6" fill="#F9E9EE" stroke="#A02E4E"/>
+  <text x="459" y="320" text-anchor="middle" class="label" fill="#A02E4E">OMSS SAFETY VALVE</text><text x="459" y="340" text-anchor="middle" class="small">Open Market Sale Scheme</text><text x="459" y="358" text-anchor="middle" class="small">Release grain → cool prices</text>
+  <path d="M459 282V292M538 333H564V288" fill="none" stroke="#A02E4E" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <rect x="24" y="386" width="872" height="134" rx="7" class="panel"/>
+  <text x="40" y="410" class="label" fill="#2C5880">ENTITLEMENT &amp; DELIVERY RAIL</text>
+  <rect x="40" y="425" width="194" height="76" rx="5" fill="#E7F0F8"/><text x="137" y="448" text-anchor="middle" class="label" fill="#2C5880">PHH · PRIORITY HOUSEHOLD</text><text x="137" y="473" text-anchor="middle" class="label">5 kg / person / month</text><text x="137" y="492" text-anchor="middle" class="small muted">Free foodgrain</text>
+  <rect x="250" y="425" width="184" height="76" rx="5" fill="#F7ECE5"/><text x="342" y="448" text-anchor="middle" class="label" fill="#8B4724">AAY · POOREST HOUSEHOLD</text><text x="342" y="473" text-anchor="middle" class="label">35 kg / family / month</text><text x="342" y="492" text-anchor="middle" class="small muted">Family ceiling</text>
+  <rect x="450" y="425" width="194" height="76" rx="5" fill="#FAF3E3"/><text x="547" y="448" text-anchor="middle" class="label" fill="#9A6B1E">PM-POSHAN + ICDS</text><text x="547" y="473" text-anchor="middle" class="small">School meals · mothers</text><text x="547" y="492" text-anchor="middle" class="small">and young children</text>
+  <rect x="660" y="425" width="220" height="76" rx="5" fill="#E9F3EC"/><text x="770" y="448" text-anchor="middle" class="label" fill="#2E6A3E">ONE NATION ONE RATION CARD</text><text x="770" y="473" text-anchor="middle" class="small">Nationwide portability at any</text><text x="770" y="492" text-anchor="middle" class="small">enabled e-PoS fair price shop</text>
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">MSP and FCI/DCP feed stocks and PDS; OMSS cools markets, while ONORC lets NFSA households draw grain anywhere.</text>
+</svg>

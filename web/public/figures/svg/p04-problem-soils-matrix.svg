@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Problem soils diagnostic flowchart and reclamation pathways</title>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#5A6560"/></marker></defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">Problem Soils • Diagnostic Flowchart &amp; Reclamation Pathways</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">EC = electrical conductivity (dS/m) • ESP = exchangeable sodium percentage • diagnose before amendment</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+  <!-- Acid -->
+  <rect x="24" y="82" width="208" height="440" rx="8" fill="#FFFFFF" stroke="#8B4724" stroke-width="1.5"/>
+  <rect x="24" y="82" width="208" height="46" rx="8" fill="#F7ECE5"/>
+  <path d="M24 120H232" stroke="#8B4724"/>
+  <text x="128" y="111" text-anchor="middle" font-size="14" font-weight="700" fill="#8B4724">ACID SOIL</text>
+  <circle cx="128" cy="181" r="39" fill="#F7ECE5" stroke="#8B4724"/>
+  <path d="M103 165H153L148 201H108Z" fill="#FFFFFF" stroke="#8B4724"/>
+  <path d="M108 184H148L146 201H110Z" fill="#C4845C"/>
+  <text x="128" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">H⁺ / Al³⁺</text>
+  <rect x="40" y="238" width="176" height="58" rx="6" fill="#F7ECE5"/>
+  <text x="128" y="262" text-anchor="middle" font-size="17" font-weight="700" fill="#8B4724">pH &lt; 6.5</text>
+  <text x="128" y="283" text-anchor="middle" font-size="11.5" fill="#5A6560">exchangeable acidity</text>
+  <path d="M128 302V325" stroke="#5A6560" marker-end="url(#arrow)"/>
+  <text x="128" y="349" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">NEUTRALIZE ACIDITY</text>
+  <rect x="40" y="365" width="176" height="75" rx="6" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="128" y="388" text-anchor="middle" font-size="13" font-weight="700" fill="#2E6A3E">AGRICULTURAL LIME</text>
+  <text x="128" y="414" text-anchor="middle" font-size="16" font-weight="700" fill="#1C2520">CaCO₃</text>
+  <text x="128" y="433" text-anchor="middle" font-size="11.5" fill="#5A6560">dose by lime requirement</text>
+  <text x="40" y="465" font-size="11.5" fill="#1C2520">• Raises pH; supplies Ca</text>
+  <text x="40" y="486" font-size="11.5" fill="#1C2520">• Al toxicity declines</text>
+  <text x="40" y="507" font-size="11.5" fill="#5A6560">Lime ≠ same as gypsum</text>
+  <!-- Saline -->
+  <rect x="242" y="82" width="208" height="440" rx="8" fill="#FFFFFF" stroke="#2C5880" stroke-width="1.5"/>
+  <rect x="242" y="82" width="208" height="46" rx="8" fill="#E7F0F8"/>
+  <path d="M242 120H450" stroke="#2C5880"/>
+  <text x="346" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#2C5880">SALINE</text><text x="346" y="120" text-anchor="middle" font-size="11.5" fill="#2C5880">WHITE ALKALI</text>
+  <circle cx="346" cy="181" r="39" fill="#E7F0F8" stroke="#2C5880"/>
+  <path d="M319 195Q345 167 373 195M321 202H371" fill="#FFFFFF" stroke="#2C5880"/>
+  <text x="346" y="183" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2C5880">NaCl / SO₄²⁻</text>
+  <rect x="258" y="231" width="176" height="88" rx="6" fill="#E7F0F8"/>
+  <text x="346" y="254" text-anchor="middle" font-size="13" font-weight="700" fill="#2C5880">pH &lt; 8.5</text>
+  <text x="346" y="277" text-anchor="middle" font-size="13" font-weight="700" fill="#2C5880">EC &gt; 4 dS/m</text>
+  <text x="346" y="300" text-anchor="middle" font-size="13" font-weight="700" fill="#2C5880">ESP &lt; 15%</text>
+  <path d="M346 325V346" stroke="#5A6560" marker-end="url(#arrow)"/>
+  <text x="346" y="369" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">REMOVE SOLUBLE SALTS</text>
+  <rect x="258" y="385" width="176" height="70" rx="6" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="346" y="409" text-anchor="middle" font-size="13" font-weight="700" fill="#2E6A3E">LEACH + DRAIN</text>
+  <text x="346" y="431" text-anchor="middle" font-size="11.5" fill="#1C2520">good-quality water</text>
+  <text x="346" y="448" text-anchor="middle" font-size="11.5" fill="#1C2520">lower water table</text>
+  <rect x="258" y="468" width="176" height="38" rx="5" fill="#F9E9EE" stroke="#A02E4E"/>
+  <text x="346" y="493" text-anchor="middle" font-size="13" font-weight="700" fill="#A02E4E">NO GYPSUM!</text>
+  <!-- Sodic -->
+  <rect x="460" y="82" width="208" height="440" rx="8" fill="#FFFFFF" stroke="#A02E4E" stroke-width="1.5"/>
+  <rect x="460" y="82" width="208" height="46" rx="8" fill="#F9E9EE"/>
+  <path d="M460 120H668" stroke="#A02E4E"/>
+  <text x="564" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#A02E4E">SODIC</text><text x="564" y="120" text-anchor="middle" font-size="11.5" fill="#A02E4E">BLACK ALKALI</text>
+  <circle cx="564" cy="181" r="39" fill="#F9E9EE" stroke="#A02E4E"/>
+  <path d="M536 163Q564 157 592 163V199H536Z" fill="#5B514B" stroke="#A02E4E"/>
+  <path d="M544 164l8 12-7 16m23-29-5 15 9 14m12-28-4 11 7 10" stroke="#FFFFFF" fill="none"/>
+  <text x="564" y="210" text-anchor="middle" font-size="11.5" fill="#A02E4E">dispersed clay</text>
+  <rect x="476" y="231" width="176" height="88" rx="6" fill="#F9E9EE"/>
+  <text x="564" y="254" text-anchor="middle" font-size="13" font-weight="700" fill="#A02E4E">pH &gt; 8.5</text>
+  <text x="564" y="277" text-anchor="middle" font-size="13" font-weight="700" fill="#A02E4E">EC &lt; 4 dS/m</text>
+  <text x="564" y="300" text-anchor="middle" font-size="13" font-weight="700" fill="#A02E4E">ESP &gt; 15%</text>
+  <path d="M564 325V346" stroke="#5A6560" marker-end="url(#arrow)"/>
+  <text x="564" y="369" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">REPLACE Na⁺ WITH Ca²⁺</text>
+  <rect x="476" y="385" width="176" height="70" rx="6" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="564" y="408" text-anchor="middle" font-size="13" font-weight="700" fill="#2E6A3E">GYPSUM → LEACH</text>
+  <text x="564" y="430" text-anchor="middle" font-size="14" font-weight="700" fill="#1C2520">CaSO₄·2H₂O</text>
+  <text x="564" y="448" text-anchor="middle" font-size="11.5" fill="#1C2520">then grow Dhaincha</text>
+  <text x="476" y="482" font-size="11.5" fill="#5A6560">Improve infiltration + drainage.</text>
+  <text x="476" y="503" font-size="11.5" fill="#5A6560">Dhaincha = Sesbania (green manure)</text>
+  <!-- Saline sodic -->
+  <rect x="678" y="82" width="218" height="440" rx="8" fill="#FFFFFF" stroke="#9A6B1E" stroke-width="1.5"/>
+  <rect x="678" y="82" width="218" height="46" rx="8" fill="#FAF3E3"/>
+  <path d="M678 120H896" stroke="#9A6B1E"/>
+  <text x="787" y="111" text-anchor="middle" font-size="14" font-weight="700" fill="#9A6B1E">SALINE–SODIC</text>
+  <circle cx="787" cy="181" r="39" fill="#FAF3E3" stroke="#9A6B1E"/>
+  <path d="M761 196Q787 165 813 196V204H761Z" fill="#D5C29C" stroke="#9A6B1E"/>
+  <path d="M774 171l9 12m12-16-5 14" stroke="#A02E4E"/>
+  <text x="787" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#5A6560">salts + Na⁺</text>
+  <rect x="694" y="231" width="186" height="88" rx="6" fill="#FAF3E3"/>
+  <text x="787" y="254" text-anchor="middle" font-size="12" fill="#5A6560">both hazards together</text>
+  <text x="787" y="279" text-anchor="middle" font-size="13" font-weight="700" fill="#9A6B1E">EC &gt; 4 dS/m</text>
+  <text x="787" y="303" text-anchor="middle" font-size="13" font-weight="700" fill="#9A6B1E">ESP &gt; 15%</text>
+  <path d="M787 325V346" stroke="#5A6560" marker-end="url(#arrow)"/>
+  <text x="787" y="369" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2520">KEEP SOIL FLOCCULATED</text>
+  <rect x="694" y="385" width="186" height="86" rx="6" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="787" y="409" text-anchor="middle" font-size="13" font-weight="700" fill="#2E6A3E">1 • GYPSUM FIRST</text>
+  <text x="787" y="432" text-anchor="middle" font-size="12" fill="#1C2520">Ca²⁺ replaces Na⁺</text>
+  <text x="787" y="455" text-anchor="middle" font-size="13" font-weight="700" fill="#2C5880">2 • THEN LEACH</text>
+  <text x="787" y="486" text-anchor="middle" font-size="11.5" fill="#1C2520">Leaching first can disperse soil.</text>
+  <text x="787" y="507" text-anchor="middle" font-size="11.5" fill="#5A6560">Sequence matters.</text>
+  <rect x="24" y="540" width="872" height="28" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="559" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">KEY EXAM TAKEAWAY </tspan><tspan dx="8">Acid → lime • Saline → leach only • Sodic → gypsum + leach • saline–sodic: gypsum FIRST.</tspan></text>
+</svg>

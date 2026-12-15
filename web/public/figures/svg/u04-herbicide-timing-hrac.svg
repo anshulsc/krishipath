@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5A6560"/></marker>
+    <style>
+      text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px} text:not([fill]){fill:#1C2520}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{fill:#5A6560;font-size:12px}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.panel{fill:#FFFFFF;stroke:#D6D0C4}
+    </style>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">Herbicide Application Windows &amp; HRAC Plant Action Sites</text>
+  <text x="24" y="54" class="subtitle">Match placement and crop stage first; rotate biochemical sites of action to delay resistance</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+  <text x="24" y="90" class="label" fill="#2C5880">APPLICATION TIMING  ·  DAS = DAYS AFTER SOWING</text>
+  <path d="M258 137H292" stroke="#5A6560" stroke-width="2" marker-end="url(#arr)"/><path d="M609 137H635" stroke="#5A6560" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="24" y="102" width="234" height="203" rx="6" class="panel"/><rect x="300" y="102" width="309" height="203" rx="6" class="panel"/><rect x="640" y="102" width="256" height="203" rx="6" class="panel"/>
+  <rect x="24" y="102" width="234" height="39" rx="6" fill="#FAF3E3"/><rect x="300" y="102" width="309" height="39" rx="6" fill="#E9F3EC"/><rect x="640" y="102" width="256" height="39" rx="6" fill="#E7F0F8"/>
+  <text x="40" y="119" class="label" fill="#9A6B1E">1  PRE-PLANT INCORPORATION</text><text x="40" y="135" class="small" fill="#9A6B1E">PPI · before sowing</text>
+  <text x="316" y="119" class="label" fill="#2E6A3E">2  PRE-EMERGENCE · 1–3 DAS</text><text x="316" y="135" class="small" fill="#2E6A3E">after sowing, before weed/crop emergence</text>
+  <text x="656" y="119" class="label" fill="#2C5880">3  POST-EMERGENCE · 15–35 DAS</text><text x="656" y="135" class="small" fill="#2C5880">identify weed + crop growth stage</text>
+  <rect x="40" y="196" width="202" height="71" rx="4" fill="#F7ECE5"/><path d="M40 196H242" stroke="#8B4724" stroke-width="2"/>
+  <g stroke="#8B4724" stroke-width="2" fill="none"><path d="M67 243Q100 208 140 235T218 219"/><path d="M69 216Q106 251 149 219T219 248"/></g>
+  <ellipse cx="139" cy="253" rx="9" ry="5" fill="#9A6B1E"/><path d="M126 277H154M140 267V286M131 272L149 281M149 272L131 281" stroke="#9A6B1E" stroke-width="2"/>
+  <text x="40" y="158" class="small"><tspan font-weight="700">Fluchloralin</tspan><tspan dx="5">mixed uniformly into soil</tspan></text><text x="40" y="176" class="small muted">before sowing to reduce volatile / photo loss</text><text x="40" y="295" class="small muted">Incorporate → then place crop seed</text>
+  <rect x="316" y="159" width="277" height="115" rx="4" fill="#F7ECE5"/><path d="M316 159H593" stroke="#8B4724" stroke-width="2"/>
+  <rect x="316" y="159" width="277" height="29" fill="#E9F3EC"/><path d="M316 188H593" stroke="#2E6A3E" stroke-width="2" stroke-dasharray="6 3"/>
+  <text x="327" y="178" class="small" fill="#2E6A3E" font-weight="700">HERBICIDE BARRIER · TOP 2 cm</text>
+  <path d="M327 159V188M327 159H337M327 188H337" stroke="#2E6A3E"/>
+  <g stroke="#2E6A3E" stroke-width="2"><path d="M362 159V150M419 159V150M479 159V150M538 159V150"/></g>
+  <ellipse cx="453" cy="243" rx="11" ry="6" fill="#9A6B1E"/><path d="M453 237V212" stroke="#2E6A3E" stroke-width="2" stroke-dasharray="3 3"/>
+  <path d="M575 191V242M575 191H566M575 242H566" stroke="#8B4724" stroke-width="1.5"/><text x="558" y="220" text-anchor="end" class="small" fill="#8B4724">crop seed deeper</text><text x="558" y="235" text-anchor="end" class="small" fill="#8B4724">at ≈5 cm</text>
+  <text x="327" y="287" class="small" font-weight="700" fill="#2E6A3E">POSITIONAL SELECTIVITY</text><text x="327" y="301" class="small muted">2 cm barrier above deeper 5 cm crop seed</text>
+  <text x="40" y="331" class="small muted">Examples:</text><text x="103" y="331" class="small">Pendimethalin · Atrazine · Butachlor</text>
+  <rect x="656" y="252" width="224" height="18" fill="#F7ECE5"/><path d="M656 252H880" stroke="#8B4724"/>
+  <g stroke="#2E6A3E" stroke-width="3" fill="none"><path d="M710 252V190M772 252V203M833 252V190"/><path d="M710 218L693 207M710 226L727 214M772 225L754 214M772 232L789 220M833 215L816 204M833 227L850 215"/></g>
+  <g fill="#A02E4E"><path d="M698 207L693 193L706 202Z"/><path d="M722 214L730 200L735 216Z"/><path d="M819 204L814 190L828 199Z"/><path d="M845 215L857 202L858 219Z"/></g>
+  <path d="M687 176H846" stroke="#2C5880" stroke-width="2" marker-end="url(#arr)"/><text x="656" y="158" class="small"><tspan font-weight="700">2,4-D · Bispyribac · Sulfosulfuron</tspan></text><text x="656" y="176" class="small">Clodinafop · choose by crop and weed flora</text><text x="656" y="287" class="small muted">Treat small, actively growing</text><text x="656" y="301" class="small muted">susceptible weeds</text>
+
+  <text x="24" y="357" class="label" fill="#8B4724">HRAC SITE-OF-ACTION GROUPS  ·  NUMBERS ARE THE ROTATION KEY</text>
+  <g>
+    <rect x="24" y="371" width="208" height="64" rx="5" fill="#E9F3EC" stroke="#2E6A3E"/><circle cx="48" cy="394" r="15" fill="#2E6A3E"/><text x="48" y="399" text-anchor="middle" fill="#FFFFFF" font-weight="700">1</text><text x="72" y="391" class="label" fill="#2E6A3E">ACCase</text><text x="72" y="408" class="small">grass lipid synthesis</text><text x="40" y="426" class="small muted">Clodinafop · “Fops”</text>
+    <rect x="244" y="371" width="208" height="64" rx="5" fill="#E7F0F8" stroke="#2C5880"/><circle cx="268" cy="394" r="15" fill="#2C5880"/><text x="268" y="399" text-anchor="middle" fill="#FFFFFF" font-weight="700">2</text><text x="292" y="391" class="label" fill="#2C5880">ALS / AHAS</text><text x="292" y="408" class="small">branched-chain amino acids</text><text x="260" y="426" class="small muted">Bispyribac · Sulfosulfuron</text>
+    <rect x="464" y="371" width="208" height="64" rx="5" fill="#FAF3E3" stroke="#9A6B1E"/><circle cx="488" cy="394" r="15" fill="#9A6B1E"/><text x="488" y="399" text-anchor="middle" fill="#FFFFFF" font-weight="700">3</text><text x="512" y="391" class="label" fill="#9A6B1E">Microtubules</text><text x="512" y="408" class="small">mitotic spindle assembly</text><text x="480" y="426" class="small muted">Pendimethalin · Fluchloralin</text>
+    <rect x="684" y="371" width="212" height="64" rx="5" fill="#F9E9EE" stroke="#A02E4E"/><circle cx="708" cy="394" r="15" fill="#A02E4E"/><text x="708" y="399" text-anchor="middle" fill="#FFFFFF" font-weight="700">4</text><text x="732" y="391" class="label" fill="#A02E4E">Synthetic auxins</text><text x="732" y="408" class="small">uncontrolled growth</text><text x="700" y="426" class="small muted">2,4-D · broadleaf weeds</text>
+    <rect x="24" y="447" width="280" height="64" rx="5" fill="#E7F0F8" stroke="#2C5880"/><circle cx="48" cy="470" r="15" fill="#2C5880"/><text x="48" y="475" text-anchor="middle" fill="#FFFFFF" font-weight="700">5</text><text x="72" y="467" class="label" fill="#2C5880">Photosystem II</text><text x="72" y="484" class="small">electron transport blocked at D1</text><text x="40" y="503" class="small muted">Atrazine · triazines</text>
+    <rect x="320" y="447" width="280" height="64" rx="5" fill="#E9F3EC" stroke="#2E6A3E"/><circle cx="344" cy="470" r="15" fill="#2E6A3E"/><text x="344" y="475" text-anchor="middle" fill="#FFFFFF" font-weight="700">9</text><text x="368" y="467" class="label" fill="#2E6A3E">EPSPS</text><text x="368" y="484" class="small">aromatic amino-acid synthesis</text><text x="336" y="503" class="small muted">Glyphosate · non-selective</text>
+    <rect x="616" y="447" width="280" height="64" rx="5" fill="#F7ECE5" stroke="#8B4724"/><circle cx="640" cy="470" r="15" fill="#8B4724"/><text x="640" y="475" text-anchor="middle" fill="#FFFFFF" font-weight="700">22</text><text x="668" y="467" class="label" fill="#8B4724">Photosystem I</text><text x="668" y="484" class="small">electron diversion → ROS</text><text x="632" y="503" class="small muted">Paraquat · contact action</text>
+  </g>
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">Pre-emergence selectivity can be positional; resistance management rotates HRAC sites of action and integrates non-chemical weed control.</text>
+</svg>

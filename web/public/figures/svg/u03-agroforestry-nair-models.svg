@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs>
+    <marker id="greenArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2E6A3E"/></marker>
+    <marker id="blueArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2C5880"/></marker>
+    <style>
+      text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px} text:not([fill]){fill:#1C2520}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{fill:#5A6560;font-size:12px}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.panel{fill:#FFFFFF;stroke:#D6D0C4}
+    </style>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">Agroforestry Structural Architectures &amp; Ecological Complementarity</text>
+  <text x="24" y="54" class="subtitle">Spatial arrangement, vertical stratification and wind modification in Nair’s functional models</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+  <rect x="24" y="82" width="280" height="438" rx="7" class="panel"/><rect x="320" y="82" width="280" height="438" rx="7" class="panel"/><rect x="616" y="82" width="280" height="438" rx="7" class="panel"/>
+  <rect x="24" y="82" width="280" height="40" rx="7" fill="#E9F3EC"/><rect x="320" y="82" width="280" height="40" rx="7" fill="#FAF3E3"/><rect x="616" y="82" width="280" height="40" rx="7" fill="#E7F0F8"/>
+  <text x="40" y="107" class="label" fill="#2E6A3E">1  ALLEY CROPPING</text><text x="336" y="107" class="label" fill="#9A6B1E">2  KERALA HOMEGARDEN</text><text x="632" y="107" class="label" fill="#2C5880">3  SHELTERBELT WINDBREAK</text>
+
+  <rect x="40" y="342" width="248" height="93" fill="#F7ECE5"/><path d="M40 342H288" stroke="#8B4724" stroke-width="2"/>
+  <g stroke="#8B4724" stroke-width="7"><path d="M72 338V226M152 338V226M232 338V226"/></g>
+  <g fill="#2E6A3E" stroke="#1F542F" stroke-width="1"><rect x="48" y="211" width="48" height="30" rx="10"/><rect x="128" y="211" width="48" height="30" rx="10"/><rect x="208" y="211" width="48" height="30" rx="10"/></g>
+  <path d="M44 240H102M124 240H180M204 240H260" stroke="#2E6A3E" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="46" y="195" class="small" fill="#2E6A3E">Pruned Leucaena / Gliricidia</text><text x="71" y="259" class="small muted">hedgerows</text>
+  <g fill="none" stroke="#2E6A3E" stroke-width="1.8"><path d="M95 342V305M105 342V299M115 342V306M176 342V305M186 342V299M196 342V306"/><path d="M95 316L87 310M105 311L114 304M115 321L124 315M176 316L168 310M186 311L195 304M196 321L205 315"/></g>
+  <text x="91" y="292" class="small" fill="#2E6A3E">alley crops</text>
+  <g fill="none" stroke="#8B4724" stroke-width="1.4"><path d="M72 342Q62 364 65 407M72 350Q83 369 81 417M152 342Q140 368 144 420M152 348Q165 374 161 413M232 342Q218 369 224 418M232 350Q245 373 240 411"/></g>
+  <g fill="none" stroke="#2E6A3E" stroke-width="1.8" marker-end="url(#greenArrow)"><path d="M60 414Q45 394 52 357"/><path d="M150 423Q131 397 137 356"/><path d="M238 417Q255 391 249 354"/></g>
+  <text x="47" y="433" class="small" fill="#2E6A3E">deep nutrient pumping</text>
+  <text x="40" y="458" class="label">Spatial complementarity</text><text x="40" y="478" class="small muted">Prunings mulch alleys; deep roots recycle</text><text x="40" y="495" class="small muted">nutrients while crop roots use topsoil.</text><text x="40" y="512" class="small" fill="#2E6A3E">Light + pruning reduce tree–crop competition.</text>
+
+  <path d="M336 421H584V437H336Z" fill="#F7ECE5"/>
+  <g fill="none" stroke="#8B4724" stroke-linecap="round"><path d="M402 421Q408 302 401 189" stroke-width="8"/><path d="M493 421V273" stroke-width="10"/><path d="M548 421V328" stroke-width="5"/><path d="M370 421V382" stroke-width="4"/></g>
+  <g fill="none" stroke="#2E6A3E" stroke-width="4" stroke-linecap="round"><path d="M401 190L366 166M401 190L380 150M401 190L405 145M401 190L433 157M401 190L445 183M401 190L372 191"/></g>
+  <g fill="#2E6A3E"><ellipse cx="365" cy="165" rx="28" ry="5" transform="rotate(25 365 165)"/><ellipse cx="378" cy="150" rx="28" ry="5" transform="rotate(55 378 150)"/><ellipse cx="405" cy="145" rx="29" ry="5" transform="rotate(88 405 145)"/><ellipse cx="433" cy="157" rx="29" ry="5" transform="rotate(-48 433 157)"/><ellipse cx="445" cy="183" rx="27" ry="5" transform="rotate(-12 445 183)"/></g>
+  <circle cx="491" cy="249" r="50" fill="#E9F3EC" stroke="#2E6A3E"/><circle cx="469" cy="242" r="27" fill="#2E6A3E" opacity=".78"/><circle cx="513" cy="249" r="30" fill="#2E6A3E" opacity=".65"/>
+  <g fill="#2E6A3E"><ellipse cx="548" cy="322" rx="36" ry="14"/><ellipse cx="527" cy="340" rx="26" ry="10" transform="rotate(28 527 340)"/><ellipse cx="568" cy="340" rx="26" ry="10" transform="rotate(-28 568 340)"/></g>
+  <g fill="#9A6B1E"><ellipse cx="365" cy="389" rx="20" ry="8" transform="rotate(-25 365 389)"/><ellipse cx="377" cy="378" rx="20" ry="8" transform="rotate(25 377 378)"/><ellipse cx="388" cy="393" rx="20" ry="8" transform="rotate(-15 388 393)"/></g>
+  <g stroke="#D6D0C4" stroke-dasharray="3 3"><line x1="350" y1="181" x2="565" y2="181"/><line x1="350" y1="264" x2="565" y2="264"/><line x1="350" y1="347" x2="565" y2="347"/></g>
+  <g class="small"><rect x="335" y="127" width="148" height="22" rx="4" fill="#E9F3EC"/><text x="343" y="143" fill="#2E6A3E">TIER 4 · COCONUT</text><rect x="449" y="201" width="139" height="22" rx="4" fill="#E9F3EC"/><text x="457" y="217" fill="#2E6A3E">TIER 3 · JACKFRUIT</text><text x="457" y="232" class="small muted">/ Arecanut</text><rect x="335" y="296" width="157" height="22" rx="4" fill="#FAF3E3"/><text x="343" y="312" fill="#9A6B1E">TIER 2 · BANANA / CACAO</text><rect x="335" y="363" width="162" height="22" rx="4" fill="#F7ECE5"/><text x="343" y="379" fill="#8B4724">TIER 1 · GINGER / TURMERIC</text></g>
+  <text x="336" y="460" class="label">Vertical complementarity</text><text x="336" y="480" class="small muted">Four canopy tiers partition sunlight; roots</text><text x="336" y="497" class="small muted">and leaf litter occupy complementary niches.</text><text x="336" y="514" class="small" fill="#9A6B1E">High diversity spreads income and risk.</text>
+
+  <rect x="632" y="405" width="248" height="31" fill="#F7ECE5"/><path d="M632 405H880" stroke="#8B4724" stroke-width="2"/>
+  <g fill="#2E6A3E" stroke="#1F542F"><path d="M650 405L673 217L696 405Z"/><path d="M682 405L708 174L734 405Z"/><path d="M719 405L746 205L773 405Z"/></g>
+  <g fill="#E9F3EC" opacity=".35"><path d="M668 405L708 220L748 405Z"/></g>
+  <g stroke="#8B4724" stroke-width="5"><path d="M673 405V360M708 405V352M746 405V360"/></g>
+  <path d="M774 405Q834 359 874 405Z" fill="#E9F3EC"/>
+  <g fill="none" stroke="#2C5880" stroke-width="2" marker-end="url(#blueArrow)"><path d="M632 160H674Q735 160 778 200L840 255"/><path d="M632 190H670"/><path d="M632 223H654"/></g>
+  <text x="642" y="147" class="small" fill="#2C5880">wind direction</text>
+  <path d="M716 450V385M716 385L874 385M874 385V450" fill="none" stroke="#2E6A3E" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M716 467H874" fill="none" stroke="#2E6A3E" stroke-width="2" marker-end="url(#greenArrow)"/>
+  <path d="M874 467H716" fill="none" stroke="#2E6A3E" stroke-width="2" marker-end="url(#greenArrow)"/>
+  <text x="756" y="460" text-anchor="middle" class="label" fill="#2E6A3E">PROTECTED LEEWARD ZONE · 15–20 H</text>
+  <text x="795" y="486" text-anchor="middle" class="small muted">H = mature shelterbelt height</text>
+  <text x="632" y="507" class="small" fill="#2C5880">Porosity filters wind; dense walls cause turbulence.</text>
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">Complementarity separates resource capture in space or height; a shelterbelt protects roughly 15–20 times its mature height downwind.</text>
+</svg>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="920" height="540" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Percentage to fraction visual guide and successive change rules</title>
+  <defs>
+    <pattern id="s2" width="55" height="13" patternUnits="userSpaceOnUse"><path d="M55 0V13" stroke="#FFFFFF"/></pattern>
+    <pattern id="s3" width="36.667" height="13" patternUnits="userSpaceOnUse"><path d="M36.667 0V13" stroke="#FFFFFF"/></pattern>
+    <pattern id="s4" width="27.5" height="13" patternUnits="userSpaceOnUse"><path d="M27.5 0V13" stroke="#FFFFFF"/></pattern>
+    <pattern id="s5" width="22" height="13" patternUnits="userSpaceOnUse"><path d="M22 0V13" stroke="#FFFFFF"/></pattern>
+    <pattern id="s6" width="18.333" height="13" patternUnits="userSpaceOnUse"><path d="M18.333 0V13" stroke="#FFFFFF"/></pattern>
+    <pattern id="s7" width="15.714" height="13" patternUnits="userSpaceOnUse"><path d="M15.714 0V13" stroke="#FFFFFF"/></pattern>
+    <pattern id="s8" width="13.75" height="13" patternUnits="userSpaceOnUse"><path d="M13.75 0V13" stroke="#FFFFFF"/></pattern>
+    <pattern id="s9" width="12.222" height="13" patternUnits="userSpaceOnUse"><path d="M12.222 0V13" stroke="#FFFFFF"/></pattern>
+    <pattern id="s11" width="10" height="13" patternUnits="userSpaceOnUse"><path d="M10 0V13" stroke="#FFFFFF"/></pattern>
+    <pattern id="s12" width="9.167" height="13" patternUnits="userSpaceOnUse"><path d="M9.167 0V13" stroke="#FFFFFF"/></pattern>
+    <marker id="arrow-forest" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#2E6A3E"/></marker>
+    <marker id="arrow-berry" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#A02E4E"/></marker>
+  </defs>
+  <rect width="920" height="540" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">Percentage–Fraction Guide &amp; Constant-Product Rules</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">One coloured part of each whole • percentages rounded to two decimal places</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+  <rect x="24" y="82" width="476" height="390" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="42" y="105" font-size="13" font-weight="700" fill="#2C5880">DERIVED FRACTIONS • SHADED PART / WHOLE</text>
+  <g font-size="12.5" fill="#1C2520">
+    <g transform="translate(42 122)"><text x="0" y="12" font-weight="700">1/2</text><text x="175" y="12" text-anchor="end" fill="#2E6A3E" font-weight="700">50%</text><rect y="20" width="110" height="13" rx="2" fill="#2E6A3E"/><rect y="20" width="110" height="13" fill="url(#s2)"/><rect x="55" y="20" width="55" height="13" fill="#E9F3EC"/><rect y="20" width="110" height="13" rx="2" fill="none" stroke="#2E6A3E"/></g>
+    <g transform="translate(264 122)"><text x="0" y="12" font-weight="700">1/6</text><text x="175" y="12" text-anchor="end" fill="#8B4724" font-weight="700">16.67%</text><rect y="20" width="110" height="13" rx="2" fill="#F7ECE5"/><rect x="0" y="20" width="18.333" height="13" fill="#8B4724"/><rect y="20" width="110" height="13" fill="url(#s6)"/><rect y="20" width="110" height="13" rx="2" fill="none" stroke="#8B4724"/></g>
+    <g transform="translate(42 190)"><text x="0" y="12" font-weight="700">1/3</text><text x="175" y="12" text-anchor="end" fill="#2E6A3E" font-weight="700">33.33%</text><rect y="20" width="110" height="13" rx="2" fill="#E9F3EC"/><rect y="20" width="36.667" height="13" fill="#2E6A3E"/><rect y="20" width="110" height="13" fill="url(#s3)"/><rect y="20" width="110" height="13" rx="2" fill="none" stroke="#2E6A3E"/></g>
+    <g transform="translate(264 190)"><text x="0" y="12" font-weight="700">1/7</text><text x="175" y="12" text-anchor="end" fill="#8B4724" font-weight="700">14.28%</text><rect y="20" width="110" height="13" rx="2" fill="#F7ECE5"/><rect y="20" width="15.714" height="13" fill="#8B4724"/><rect y="20" width="110" height="13" fill="url(#s7)"/><rect y="20" width="110" height="13" rx="2" fill="none" stroke="#8B4724"/></g>
+    <g transform="translate(42 258)"><text x="0" y="12" font-weight="700">1/4</text><text x="175" y="12" text-anchor="end" fill="#2C5880" font-weight="700">25%</text><rect y="20" width="110" height="13" rx="2" fill="#E7F0F8"/><rect y="20" width="27.5" height="13" fill="#2C5880"/><rect y="20" width="110" height="13" fill="url(#s4)"/><rect y="20" width="110" height="13" rx="2" fill="none" stroke="#2C5880"/></g>
+    <g transform="translate(264 258)"><text x="0" y="12" font-weight="700">1/8</text><text x="175" y="12" text-anchor="end" fill="#9A6B1E" font-weight="700">12.5%</text><rect y="20" width="110" height="13" rx="2" fill="#FAF3E3"/><rect y="20" width="13.75" height="13" fill="#9A6B1E"/><rect y="20" width="110" height="13" fill="url(#s8)"/><rect y="20" width="110" height="13" rx="2" fill="none" stroke="#9A6B1E"/></g>
+    <g transform="translate(42 326)"><text x="0" y="12" font-weight="700">1/5</text><text x="175" y="12" text-anchor="end" fill="#2C5880" font-weight="700">20%</text><rect y="20" width="110" height="13" rx="2" fill="#E7F0F8"/><rect y="20" width="22" height="13" fill="#2C5880"/><rect y="20" width="110" height="13" fill="url(#s5)"/><rect y="20" width="110" height="13" rx="2" fill="none" stroke="#2C5880"/></g>
+    <g transform="translate(264 326)"><text x="0" y="12" font-weight="700">1/9</text><text x="175" y="12" text-anchor="end" fill="#9A6B1E" font-weight="700">11.11%</text><rect y="20" width="110" height="13" rx="2" fill="#FAF3E3"/><rect y="20" width="12.222" height="13" fill="#9A6B1E"/><rect y="20" width="110" height="13" fill="url(#s9)"/><rect y="20" width="110" height="13" rx="2" fill="none" stroke="#9A6B1E"/></g>
+    <g transform="translate(42 394)"><rect y="0" width="175" height="51" rx="6" fill="#F1F3EF"/><text x="87.5" y="22" text-anchor="middle" font-size="12" fill="#5A6560">Fast conversion</text><text x="87.5" y="41" text-anchor="middle" font-weight="700">1/n = 100/n %</text></g>
+    <g transform="translate(264 379)"><text x="0" y="12" font-weight="700">1/11</text><text x="175" y="12" text-anchor="end" fill="#A02E4E" font-weight="700">9.09%</text><rect y="20" width="110" height="13" rx="2" fill="#F9E9EE"/><rect y="20" width="10" height="13" fill="#A02E4E"/><rect y="20" width="110" height="13" fill="url(#s11)"/><rect y="20" width="110" height="13" rx="2" fill="none" stroke="#A02E4E"/></g>
+    <g transform="translate(264 425)"><text x="0" y="12" font-weight="700">1/12</text><text x="175" y="12" text-anchor="end" fill="#A02E4E" font-weight="700">8.33%</text><rect y="20" width="110" height="13" rx="2" fill="#F9E9EE"/><rect y="20" width="9.167" height="13" fill="#A02E4E"/><rect y="20" width="110" height="13" fill="url(#s12)"/><rect y="20" width="110" height="13" rx="2" fill="none" stroke="#A02E4E"/></g>
+  </g>
+  <rect x="516" y="82" width="380" height="198" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="534" y="105" font-size="13" font-weight="700" fill="#A02E4E">ASYMMETRIC BASE-SHIFT RULE</text>
+  <text x="536" y="137" font-size="13" font-weight="700" fill="#1C2520">100</text>
+  <rect x="576" y="125" width="160" height="18" rx="3" fill="#D6D0C4"/>
+  <rect x="576" y="151" width="200" height="18" rx="3" fill="#2E6A3E"/>
+  <text x="786" y="165" font-size="12.5" font-weight="700" fill="#2E6A3E">125</text>
+  <text x="785" y="138" font-size="12" fill="#2E6A3E">+25%</text>
+  <rect x="600" y="191" width="160" height="18" rx="3" fill="#A02E4E"/>
+  <text x="770" y="205" font-size="12.5" font-weight="700" fill="#A02E4E">100</text>
+  <path d="M746 176H600" stroke="#A02E4E" stroke-width="2" marker-end="url(#arrow-berry)"/>
+  <text x="677" y="185" text-anchor="middle" font-size="12" fill="#A02E4E">−20% of 125 = −25</text>
+  <text x="536" y="238" font-size="12.5" fill="#1C2520"><tspan font-weight="700">Net = 0%: </tspan><tspan dx="4">+25% up → −20% down</tspan></text>
+  <text x="536" y="261" font-size="12.5" font-weight="700" fill="#8B4724">General: +a/b → −a/(b+a)</text>
+  <rect x="516" y="296" width="380" height="176" rx="8" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="534" y="319" font-size="13" font-weight="700" fill="#2C5880">SUCCESSIVE CHANGE FLOW</text>
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="536" y="338" width="94" height="45" rx="6" fill="#E7F0F8"/><text x="583" y="357" fill="#2C5880" font-weight="700">Original</text><text x="583" y="375">100</text>
+    <rect x="659" y="338" width="94" height="45" rx="6" fill="#E9F3EC"/><text x="706" y="357" fill="#2E6A3E" font-weight="700">After +a%</text><text x="706" y="375">100(1+a/100)</text>
+    <rect x="782" y="338" width="94" height="45" rx="6" fill="#F9E9EE"/><text x="829" y="357" fill="#A02E4E" font-weight="700">After +b%</text><text x="829" y="375">Final</text>
+  </g>
+  <path d="M630 360H653M753 360H776" stroke="#5A6560" stroke-width="1.5" marker-end="url(#arrow-forest)"/>
+  <text x="706" y="412" text-anchor="middle" font-size="13" font-weight="700" fill="#1C2520">Net = a + b + ab/100 %</text>
+  <text x="706" y="438" text-anchor="middle" font-size="12" fill="#5A6560">Length × breadth constant?</text>
+  <text x="706" y="458" text-anchor="middle" font-size="12" fill="#5A6560">Price × quantity constant? Use base shift.</text>
+  <rect x="24" y="488" width="872" height="36" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="511" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">KEY EXAM TAKEAWAY </tspan><tspan dx="8">Undo +a/b with −a/(b+a); multiply successive factors, never simply add final bases.</tspan></text>
+</svg>

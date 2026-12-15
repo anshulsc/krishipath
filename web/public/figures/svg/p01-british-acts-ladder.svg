@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Constitutional evolution under British rule, 1773–1947</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#5A6560"/></marker>
+  </defs>
+  <rect width="920" height="560" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">Constitutional Evolution Under British Rule</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">Seven landmark steps — each reform expanded institutions, but also imperial control</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+  <path d="M56 446 C198 418 211 389 306 363 S450 313 527 280 S672 220 851 111" fill="none" stroke="#D6D0C4" stroke-width="18" stroke-linecap="round"/>
+  <path d="M56 446 C198 418 211 389 306 363 S450 313 527 280 S672 220 851 111" fill="none" stroke="#5A6560" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="24" y="369" width="122" height="121" rx="7" fill="#E7F0F8" stroke="#2C5880"/>
+    <rect x="24" y="369" width="122" height="28" rx="7" fill="#2C5880"/>
+    <text x="85" y="388" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1773</text>
+    <text x="85" y="414" text-anchor="middle" font-size="12" font-weight="700" fill="#2C5880">REGULATING</text>
+    <text x="85" y="429" text-anchor="middle" font-size="12" font-weight="700" fill="#2C5880">ACT</text>
+    <text x="85" y="450" text-anchor="middle" font-size="11.5" fill="#1C2520">GG of Bengal</text>
+    <text x="85" y="467" text-anchor="middle" font-size="11.5" fill="#1C2520">Supreme Court,</text>
+    <text x="85" y="482" text-anchor="middle" font-size="11.5" fill="#1C2520">Calcutta</text>
+
+    <rect x="148" y="325" width="122" height="112" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+    <rect x="148" y="325" width="122" height="28" rx="7" fill="#2E6A3E"/>
+    <text x="209" y="344" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1833</text>
+    <text x="209" y="370" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6A3E">CHARTER ACT</text>
+    <text x="209" y="392" text-anchor="middle" font-size="11.5" fill="#1C2520">GG of India</text>
+    <text x="209" y="409" text-anchor="middle" font-size="11.5" fill="#1C2520">Lord William</text>
+    <text x="209" y="426" text-anchor="middle" font-size="11.5" fill="#1C2520">Bentinck</text>
+
+    <rect x="272" y="281" width="122" height="112" rx="7" fill="#F7ECE5" stroke="#8B4724"/>
+    <rect x="272" y="281" width="122" height="28" rx="7" fill="#8B4724"/>
+    <text x="333" y="300" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1858</text>
+    <text x="333" y="326" text-anchor="middle" font-size="12" font-weight="700" fill="#8B4724">GOI ACT</text>
+    <text x="333" y="347" text-anchor="middle" font-size="11.5" fill="#1C2520">Rule to the Crown</text>
+    <text x="333" y="364" text-anchor="middle" font-size="11.5" fill="#1C2520">Viceroy Canning</text>
+    <text x="333" y="381" text-anchor="middle" font-size="11.5" fill="#1C2520">ends Company rule</text>
+
+    <rect x="396" y="237" width="122" height="112" rx="7" fill="#F9E9EE" stroke="#A02E4E"/>
+    <rect x="396" y="237" width="122" height="28" rx="7" fill="#A02E4E"/>
+    <text x="457" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1909</text>
+    <text x="457" y="282" text-anchor="middle" font-size="12" font-weight="700" fill="#A02E4E">MORLEY–MINTO</text>
+    <text x="457" y="305" text-anchor="middle" font-size="11.5" fill="#1C2520">Separate</text>
+    <text x="457" y="322" text-anchor="middle" font-size="11.5" fill="#1C2520">electorates for</text>
+    <text x="457" y="339" text-anchor="middle" font-size="11.5" fill="#1C2520">Muslims</text>
+
+    <rect x="520" y="193" width="122" height="112" rx="7" fill="#FAF3E3" stroke="#9A6B1E"/>
+    <rect x="520" y="193" width="122" height="28" rx="7" fill="#9A6B1E"/>
+    <text x="581" y="212" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1919</text>
+    <text x="581" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#9A6B1E">MONTAGU–</text>
+    <text x="581" y="253" text-anchor="middle" font-size="12" font-weight="700" fill="#9A6B1E">CHELMSFORD</text>
+    <text x="581" y="277" text-anchor="middle" font-size="11.5" fill="#1C2520">Provincial</text>
+    <text x="581" y="294" text-anchor="middle" font-size="11.5" fill="#1C2520">dyarchy</text>
+
+    <rect x="644" y="149" width="122" height="126" rx="7" fill="#E7F0F8" stroke="#2C5880"/>
+    <rect x="644" y="149" width="122" height="28" rx="7" fill="#2C5880"/>
+    <text x="705" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1935</text>
+    <text x="705" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#2C5880">GOI ACT</text>
+    <text x="705" y="216" text-anchor="middle" font-size="11.5" fill="#1C2520">Provincial</text>
+    <text x="705" y="232" text-anchor="middle" font-size="11.5" fill="#1C2520">autonomy</text>
+    <text x="705" y="252" text-anchor="middle" font-size="11.5" fill="#1C2520">RBI + Federal</text>
+    <text x="705" y="268" text-anchor="middle" font-size="11.5" fill="#1C2520">Court</text>
+
+    <rect x="768" y="85" width="128" height="112" rx="7" fill="#E9F3EC" stroke="#2E6A3E" stroke-width="2"/>
+    <rect x="768" y="85" width="128" height="28" rx="7" fill="#2E6A3E"/>
+    <text x="832" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1947</text>
+    <text x="832" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6A3E">INDEPENDENCE</text>
+    <text x="832" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6A3E">ACT</text>
+    <text x="832" y="168" text-anchor="middle" font-size="11.5" fill="#1C2520">Two dominions</text>
+    <text x="832" y="185" text-anchor="middle" font-size="11.5" fill="#1C2520">India + Pakistan</text>
+  </g>
+  <text x="31" y="501" font-size="11.5" fill="#5A6560">COMPANY RULE</text>
+  <line x1="123" y1="497" x2="259" y2="497" stroke="#8B4724" marker-end="url(#arrow)"/>
+  <text x="280" y="501" font-size="11.5" fill="#5A6560">CROWN RULE</text>
+  <line x1="365" y1="497" x2="876" y2="497" stroke="#2E6A3E" marker-end="url(#arrow)"/>
+  <rect x="24" y="514" width="872" height="32" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="535" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">KEY EXAM FACTS </tspan><tspan dx="8">1858 = Crown + Viceroy • 1919 = Dyarchy • 1935 = Provincial Autonomy</tspan></text>
+</svg>

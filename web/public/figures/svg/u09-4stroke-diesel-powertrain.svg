@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5A6560"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2C5880"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#A02E4E"/></marker>
+    <style>
+      text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px} text:not([fill]){fill:#1C2520}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{fill:#5A6560;font-size:12px}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.panel{fill:#FFFFFF;stroke:#D6D0C4}
+    </style>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">Four-Stroke Diesel Engine Cycle &amp; Tractor Power Train</text>
+  <text x="24" y="54" class="subtitle">One power stroke in two crankshaft revolutions — then torque flows to wheels, PTO and hydraulics</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+  <g>
+    <rect x="24" y="81" width="205" height="235" rx="6" class="panel"/><rect x="255" y="81" width="205" height="235" rx="6" class="panel"/><rect x="486" y="81" width="205" height="235" rx="6" class="panel"/><rect x="717" y="81" width="179" height="235" rx="6" class="panel"/>
+    <rect x="24" y="81" width="205" height="43" rx="6" fill="#E7F0F8"/><rect x="255" y="81" width="205" height="43" rx="6" fill="#FAF3E3"/><rect x="486" y="81" width="205" height="43" rx="6" fill="#F9E9EE"/><rect x="717" y="81" width="179" height="43" rx="6" fill="#F7ECE5"/>
+    <text x="36" y="101" class="label" fill="#2C5880">1 SUCTION · PURE AIR</text><text x="36" y="118" class="small muted">intake open · TDC → BDC</text>
+    <text x="267" y="101" class="label" fill="#9A6B1E">2 COMPRESSION</text><text x="267" y="118" class="small muted">both closed · 500–700°C</text>
+    <text x="498" y="101" class="label" fill="#A02E4E">3 POWER · INJECTION</text><text x="498" y="118" class="small muted">both closed · TDC → BDC</text>
+    <text x="729" y="101" class="label" fill="#8B4724">4 EXHAUST</text><text x="729" y="118" class="small muted">exhaust open · BDC → TDC</text>
+  </g>
+  <!-- cylinders: valve positions, piston and rod -->
+  <g stroke="#5A6560" stroke-width="2" fill="#F7F5EF"><path d="M85 147V237H168V147"/><path d="M316 147V237H399V147"/><path d="M547 147V237H630V147"/><path d="M767 147V237H846V147"/></g>
+  <g fill="none" stroke="#5A6560" stroke-width="2"><path d="M85 151H168M316 151H399M547 151H630M767 151H846"/><path d="M105 141V156M148 141V156M336 141V156M379 141V156M567 141V156M610 141V156M787 141V156M828 141V156"/></g>
+  <g fill="#2C5880"><rect x="99" y="137" width="12" height="5" rx="2"/><rect x="142" y="151" width="12" height="5" rx="2"/></g>
+  <g fill="#9A6B1E"><rect x="330" y="151" width="12" height="5" rx="2"/><rect x="373" y="151" width="12" height="5" rx="2"/></g>
+  <g fill="#A02E4E"><rect x="561" y="151" width="12" height="5" rx="2"/><rect x="604" y="151" width="12" height="5" rx="2"/></g>
+  <g fill="#8B4724"><rect x="781" y="151" width="12" height="5" rx="2"/><rect x="822" y="137" width="12" height="5" rx="2"/></g>
+  <path d="M96 130H90L93 170H112" fill="none" stroke="#2C5880" stroke-width="2.5" marker-end="url(#blue)"/><text x="69" y="165" text-anchor="middle" class="small" fill="#2C5880">AIR</text>
+  <path d="M590 132L584 152M590 132L596 152M590 132V154" stroke="#A02E4E" stroke-width="2"/><path d="M578 160L582 168M588 159L589 170M598 160L595 168" stroke="#A02E4E"/><text x="625" y="141" text-anchor="middle" class="small" fill="#A02E4E">DIESEL</text>
+  <path d="M839 164H869V136" fill="none" stroke="#8B4724" stroke-width="2.5" marker-end="url(#red)"/>
+  <g fill="#D6D0C4" stroke="#5A6560"><rect x="90" y="198" width="73" height="30" rx="3"/><rect x="321" y="163" width="73" height="30" rx="3"/><rect x="552" y="195" width="73" height="30" rx="3"/><rect x="772" y="163" width="69" height="30" rx="3"/></g>
+  <g stroke="#5A6560" stroke-width="3"><path d="M126 228V267M357 193V267M588 225V267M806 193V267"/></g>
+  <g stroke="#5A6560" stroke-width="2" fill="#FFFFFF"><path d="M105 272Q126 249 148 272"/><path d="M336 272Q357 249 379 272"/><path d="M567 272Q588 249 610 272"/><path d="M785 272Q806 249 828 272"/></g>
+  <path d="M181 168V222" stroke="#2C5880" stroke-width="2" marker-end="url(#blue)"/><path d="M412 221V173" stroke="#9A6B1E" stroke-width="2" marker-end="url(#arr)"/><path d="M643 168V222" stroke="#A02E4E" stroke-width="2" marker-end="url(#red)"/><path d="M855 222V174" stroke="#8B4724" stroke-width="2" marker-end="url(#red)"/>
+  <text x="40" y="298" class="small">Air fills cylinder; no fuel enters yet.</text><text x="271" y="298" class="small">High compression self-ignites diesel.</text><text x="502" y="298" class="small">Combustion delivers useful work.</text><text x="729" y="298" class="small">Burnt gas is expelled.</text>
+
+  <text x="24" y="342" class="label" fill="#2C5880">TRACTOR POWER FLOW  ·  SOLID LINE = MECHANICAL DRIVE · BRANCHES = WORK OUTPUTS</text>
+  <rect x="24" y="355" width="872" height="165" rx="7" class="panel"/>
+  <g fill="none" stroke="#5A6560" stroke-width="3" marker-end="url(#arr)"><path d="M139 403H157M276 403H294M413 403H431M558 403H576M703 403H721"/></g>
+  <g>
+    <rect x="36" y="377" width="103" height="53" rx="6" fill="#F7ECE5" stroke="#8B4724"/><text x="87" y="400" text-anchor="middle" class="label" fill="#8B4724">ENGINE</text><text x="87" y="417" text-anchor="middle" class="small muted">diesel torque</text>
+    <rect x="158" y="377" width="118" height="53" rx="6" fill="#FAF3E3" stroke="#9A6B1E"/><text x="217" y="400" text-anchor="middle" class="label" fill="#9A6B1E">DUAL CLUTCH</text><text x="217" y="417" text-anchor="middle" class="small muted">drive + PTO</text>
+    <rect x="295" y="377" width="118" height="53" rx="6" fill="#E7F0F8" stroke="#2C5880"/><text x="354" y="400" text-anchor="middle" class="label" fill="#2C5880">GEARBOX</text><text x="354" y="417" text-anchor="middle" class="small muted">speed × torque</text>
+    <rect x="432" y="370" width="126" height="67" rx="6" fill="#E9F3EC" stroke="#2E6A3E"/><text x="495" y="391" text-anchor="middle" class="label" fill="#2E6A3E">DIFFERENTIAL</text><text x="495" y="408" text-anchor="middle" class="small muted">turning speeds</text><text x="495" y="425" text-anchor="middle" class="small" fill="#2E6A3E" font-weight="700">+ DIFF LOCK</text>
+    <rect x="577" y="377" width="126" height="53" rx="6" fill="#F9E9EE" stroke="#A02E4E"/><text x="640" y="400" text-anchor="middle" class="label" fill="#A02E4E">FINAL DRIVE</text><text x="640" y="417" text-anchor="middle" class="small muted">torque multiplication</text>
+    <rect x="722" y="377" width="156" height="53" rx="6" fill="#F7F5EF" stroke="#5A6560"/><text x="800" y="400" text-anchor="middle" class="label">REAR WHEELS</text><text x="800" y="417" text-anchor="middle" class="small muted">tractive effort</text>
+  </g>
+  <path d="M217 430V469H266" fill="none" stroke="#9A6B1E" stroke-width="2" marker-end="url(#arr)"/><path d="M495 437V469H549" fill="none" stroke="#2E6A3E" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="267" y="449" width="184" height="48" rx="5" fill="#FAF3E3"/><text x="359" y="468" text-anchor="middle" class="label" fill="#9A6B1E">PTO · 540 / 1000 rpm</text><text x="359" y="486" text-anchor="middle" class="small muted">implements + stationary machines</text>
+  <rect x="550" y="442" width="316" height="62" rx="5" fill="#E9F3EC"/><text x="708" y="461" text-anchor="middle" class="label" fill="#2E6A3E">3-POINT HYDRAULIC HITCH</text><text x="708" y="480" text-anchor="middle" class="small" fill="#2E6A3E">POSITION CONTROL = depth / height</text><text x="708" y="496" text-anchor="middle" class="small" fill="#2E6A3E">DRAFT CONTROL = soil resistance</text>
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">Diesel compresses only air before injection; the clutch splits drive/PTO duties, while the differential permits unequal wheel speeds.</text>
+</svg>

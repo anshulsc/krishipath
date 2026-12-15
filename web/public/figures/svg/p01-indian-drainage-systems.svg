@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title>Himalayan and Peninsular river systems of India</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#2C5880"/></marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#2E6A3E"/></marker>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1C2520">Indian Drainage Systems • Himalayan vs Peninsular</text>
+  <text x="26" y="54" font-size="12" fill="#5A6560">Source and tributaries → flow direction → mouth: estuary or delta</text>
+  <line x1="26" y1="66" x2="894" y2="66" stroke="#E4DFD3"/>
+
+  <rect x="24" y="84" width="424" height="424" rx="10" fill="#E7F0F8" stroke="#2C5880"/>
+  <path d="M46 132 L78 93 L104 127 L133 96 L162 132" fill="#FFFFFF" stroke="#2C5880" stroke-width="1.5"/>
+  <path d="M65 112 L78 93 L89 112 M121 113 L133 96 L145 115" fill="#FFFFFF" stroke="#D6D0C4"/>
+  <text x="182" y="109" font-size="15" font-weight="700" fill="#2C5880">HIMALAYAN RIVERS</text>
+  <text x="182" y="129" font-size="12" fill="#1C2520">PERENNIAL • snow + rain fed</text>
+
+  <rect x="40" y="145" width="392" height="103" rx="8" fill="#FFFFFF" stroke="#B8CDD9"/>
+  <text x="55" y="167" font-size="13" font-weight="700" fill="#2C5880">1 • INDUS SYSTEM</text>
+  <text x="55" y="189" font-size="12" font-weight="700" fill="#1C2520">Indus + five Punjab tributaries</text>
+  <text x="55" y="209" font-size="11.5" fill="#1C2520">Jhelum • Chenab • Ravi • Beas • Sutlej</text>
+  <g fill="none" stroke="#2C5880" stroke-width="1.7">
+    <path d="M62 222 C126 218 167 223 213 229"/>
+    <path d="M105 214 C151 215 181 221 213 229"/>
+    <path d="M153 213 C180 217 196 224 213 229"/>
+    <path d="M213 229 C268 238 321 233 399 222" stroke-width="3" marker-end="url(#arrow)"/>
+  </g>
+  <text x="286" y="218" font-size="11.5" fill="#2C5880">to Arabian Sea</text>
+
+  <rect x="40" y="258" width="392" height="116" rx="8" fill="#FFFFFF" stroke="#B8CDD9"/>
+  <text x="55" y="280" font-size="13" font-weight="700" fill="#2E6A3E">2 • GANGA SYSTEM</text>
+  <g fill="none" stroke="#2C5880" stroke-width="1.8">
+    <path d="M74 296 C88 309 107 316 139 322"/>
+    <path d="M164 296 C160 305 152 313 139 322"/>
+    <path d="M260 296 C225 307 184 316 139 322"/>
+    <path d="M346 296 C279 313 218 320 139 322"/>
+    <path d="M72 328 C160 343 268 342 397 324" stroke-width="3" marker-end="url(#arrow)"/>
+  </g>
+  <g font-size="11.5" fill="#1C2520">
+    <text x="58" y="293">Yamuna</text><text x="145" y="293">Son</text><text x="233" y="293">Kosi</text><text x="319" y="293">Gandak</text>
+  </g>
+  <circle cx="139" cy="322" r="5" fill="#2E6A3E"/>
+  <text x="56" y="362" font-size="11.5" fill="#5A6560">Large combined basin → fertile northern plains</text>
+  <text x="319" y="358" font-size="11.5" fill="#2C5880">Bay of Bengal</text>
+
+  <rect x="40" y="384" width="392" height="107" rx="8" fill="#FFFFFF" stroke="#B8CDD9"/>
+  <text x="55" y="407" font-size="13" font-weight="700" fill="#8B4724">3 • BRAHMAPUTRA</text>
+  <text x="55" y="429" font-size="11.5" fill="#1C2520">Tibet: Tsangpo → Arunachal: Dihang</text>
+  <text x="55" y="449" font-size="11.5" fill="#1C2520">Assam: Brahmaputra → Bangladesh</text>
+  <path d="M57 469 C137 450 199 487 273 465 S350 461 398 465" fill="none" stroke="#2C5880" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="293" y="453" font-size="11.5" fill="#2C5880">to Bay of Bengal</text>
+
+  <rect x="472" y="84" width="424" height="424" rx="10" fill="#FAF3E3" stroke="#9A6B1E"/>
+  <path d="M493 129 L512 96 L539 126 L563 103 L590 129" fill="#FFFFFF" stroke="#9A6B1E" stroke-width="1.5"/>
+  <text x="608" y="109" font-size="15" font-weight="700" fill="#9A6B1E">PENINSULAR RIVERS</text>
+  <text x="608" y="129" font-size="12" fill="#1C2520">MAINLY SEASONAL • rain fed</text>
+
+  <rect x="488" y="145" width="392" height="146" rx="8" fill="#FFFFFF" stroke="#D9CBAE"/>
+  <text x="503" y="168" font-size="13" font-weight="700" fill="#8B4724">WEST-FLOWING • RIFT VALLEYS</text>
+  <path d="M650 192 C605 204 570 210 513 214" fill="none" stroke="#2C5880" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M735 244 C666 253 586 260 513 256" fill="none" stroke="#2C5880" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="663" y="178" width="91" height="31" rx="6" fill="#F7ECE5"/><text x="708" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#8B4724">Narmada</text>
+  <rect x="746" y="229" width="75" height="31" rx="6" fill="#F7ECE5"/><text x="783" y="249" text-anchor="middle" font-size="13" font-weight="700" fill="#8B4724">Tapi</text>
+  <text x="506" y="279" font-size="11.5" font-weight="700" fill="#2C5880">ARABIAN SEA</text>
+  <text x="863" y="279" text-anchor="end" font-size="12" font-weight="700" fill="#2C5880">ESTUARIES • no large deltas</text>
+
+  <rect x="488" y="301" width="392" height="190" rx="8" fill="#FFFFFF" stroke="#D9CBAE"/>
+  <text x="503" y="325" font-size="13" font-weight="700" fill="#2E6A3E">EAST-FLOWING • DELTA BUILDERS</text>
+  <g fill="none" stroke="#2C5880" stroke-width="2.5">
+    <path d="M526 351 C620 339 700 347 821 349" marker-end="url(#arrow)"/>
+    <path d="M526 383 C620 374 713 385 821 382" marker-end="url(#arrow)"/>
+    <path d="M526 415 C628 403 706 416 821 414" marker-end="url(#arrow)"/>
+    <path d="M526 447 C620 439 722 448 821 446" marker-end="url(#arrow)"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#1C2520">
+    <rect x="509" y="337" width="99" height="25" rx="5" fill="#E9F3EC"/><text x="558" y="354" text-anchor="middle">Mahanadi</text>
+    <rect x="509" y="369" width="99" height="25" rx="5" fill="#E9F3EC"/><text x="558" y="386" text-anchor="middle">Godavari</text>
+    <rect x="509" y="401" width="99" height="25" rx="5" fill="#E9F3EC"/><text x="558" y="418" text-anchor="middle">Krishna</text>
+    <rect x="509" y="433" width="99" height="25" rx="5" fill="#E9F3EC"/><text x="558" y="450" text-anchor="middle">Kaveri</text>
+  </g>
+  <path d="M838 333 L851 340 L838 347 M838 366 L851 373 L838 380 M838 398 L851 405 L838 412 M838 430 L851 437 L838 444" fill="#E7F0F8" stroke="#2C5880"/>
+  <text x="858" y="370" text-anchor="middle" font-size="11.5" fill="#2C5880">Bay</text><text x="858" y="386" text-anchor="middle" font-size="11.5" fill="#2C5880">of Bengal</text>
+  <text x="740" y="479" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6A3E">DELTAS at the coast</text>
+
+  <rect x="24" y="526" width="872" height="38" rx="7" fill="#E9F3EC" stroke="#2E6A3E"/>
+  <text x="460" y="550" text-anchor="middle" font-size="12" fill="#1C2520"><tspan font-weight="700" fill="#2E6A3E">EXAM LOCK </tspan><tspan dx="8">Narmada &amp; Tapi → Arabian Sea estuaries • Mahanadi, Godavari, Krishna &amp; Kaveri → Bay of Bengal deltas</tspan></text>
+</svg>

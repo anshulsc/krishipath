@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5A6560"/></marker>
+    <marker id="redArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#A02E4E"/></marker>
+    <style>
+      text{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px} text:not([fill]){fill:#1C2520}.title{font-family:Georgia,serif;font-size:19px;font-weight:700}.subtitle{fill:#5A6560;font-size:12px}.label{font-size:12px;font-weight:700}.small{font-size:11.5px}.muted{fill:#5A6560}.panel{fill:#FFFFFF;stroke:#D6D0C4}.chem{font-family:Georgia,serif;font-size:18px;font-weight:700}
+    </style>
+  </defs>
+  <rect width="920" height="580" rx="8" fill="#FCFBF7" stroke="#E4DFD3" stroke-width="1.5"/>
+  <text x="24" y="34" class="title">Soil C:N Ratio Rule &amp; Nitrogen Transformation / Loss Pathways</text>
+  <text x="24" y="54" class="subtitle">Residue carbon demand determines microbial N release or lock-up; pH, drainage and aeration shape losses</text>
+  <line x1="24" y1="66" x2="896" y2="66" stroke="#E4DFD3"/>
+  <text x="24" y="91" class="label" fill="#8B4724">DECOMPOSITION SPECTRUM  ·  MICROBIAL BIOMASS NEEDS BOTH CARBON AND NITROGEN</text>
+  <rect x="24" y="105" width="872" height="155" rx="7" class="panel"/>
+  <path d="M44 119H298V161H44Z" fill="#E9F3EC"/><path d="M298 119H531V161H298Z" fill="#FAF3E3"/><path d="M531 119H876V161H531Z" fill="#F9E9EE"/>
+  <text x="171" y="135" text-anchor="middle" class="label" fill="#2E6A3E">C:N &lt;20:1 · NET MINERALIZATION</text><text x="171" y="153" text-anchor="middle" class="small" fill="#2E6A3E">N released as NH₄⁺</text>
+  <text x="414" y="135" text-anchor="middle" class="label" fill="#9A6B1E">20–30:1 · BALANCE</text><text x="414" y="153" text-anchor="middle" class="small" fill="#9A6B1E">microbial release ≈ immobilization</text>
+  <text x="703" y="135" text-anchor="middle" class="label" fill="#A02E4E">C:N &gt;30:1 · NET IMMOBILIZATION</text><text x="703" y="153" text-anchor="middle" class="small" fill="#A02E4E">soil N temporarily locked in microbes</text>
+  <path d="M298 115V165M531 115V165" stroke="#FFFFFF" stroke-width="2"/>
+  <g class="small"><text x="52" y="184"><tspan font-weight="700">Microbes 5–8</tspan><tspan> · protoplasm rich in N</tspan></text><text x="52" y="205"><tspan font-weight="700">Humus 10–12</tspan><tspan> · stable organic matter</tspan></text><text x="52" y="226"><tspan font-weight="700">Legumes 15–20</tspan><tspan> · rapid residue breakdown</tspan></text><text x="52" y="246" fill="#2E6A3E">Mineralization supplies crop-available N.</text></g>
+  <g class="small"><text x="326" y="190"><tspan font-weight="700">FYM</tspan><tspan> · partially decomposed manure</tspan></text><text x="326" y="212">Transition zone: material chemistry,</text><text x="326" y="230">N availability and conditions interact.</text><text x="326" y="248" fill="#9A6B1E">No immediate large N surplus or deficit.</text></g>
+  <g class="small"><text x="555" y="184"><tspan font-weight="700">Cereal straw 60–80</tspan><tspan> · carbon-rich residue</tspan></text><text x="555" y="205"><tspan font-weight="700">Sawdust 400</tspan><tspan> · extreme microbial N demand</tspan></text><text x="555" y="226">Microbes scavenge NH₄⁺ / NO₃⁻ for growth.</text><text x="555" y="246" fill="#A02E4E">Avoid early N starvation after incorporation.</text></g>
+
+  <text x="24" y="287" class="label" fill="#2C5880">NITROGEN TRANSFORMATION CHAIN  ·  BLUE = CONVERSION · BERRY = LOSS</text>
+  <rect x="24" y="301" width="872" height="218" rx="7" class="panel"/>
+  <path d="M115 390H187M272 390H358M451 390H537M633 390H695" stroke="#2C5880" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="153" y="377" text-anchor="middle" class="small muted">urease</text><text x="315" y="366" text-anchor="middle" class="small muted" font-style="italic">Nitrosomonas</text><text x="315" y="382" text-anchor="middle" class="small muted">aerobic</text><text x="495" y="366" text-anchor="middle" class="small muted" font-style="italic">Nitrobacter</text><text x="495" y="382" text-anchor="middle" class="small muted">aerobic</text>
+  <rect x="43" y="368" width="73" height="47" rx="8" fill="#FAF3E3" stroke="#9A6B1E"/><text x="79" y="398" text-anchor="middle" class="chem" fill="#9A6B1E">Urea</text>
+  <rect x="188" y="368" width="85" height="47" rx="8" fill="#E9F3EC" stroke="#2E6A3E"/><text x="230" y="399" text-anchor="middle" class="chem" fill="#2E6A3E">NH₄⁺</text>
+  <rect x="365" y="368" width="86" height="47" rx="8" fill="#E7F0F8" stroke="#2C5880"/><text x="408" y="399" text-anchor="middle" class="chem" fill="#2C5880">NO₂⁻</text>
+  <rect x="544" y="368" width="89" height="47" rx="8" fill="#E7F0F8" stroke="#2C5880"/><text x="588" y="399" text-anchor="middle" class="chem" fill="#2C5880">NO₃⁻</text>
+  <rect x="702" y="368" width="166" height="47" rx="8" fill="#F1EFE9" stroke="#D6D0C4"/><text x="785" y="389" text-anchor="middle" class="small muted">mobile nitrate enters</text><text x="785" y="406" text-anchor="middle" class="small muted">two loss pathways</text>
+  <path d="M230 367V330" stroke="#A02E4E" stroke-width="2.2" marker-end="url(#redArr)"/><rect x="137" y="313" width="225" height="40" rx="5" fill="#F9E9EE"/><text x="249" y="329" text-anchor="middle" class="label" fill="#A02E4E">VOLATILIZATION · NH₃ ↑</text><text x="249" y="345" text-anchor="middle" class="small" fill="#A02E4E">high pH · surface urea · no incorporation</text>
+  <path d="M740 414Q725 451 726 489" fill="none" stroke="#A02E4E" stroke-width="2.2" marker-end="url(#redArr)"/><rect x="649" y="466" width="106" height="38" rx="5" fill="#F9E9EE"/><text x="702" y="482" text-anchor="middle" class="label" fill="#A02E4E">LEACHING ↓</text><text x="702" y="497" text-anchor="middle" class="small" fill="#A02E4E">NO₃⁻ moves with water</text>
+  <path d="M796 415V438H824" fill="none" stroke="#A02E4E" stroke-width="2.2" marker-end="url(#redArr)"/><rect x="766" y="444" width="117" height="62" rx="5" fill="#F9E9EE"/><text x="824" y="460" text-anchor="middle" class="small" fill="#A02E4E" font-weight="700">ANAEROBIC</text><text x="824" y="476" text-anchor="middle" class="small" fill="#A02E4E" font-weight="700">DENITRIFICATION</text><text x="824" y="496" text-anchor="middle" class="chem" fill="#A02E4E">N₂O / N₂ ↑</text>
+  <rect x="43" y="437" width="556" height="75" rx="5" fill="#F7F5EF"/>
+  <text x="58" y="455" class="label">Process reading</text><text x="58" y="474" class="small muted">Urea hydrolysis raises pH; NH₄⁺ can convert to NH₃. Nitrification needs oxygen.</text><text x="58" y="491" class="small muted">Waterlogging favours denitrification; excess percolation leaches nitrate.</text><text x="58" y="508" class="small muted">Split N doses and place fertilizer below the surface to reduce losses.</text>
+  <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
+  <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">Low C:N releases N; high C:N locks it. Nitrate leaches and denitrifies; ammonium can volatilize at high pH.</text>
+</svg>
