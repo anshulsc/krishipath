@@ -475,21 +475,23 @@ export function RichMarkdown({
           );
         }
 
-        // Structured Points & Sub-Points Mode for multi-sentence prose paragraphs
-        if (options?.pointersMode && trimmed.length >= 155 && lines.length === 1) {
-          const pts = splitIntoNotePoints(trimmed);
-          if (pts.length >= 2) {
+        // Turn ordinary lesson prose into scan-friendly notes, including short single-sentence points.
+        if (options?.pointersMode && !lines.some((line) => line.trim().startsWith('$$'))) {
+          const lead = lines.length > 1 ? lines[0].trim() : '';
+          const points = (lead ? lines.slice(1) : lines).flatMap((line) =>
+            splitIntoNotePoints(line.trim())
+          );
+
+          if (points.length > 0 && (points.length > 1 || !trimmed.endsWith(':'))) {
             return (
-              <ul key={`p-${idx}`} className="notes-list list-disc">
-                <li className="prose-pointer-main">
-                  <span>{renderInline(pts[0], options)}</span>
-                  <ul className="notes-sublist">
-                    {pts.slice(1).map((sub, si) => (
-                      <li key={si}>{renderInline(sub, options)}</li>
-                    ))}
-                  </ul>
-                </li>
-              </ul>
+              <div key={`p-${idx}`} className="notes-pointer-group">
+                {lead && <p className="notes-pointer-lead">{renderInline(lead, options)}</p>}
+                <ul className="notes-list list-disc">
+                  {points.map((point, pointIdx) => (
+                    <li key={pointIdx}>{renderInline(point, options)}</li>
+                  ))}
+                </ul>
+              </div>
             );
           }
         }

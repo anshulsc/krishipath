@@ -605,8 +605,8 @@ export function SyllabusWorkbench() {
                   aria-pressed={pointersMode}
                   title={
                     pointersMode
-                      ? 'Switch from structured pointers to continuous book paragraphs'
-                      : 'Format notes as structured points and sub-points'
+                      ? 'Switch from bullet-point notes to continuous book paragraphs'
+                      : 'Format the lesson as easy-to-scan bullet-point notes'
                   }
                   className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${
                     pointersMode
@@ -615,7 +615,7 @@ export function SyllabusWorkbench() {
                   }`}
                 >
                   <ListTree className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">{pointersMode ? 'Pointers' : 'Prose'}</span>
+                  <span className="hidden sm:inline">{pointersMode ? 'Notes' : 'Prose'}</span>
                 </button>
                 <button
                   type="button"

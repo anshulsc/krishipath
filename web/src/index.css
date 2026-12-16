@@ -199,7 +199,8 @@ html, body {
   font-weight: 700;
   color: var(--ink-primary);
 }
-.highlights-on .reader-prose li > strong:first-child {
+.highlights-on .reader-prose li > strong:first-child,
+.highlights-on .reader-prose li > span > strong:first-child {
   background: var(--mark-bg);
   padding: 0.05em 0.3em;
   border-radius: 3px;
@@ -234,6 +235,16 @@ html, body {
   background: var(--worked-bg) !important;
   color: var(--worked-ink) !important;
   border: 1px solid color-mix(in srgb, var(--worked-border) 24%, transparent);
+}
+.notes-pointer-group {
+  margin-bottom: 0.85rem;
+}
+.reader-prose .notes-pointer-lead {
+  margin-bottom: 0.35rem;
+  font-weight: 650;
+}
+.notes-pointer-group .notes-list {
+  margin-bottom: 0;
 }
 .notes-list {
   margin: 0.4rem 0 1.05rem 0;
@@ -271,10 +282,6 @@ html, body {
   margin-bottom: 0.28rem;
   font-size: 0.96em;
   color: var(--ink-secondary);
-}
-.prose-pointer-main {
-  font-weight: 450;
-  color: var(--ink-primary);
 }
 .reader-prose em {
   color: var(--ink-secondary);
