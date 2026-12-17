@@ -1,5 +1,15 @@
-import katex from 'katex';
+import { createElement, type ComponentType, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
+import { createRoot } from 'react-dom/client';
+import { HelpCircle } from 'lucide-react';
 import type { Block, ChapterData, PinnedWebUpdate, QuestionItem, SavedAiNote } from '../types';
+import {
+  CALLOUT_META,
+  CalloutTag,
+  renderInline,
+  RichMarkdown,
+  type RichTextOptions,
+} from './renderRichText';
 
 export interface PdfExportOptions {
   includeOverview: boolean;
@@ -43,185 +53,82 @@ function resolveAssetUrl(relUrl: string): string {
   }
 }
 
-function renderInlineHtml(text: string, includeHindi: boolean): string {
-  if (!text) return '';
-  const pattern =
-    /(\$\$[\s\S]+?\$\$|\$(?!\s)[^$\n]+?(?<!\s)\$|\[[^\]]+\]\([^)]+\)|\*\*[^*\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+`|\[[A-Z][A-Z0-9]*-[A-Z0-9]+:p[^\]]+\])/g;
-
-  let out = '';
-  let last = 0;
-  let m: RegExpExecArray | null;
-
-  while ((m = pattern.exec(text)) !== null) {
-    if (m.index > last) {
-      let plain = text.slice(last, m.index);
-      if (!includeHindi) {
-        plain = plain.replace(/\s*\([^()]*[\u0900-\u097F][^()]*\)/g, '');
-      }
-      out += escHtml(plain);
-    }
-    const tok = m[0];
-
-    if (tok.startsWith('$$') && tok.endsWith('$$')) {
-      try {
-        out += `<div class="math-block">${katex.renderToString(tok.slice(2, -2).trim(), {
-          displayMode: true,
-          throwOnError: false,
-          strict: false,
-        })}</div>`;
-      } catch {
-        out += `<pre>${escHtml(tok)}</pre>`;
-      }
-    } else if (tok.startsWith('$') && tok.endsWith('$')) {
-      try {
-        out += katex.renderToString(tok.slice(1, -1).trim(), {
-          displayMode: false,
-          throwOnError: false,
-          strict: false,
-        });
-      } catch {
-        out += `<code>${escHtml(tok)}</code>`;
-      }
-    } else if (tok.startsWith('**') && tok.endsWith('**')) {
-      let inner = tok.slice(2, -2);
-      if (!includeHindi) {
-        inner = inner.replace(/\s*\([^()]*[\u0900-\u097F][^()]*\)/g, '');
-      }
-      out += `<strong>${renderInlineHtml(inner, includeHindi)}</strong>`;
-    } else if (tok.startsWith('*') && tok.endsWith('*')) {
-      out += `<em>${renderInlineHtml(tok.slice(1, -1), includeHindi)}</em>`;
-    } else if (tok.startsWith('`') && tok.endsWith('`')) {
-      out += `<code>${escHtml(tok.slice(1, -1))}</code>`;
-    } else if (tok.startsWith('[') && tok.includes('](') && tok.endsWith(')')) {
-      const lm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
-      if (lm) {
-        out += `<span class="xref">${escHtml(lm[1])}</span>`;
-      } else {
-        out += escHtml(tok);
-      }
-    } else if (/^\[[A-Z][A-Z0-9]*-[A-Z0-9]+:p/.test(tok)) {
-      out += `<span class="cite">${escHtml(tok)}</span>`;
-    } else {
-      out += escHtml(tok);
-    }
-
-    last = pattern.lastIndex;
-  }
-
-  if (last < text.length) {
-    let tail = text.slice(last);
-    if (!includeHindi) {
-      tail = tail.replace(/\s*\([^()]*[\u0900-\u097F][^()]*\)/g, '');
-    }
-    out += escHtml(tail);
-  }
-  return out;
+/**
+ * Static markup from the reader's own React renderer (React's documented client-side way to get HTML),
+ * so the PDF carries the same boxes, quotes and highlights as the screen.
+ */
+function toHtml(node: ReactNode): string {
+  const host = document.createElement('div');
+  const root = createRoot(host);
+  flushSync(() => root.render(node));
+  const html = host.innerHTML;
+  root.unmount();
+  return html;
 }
 
-function renderPdfListHtml(lines: string[], includeHindi: boolean): string | null {
-  const listRe = /^(\s*)(?:([-*•])|(\d+)[.)])\s+(.*)$/;
-  let startIdx = 0;
-  let leadHtml = '';
-  if (!listRe.test(lines[0])) {
-    if (lines.length >= 2 && listRe.test(lines[1])) {
-      leadHtml = `<p><strong>${renderInlineHtml(lines[0].trim(), includeHindi)}</strong></p>`;
-      startIdx = 1;
-    } else {
-      return null;
-    }
-  }
-  interface PdfNode {
-    text: string;
-    ordered: boolean;
-    indent: number;
-    children: PdfNode[];
-  }
-  const roots: PdfNode[] = [];
-  const stack: PdfNode[] = [];
-  for (let i = startIdx; i < lines.length; i++) {
-    const m = listRe.exec(lines[i]);
-    if (!m) {
-      if (stack.length > 0 && lines[i].trim()) {
-        stack[stack.length - 1].text += ' ' + lines[i].trim();
-        continue;
-      }
-      return null;
-    }
-    const indent = m[1].replace(/\t/g, '  ').length;
-    const node: PdfNode = { text: m[4].trim(), ordered: Boolean(m[3]), indent, children: [] };
-    while (stack.length > 0 && stack[stack.length - 1].indent >= indent) stack.pop();
-    if (stack.length === 0) roots.push(node);
-    else stack[stack.length - 1].children.push(node);
-    stack.push(node);
-  }
-  const renderNodes = (nodes: PdfNode[]): string => {
-    if (!nodes.length) return '';
-    const tag = nodes[0].ordered ? 'ol' : 'ul';
-    return `<${tag}>${nodes
-      .map(
-        (n) =>
-          `<li>${renderInlineHtml(n.text, includeHindi)}${n.children.length ? renderNodes(n.children) : ''}</li>`
-      )
-      .join('')}</${tag}>`;
-  };
-  return leadHtml + renderNodes(roots);
+function inlineHtml(text: string, o: RichTextOptions): string {
+  return text ? toHtml(renderInline(text, o)) : '';
 }
 
-function renderMarkdownHtml(text: string, includeHindi: boolean): string {
-  if (!text) return '';
-  return text
-    .split(/\n{2,}/)
-    .map((para) => {
-      const t = para.trim();
-      if (!t) return '';
-      if (t.startsWith('$$') && t.endsWith('$$')) {
-        return renderInlineHtml(t, includeHindi);
-      }
-      const lines = t.split('\n');
-      const listHtml = renderPdfListHtml(lines, includeHindi);
-      if (listHtml) {
-        return listHtml;
-      }
-      if (t.startsWith('### ')) {
-        return `<h4>${renderInlineHtml(t.slice(4), includeHindi)}</h4>`;
-      }
-      if (t.startsWith('## ')) {
-        return `<h3>${renderInlineHtml(t.slice(3), includeHindi)}</h3>`;
-      }
-      return `<p>${lines.map((l) => renderInlineHtml(l, includeHindi)).join('<br/>')}</p>`;
-    })
-    .join('\n');
+function markdownHtml(text: string, o: RichTextOptions, className = ''): string {
+  return text ? toHtml(createElement(RichMarkdown, { text, options: o, className })) : '';
+}
+
+/** Practice questions, answers and other non-lesson text: no highlights, no point splitting. */
+const plainOpts = (opts: PdfExportOptions): RichTextOptions => ({
+  hindiMode: opts.includeHindi ? 'full' : 'off',
+});
+
+/** Lesson content, as the reader shows it by default: colour highlights and note points. */
+const markedOpts = (opts: PdfExportOptions): RichTextOptions => ({
+  ...plainOpts(opts),
+  highlightFacts: true,
+  pointersMode: true,
+});
+
+type Icon = ComponentType<{ className?: string }>;
+
+const tagHtml = (icon: Icon, label: ReactNode): string =>
+  toHtml(createElement(CalloutTag, { icon, children: label }));
+
+/** A coloured box with a solid label tab, the same markup as the reader's callouts. */
+function boxHtml(tone: string, icon: Icon, label: ReactNode, bodyHtml: string): string {
+  return `<div class="study-callout callout-${tone}"><div class="callout-head">${tagHtml(
+    icon,
+    label
+  )}</div>${bodyHtml}</div>`;
 }
 
 function renderBlocksHtml(blocks: Block[], opts: PdfExportOptions): string {
+  const plain = plainOpts(opts);
+  const marked = markedOpts(opts);
+  // Numbered as in the reader, which numbers a lesson's sections once it has three or more.
+  const headingCount = blocks.filter((b) => b.type === 'heading').length;
+  let headingNo = 0;
   return blocks
     .map((b) => {
       if (b.type === 'heading') {
         const text = opts.includeAuditCitations && b.auditText ? b.auditText : b.text;
-        const tag = b.level === 3 ? 'h4' : 'h5';
-        return `<${tag} class="subhead">${renderInlineHtml(text, opts.includeHindi)}</${tag}>`;
+        const [tag, cls] = b.level === 3 ? ['h4', 'notes-section-heading'] : ['h5', 'notes-subheading'];
+        headingNo += 1;
+        const num =
+          headingCount >= 3 ? `<span class="section-num">${String(headingNo).padStart(2, '0')}</span>` : '';
+        return `<${tag} class="subhead ${cls}">${num}<span>${inlineHtml(text, plain)}</span></${tag}>`;
       }
       if (b.type === 'math') {
-        return renderInlineHtml(b.content, opts.includeHindi);
+        return markdownHtml(b.content, marked);
       }
       if (b.type === 'prose') {
         const text = opts.includeAuditCitations && b.auditContent ? b.auditContent : b.content;
-        return renderMarkdownHtml(text, opts.includeHindi);
+        return markdownHtml(text, { ...marked, cueBoxes: true }, 'reader-prose');
       }
       if (b.type === 'table') {
         const rows = opts.includeAuditCitations && b.auditRows ? b.auditRows : b.rows;
         return `
           <table class="book-table">
-            <thead><tr>${b.headers
-              .map((h) => `<th>${renderInlineHtml(h, opts.includeHindi)}</th>`)
-              .join('')}</tr></thead>
+            <thead><tr>${b.headers.map((h) => `<th>${inlineHtml(h, marked)}</th>`).join('')}</tr></thead>
             <tbody>${rows
-              .map(
-                (r) =>
-                  `<tr>${r
-                    .map((c) => `<td>${renderInlineHtml(c, opts.includeHindi)}</td>`)
-                    .join('')}</tr>`
-              )
+              .map((r) => `<tr>${r.map((c) => `<td>${inlineHtml(c, marked)}</td>`).join('')}</tr>`)
               .join('')}</tbody>
           </table>`;
       }
@@ -233,27 +140,28 @@ function renderBlocksHtml(blocks: Block[], opts: PdfExportOptions): string {
             <img src="${resolveAssetUrl(b.url)}" alt="${escHtml(cap)}" />
             <figcaption>
               <span class="fig-label">Fig. ${escHtml(b.figNum)}</span>
-              ${renderInlineHtml(cap, opts.includeHindi)}
-              ${cred ? `<span class="fig-credit"> — ${renderInlineHtml(cred, opts.includeHindi)}</span>` : ''}
+              ${inlineHtml(cap, marked)}
+              ${cred ? `<span class="fig-credit"> — ${inlineHtml(cred, marked)}</span>` : ''}
             </figcaption>
           </figure>`;
       }
       if (b.type === 'callout') {
         const content = opts.includeAuditCitations && b.auditContent ? b.auditContent : b.content;
-        const label = b.label || (b.kind === 'fact' ? 'Key Exam Fact' : '');
-        const title = b.title ? `${label} — ${b.title}` : label;
-        return `
-          <div class="callout callout-${b.kind}">
-            <div class="callout-title">${escHtml(title)}</div>
-            <div class="callout-body">${renderMarkdownHtml(content, opts.includeHindi)}</div>
-          </div>`;
+        const meta = CALLOUT_META[b.kind];
+        const name = b.label || meta.label;
+        const label = renderInline(b.title ? `${name} — ${b.title}` : name, plain);
+        // As in the reader: an empty callout labels the list or table after it.
+        if (!content.trim()) {
+          return `<div class="callout-label callout-${b.kind}">${tagHtml(meta.icon, label)}</div>`;
+        }
+        return boxHtml(b.kind, meta.icon, label, markdownHtml(content, marked, 'reader-prose'));
       }
       return '';
     })
     .join('\n');
 }
 
-function renderQuestionHtml(q: QuestionItem, label: string, includeHindi: boolean): string {
+function renderQuestionHtml(q: QuestionItem, label: string, plain: RichTextOptions): string {
   const figHtml = q.stemFigure
     ? `<div class="q-fig"><img src="${resolveAssetUrl(q.stemFigure.url)}" alt="Figure" /></div>`
     : '';
@@ -261,17 +169,17 @@ function renderQuestionHtml(q: QuestionItem, label: string, includeHindi: boolea
     <div class="mcq-item">
       <div class="mcq-head">
         <span class="mcq-num">${escHtml(label)}</span>
-        ${q.topic ? `<span class="mcq-topic">${renderInlineHtml(q.topic, includeHindi)}</span>` : ''}
+        ${q.topic ? `<span class="mcq-topic">${inlineHtml(q.topic, plain)}</span>` : ''}
       </div>
-      <div class="mcq-stem">${renderMarkdownHtml(q.stem, includeHindi)}</div>
+      <div class="mcq-stem">${markdownHtml(q.stem, plain)}</div>
       ${figHtml}
       <div class="mcq-opts">
         ${q.options
           .map(
             (o) =>
-              `<div class="mcq-opt"><span class="opt-lbl">${escHtml(o.label)}.</span> <span>${renderInlineHtml(
+              `<div class="mcq-opt"><span class="opt-lbl">${escHtml(o.label)}.</span> <span>${inlineHtml(
                 o.text,
-                includeHindi
+                plain
               )}</span></div>`
           )
           .join('')}
@@ -287,18 +195,14 @@ export function buildChapterPdfHtml(
 ): string {
   const accentDark = `#${chapter.accent.dark}`;
   const accentTint = `#${chapter.accent.tint}`;
+  const plain = plainOpts(opts);
 
-  // Collect KaTeX stylesheet from currently loaded styles so PDF math renders identically offline too
-  const katexLinks = Array.from(document.querySelectorAll('link[rel="stylesheet"], style'))
-    .map((el) => {
-      if (el.tagName === 'LINK') {
-        const href = (el as HTMLLinkElement).href;
-        if (href.includes('fonts.googleapis') || href.includes('katex') || href.includes('assets/index')) {
-          return `<link rel="stylesheet" href="${href}" />`;
-        }
-      }
-      return '';
-    })
+  // The app's own stylesheets (a <link> in a build, <style> tags in dev) carry KaTeX and the shared
+  // callout, quote and highlight classes, so the PDF matches the reader.
+  const appStyles = Array.from(document.querySelectorAll('link[rel="stylesheet"], style'))
+    .map((el) =>
+      el instanceof HTMLLinkElement ? `<link rel="stylesheet" href="${el.href}" />` : el.outerHTML
+    )
     .join('\n');
 
   const allLeaves = chapter.topics.flatMap((t) => t.leaves);
@@ -310,7 +214,7 @@ export function buildChapterPdfHtml(
 
   // 1. Cover & Table of Contents
   sectionsHtml.push(`
-    <header class="cover-banner">
+    <div class="cover-banner">
       <div class="cover-eyebrow">
         ICAR T-3 / T-4 (2026) Complete Study Book · ${
           chapter.bookId === 'prelims'
@@ -326,14 +230,14 @@ export function buildChapterPdfHtml(
         <span>${chapter.stats.practiceMcqs + chapter.stats.exercises + chapter.stats.pyqs} Questions</span>
         <span>~${chapter.stats.estimatedMinutes} min study time</span>
       </div>
-    </header>
+    </div>
   `);
 
   if (opts.includeOverview) {
     const lead = opts.includeAuditCitations ? chapter.auditLead : chapter.lead;
     sectionsHtml.push(`
       <section class="book-section">
-        <div class="lead-box">${renderMarkdownHtml(lead, opts.includeHindi)}</div>
+        <div class="lead-box">${markdownHtml(lead, plain)}</div>
         <h2 class="section-heading">In This Chapter — Syllabus Contents</h2>
         <div class="toc-grid">
           ${chapter.topics
@@ -360,7 +264,7 @@ export function buildChapterPdfHtml(
   // 2. Complete Study Notes
   if (opts.includeNotes) {
     sectionsHtml.push(`
-      <section class="book-section page-break">
+      <section class="book-section page-break highlights-on">
         ${chapter.topics
           .map(
             (t) => `
@@ -374,7 +278,7 @@ export function buildChapterPdfHtml(
             <article class="leaf-article">
               <h2 class="leaf-title">
                 <span class="sec-num">§${escHtml(lf.sectionNum)}</span>
-                ${renderInlineHtml(lf.title, opts.includeHindi)}
+                ${inlineHtml(lf.title, plain)}
               </h2>
               ${
                 lf.hindi && opts.includeHindi
@@ -395,19 +299,23 @@ export function buildChapterPdfHtml(
   // 3. Key Facts, Memory Aids & Go Deeper
   if (opts.includeKeyFacts) {
     sectionsHtml.push(`
-      <section class="book-section page-break">
+      <section class="book-section page-break highlights-on">
         <h2 class="section-heading">Key Facts & Memory Aids</h2>
         ${renderBlocksHtml(chapter.keyFacts, opts)}
-        <div class="callout callout-memo">
-          <div class="callout-title">Memory Aids, Mnemonics & Traps</div>
-          <div class="callout-body">${renderBlocksHtml(chapter.memoryAids, opts)}</div>
-        </div>
+        ${boxHtml(
+          'memo',
+          CALLOUT_META.memo.icon,
+          'Memory Aids, Mnemonics & Traps',
+          renderBlocksHtml(chapter.memoryAids, opts)
+        )}
         ${
           chapter.deeper.length > 0
-            ? `<div class="callout callout-deeper">
-                <div class="callout-title">Go Deeper (Optional T-4 Depth)</div>
-                <div class="callout-body">${renderBlocksHtml(chapter.deeper, opts)}</div>
-              </div>`
+            ? boxHtml(
+                'deeper',
+                CALLOUT_META.deeper.icon,
+                'Go Deeper (Optional T-4 Depth)',
+                renderBlocksHtml(chapter.deeper, opts)
+              )
             : ''
         }
       </section>
@@ -427,7 +335,7 @@ export function buildChapterPdfHtml(
               <img src="${resolveAssetUrl(f.url)}" alt="${escHtml(f.caption)}" />
               <figcaption>
                 <span class="fig-label">Fig. ${escHtml(f.figNum)}</span>
-                ${renderInlineHtml(f.caption, opts.includeHindi)}
+                ${inlineHtml(f.caption, plain)}
               </figcaption>
             </figure>`
             )
@@ -440,7 +348,7 @@ export function buildChapterPdfHtml(
   // 5. Night-Before Rapid Revision Card
   if (opts.includeRevisionCard) {
     sectionsHtml.push(`
-      <section class="book-section page-break revision-page">
+      <section class="book-section page-break revision-page highlights-on">
         <h2 class="section-heading">Night-Before Rapid Revision Card</h2>
         ${
           chapter.revisionCard.length > 0
@@ -451,9 +359,9 @@ export function buildChapterPdfHtml(
                     .map(
                       (r) => `
                     <tr>
-                      <td><strong>${renderInlineHtml(r.focus, opts.includeHindi)}</strong></td>
-                      <td>${renderInlineHtml(r.recall, opts.includeHindi)}</td>
-                      <td class="caution-cell">${renderInlineHtml(r.caution, opts.includeHindi)}</td>
+                      <td><strong>${inlineHtml(r.focus, plain)}</strong></td>
+                      <td>${inlineHtml(r.recall, plain)}</td>
+                      <td class="caution-cell">${inlineHtml(r.caution, plain)}</td>
                     </tr>`
                     )
                     .join('')}
@@ -471,16 +379,16 @@ export function buildChapterPdfHtml(
     const pyqItems = chapter.pyqs.map((q) => {
       const label = `2016 Q${q.qno || q.number}`;
       answerEntries.push({ label, q });
-      return renderQuestionHtml(q, label, opts.includeHindi);
+      return renderQuestionHtml(q, label, plain);
     });
     const pracItems = chapter.practiceMcqs.map((q) => {
       const label = `Q${q.number}`;
       answerEntries.push({ label, q });
-      return renderQuestionHtml(q, label, opts.includeHindi);
+      return renderQuestionHtml(q, label, plain);
     });
     const exItems = allExercises.map(({ label, q }) => {
       answerEntries.push({ label, q });
-      return renderQuestionHtml(q, label, opts.includeHindi);
+      return renderQuestionHtml(q, label, plain);
     });
 
     sectionsHtml.push(`
@@ -502,7 +410,7 @@ export function buildChapterPdfHtml(
               <span class="ans-num">${escHtml(label)}</span>
               <strong class="ans-letter">${escHtml(q.answer)}</strong>
               ${q.answerText ? `<span class="ans-text">(${escHtml(q.answerText)})</span>` : ''}
-              <span class="ans-exp">${renderInlineHtml(q.explanation, opts.includeHindi)}</span>
+              <span class="ans-exp">${inlineHtml(q.explanation, plain)}</span>
             </div>`
             )
             .join('')}
@@ -519,14 +427,15 @@ export function buildChapterPdfHtml(
         <p class="small-note">Questions and explanations you saved while studying Chapter ${chapter.number}.</p>
         ${savedNotes
           .map(
-            (n, idx) => `
-          <div class="callout callout-worked">
-            <div class="callout-title">Note ${idx + 1}${n.sectionNum ? ` · §${escHtml(n.sectionNum)}` : ''}${
-              n.lessonTitle ? ` — ${escHtml(n.lessonTitle)}` : ''
-            }</div>
-            <p><strong>Q:</strong> ${renderInlineHtml(n.question, opts.includeHindi)}</p>
-            <div>${renderMarkdownHtml(n.answer, opts.includeHindi)}</div>
-          </div>`
+            (n, idx) =>
+              boxHtml(
+                'worked',
+                HelpCircle,
+                `Note ${idx + 1}${n.sectionNum ? ` · §${n.sectionNum}` : ''}${
+                  n.lessonTitle ? ` — ${n.lessonTitle}` : ''
+                }`,
+                `<p><strong>Q:</strong> ${inlineHtml(n.question, plain)}</p>${markdownHtml(n.answer, plain)}`
+              )
           )
           .join('')}
       </section>
@@ -540,18 +449,20 @@ export function buildChapterPdfHtml(
         <h2 class="section-heading">Verified Sources & Live Updates</h2>
         ${
           pinnedUpdates.length > 0
-            ? `<div class="callout callout-note">
-                <div class="callout-title">Your Pinned Live Web Updates (${pinnedUpdates.length})</div>
-                ${pinnedUpdates
+            ? boxHtml(
+                'note',
+                CALLOUT_META.note.icon,
+                `Your Pinned Live Web Updates (${pinnedUpdates.length})`,
+                pinnedUpdates
                   .map(
                     (p) =>
-                      `<p><strong>${escHtml(p.title)}</strong> (${escHtml(p.verifiedDate)}): ${renderInlineHtml(
+                      `<p><strong>${escHtml(p.title)}</strong> (${escHtml(p.verifiedDate)}): ${inlineHtml(
                         p.summary,
-                        opts.includeHindi
+                        plain
                       )}</p>`
                   )
-                  .join('')}
-              </div>`
+                  .join('')
+              )
             : ''
         }
         <ul class="source-list">
@@ -560,7 +471,7 @@ export function buildChapterPdfHtml(
               (s) =>
                 `<li>${s.id ? `<strong>${escHtml(s.id)}</strong> ` : ''}${
                   s.meta ? `<em>(${escHtml(s.meta)})</em> ` : ''
-                }${renderInlineHtml(s.text, opts.includeHindi)}</li>`
+                }${inlineHtml(s.text, plain)}</li>`
             )
             .join('')}
         </ul>
@@ -576,7 +487,7 @@ export function buildChapterPdfHtml(
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Noto+Sans+Devanagari:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
-  ${katexLinks}
+  ${appStyles}
   <style>
     @page {
       size: A4;
@@ -588,6 +499,7 @@ export function buildChapterPdfHtml(
         color: #6b655c;
       }
     }
+    :root { --chapter-accent: ${accentDark}; }
     * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     body {
       margin: 0;
@@ -760,8 +672,6 @@ export function buildChapterPdfHtml(
     ul, ol { margin: 4px 0 8px; padding-left: 18px; }
     li { margin-bottom: 3px; }
     code { font-family: 'JetBrains Mono', monospace; font-size: 9pt; background: #EFECE5; padding: 1px 4px; border-radius: 3px; }
-    .xref { color: ${accentDark}; font-weight: 600; }
-    .cite { font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #6B655C; background: #EFECE5; padding: 0 3px; border-radius: 3px; }
     .book-table {
       width: 100%;
       border-collapse: collapse;
@@ -807,33 +717,24 @@ export function buildChapterPdfHtml(
     }
     .fig-label { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: ${accentDark}; margin-right: 4px; }
     .fig-credit { color: #767065; font-size: 7.8pt; }
-    .callout {
-      margin: 10px 0;
-      padding: 9px 12px;
-      border-radius: 7px;
-      break-inside: avoid;
-      font-size: 9.6pt;
-    }
-    .callout-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 8.5pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-    }
-    .callout-trap { background: #FEF3F2; border-left: 4px solid #B42318; }
-    .callout-trap .callout-title { color: #B42318; }
-    .callout-worked { background: #EEF4FA; border-left: 3.5px solid #2C5880; }
-    .callout-worked .callout-title { color: #1F4466; }
-    .callout-fact { background: #EEF5F0; border-left: 3.5px solid #2E6A3E; }
-    .callout-fact .callout-title { color: #1F4D2B; }
-    .callout-memo { background: #F6F1FB; border-left: 3.5px solid #6E4994; }
-    .callout-memo .callout-title { color: #4E316E; }
-    .callout-deeper { background: #F3F5FC; border: 1.2px dashed #3A4A9C; }
-    .callout-deeper .callout-title { color: #3A4A9C; }
-    .callout-note { background: #F5F4F0; border-left: 4px solid #57534E; }
-    .callout-note .callout-title { color: #57534E; }
+    /* The shared reader classes (study-callout, study-quote, note-lead, hl-*) come from the app's
+       stylesheet; these rules only tighten its screen spacing for A4 print. */
+    .book-sheet .subhead { margin-top: 14px; padding-top: 7px; }
+    .book-sheet .reader-prose { line-height: inherit; }
+    .book-sheet .reader-prose p { margin: 0 0 7px; }
+    .book-sheet .notes-list { margin: 4px 0 8px; padding-left: 18px; }
+    .book-sheet .notes-sublist { margin: 3px 0 2px 2px; padding-left: 14px; }
+    .book-sheet .reader-prose li,
+    .book-sheet .notes-list > li,
+    .book-sheet .notes-sublist > li { margin-bottom: 3px; line-height: 1.55; }
+    .book-sheet .notes-pointer-group { margin-bottom: 7px; }
+    .book-sheet .study-callout { margin: 10px 0; padding: 8px 12px 9px; font-size: 9.6pt; break-inside: avoid; }
+    .book-sheet .callout-head,
+    .book-sheet .study-callout > .callout-tag { margin-bottom: 6px; }
+    .book-sheet .callout-tag { font-size: 8.2pt; }
+    .book-sheet .study-quote { margin: 10px 0; padding: 8px 14px 8px 34px; break-inside: avoid; }
+    .book-sheet .study-quote::before { left: 9px; font-size: 26pt; }
+    .book-sheet .hl-formula-display { margin: 8px 0; break-inside: avoid; }
     .page-break { page-break-before: always; break-before: page; }
     .small-note { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 8.5pt; color: #6B655C; margin-bottom: 10px; }
     .sub-banner {
@@ -881,7 +782,6 @@ export function buildChapterPdfHtml(
     .ans-exp { color: #4A463E; }
     .visuals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .source-list { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 8pt; color: #4A463E; }
-    .math-block { overflow-x: auto; padding: 4px 0; }
   </style>
 </head>
 <body>

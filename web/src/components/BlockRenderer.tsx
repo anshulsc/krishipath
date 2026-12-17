@@ -1,21 +1,29 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
-  AlertTriangle,
-  BookmarkCheck,
   BookmarkPlus,
-  Calculator,
   ChevronDown,
   ChevronRight,
   Eye,
   EyeOff,
   HelpCircle,
-  Info,
-  Lightbulb,
   Maximize2,
-  Telescope,
 } from 'lucide-react';
 import type { Block } from '../types';
-import { renderInline, RichMarkdown, type RichTextOptions } from '../lib/renderRichText';
+import {
+  CALLOUT_META,
+  CalloutTag,
+  renderInline,
+  RichMarkdown,
+  type RichTextOptions,
+} from '../lib/renderRichText';
+
+const highlightLegend = [
+  { label: 'Key terms', color: 'var(--fact-border)', ink: 'var(--fact-ink)', bg: 'var(--fact-bg)' },
+  { label: 'Years & numbers', color: 'var(--num-ink)', ink: 'var(--num-ink)', bg: 'var(--num-bg)' },
+  { label: 'Formulas & steps', color: 'var(--worked-border)', ink: 'var(--worked-ink)', bg: 'var(--worked-bg)' },
+  { label: 'Exam traps', color: 'var(--trap-border)', ink: 'var(--trap-ink)', bg: 'var(--trap-bg)' },
+  { label: 'Memory aids', color: 'var(--memo-border)', ink: 'var(--memo-ink)', bg: 'var(--memo-bg)' },
+];
 
 interface BlockRendererProps {
   blocks: Block[];
@@ -67,6 +75,37 @@ export function BlockRenderer({
     block.type === 'figure' ? [{ block, idx }] : []
   );
   const visibleHeadings = showAllSections ? headings : headings.slice(0, 8);
+  // Sections carry the same number in the outline and at their heading, so the two match at a glance.
+  const sectionNumber = new Map(
+    headings.length >= 3 ? headings.map(({ idx }, i) => [idx, String(i + 1).padStart(2, '0')]) : []
+  );
+
+  // Key-term strokes sweep in like a marker pen the first time each block scrolls into view.
+  // Classes are added here, not in render, so print, PDF and reduced motion keep plain strokes.
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root || !highlightFacts || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const blocksToInk = root.querySelectorAll<HTMLElement>('.reader-prose');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('ink-go');
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' }
+    );
+    blocksToInk.forEach((el) => {
+      el.classList.remove('ink-go');
+      el.classList.add('ink-wait');
+      observer.observe(el);
+    });
+    return () => {
+      observer.disconnect();
+      blocksToInk.forEach((el) => el.classList.remove('ink-wait', 'ink-go'));
+    };
+  }, [blocks, highlightFacts, pointersMode, hindiMode, auditMode]);
 
   const richOpts: RichTextOptions = {
     hindiMode,
@@ -89,6 +128,9 @@ export function BlockRenderer({
     ...richOpts,
     pointersMode: false,
   };
+  // Headings and callout labels are already emphasised: no number marks inside them.
+  const labelOpts: RichTextOptions = { ...inlineOpts, highlightFacts: false };
+  const proseOpts: RichTextOptions = { ...richOpts, cueBoxes: true };
 
   const jumpTo = (id: string) => {
     const localTarget = containerRef.current?.querySelector<HTMLElement>(`#${id}`);
@@ -109,7 +151,7 @@ export function BlockRenderer({
         >
           {(headings.length >= 3 || figures.length > 0 || practiceCount > 0) && (
             <div className="flex items-center justify-between gap-3 flex-wrap">
-              <span className="text-[11px] font-bold uppercase tracking-[0.09em] text-[var(--ink-secondary)]">
+              <span className="text-[13px] font-bold text-[var(--ink-primary)]">
                 {headings.length >= 3 ? 'In this lesson' : 'Quick jump'}
               </span>
               <div className="flex items-center gap-3">
@@ -120,7 +162,7 @@ export function BlockRenderer({
                       event.preventDefault();
                       jumpTo(`lesson-fig-${figures[0].idx}`);
                     }}
-                    className="shrink-0 text-[11px] font-mono-code text-[var(--ink-muted)] hover:text-[var(--ink-primary)] underline decoration-dotted underline-offset-4"
+                    className="shrink-0 text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)] underline decoration-dotted underline-offset-4"
                   >
                     {figures.length} diagram{figures.length === 1 ? '' : 's'}
                   </a>
@@ -132,7 +174,7 @@ export function BlockRenderer({
                       event.preventDefault();
                       jumpTo('lesson-practice');
                     }}
-                    className="shrink-0 text-[11px] font-mono-code font-semibold text-[var(--fact-ink)] hover:underline underline-offset-4"
+                    className="shrink-0 text-xs font-semibold text-[var(--fact-ink)] hover:underline underline-offset-4"
                   >
                     Practice ({practiceCount} Q{practiceCount === 1 ? '' : 's'})
                   </a>
@@ -156,10 +198,10 @@ export function BlockRenderer({
                       }}
                       className="flex items-baseline gap-2.5 py-1 text-xs leading-5 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                     >
-                      <span className="shrink-0 font-mono-code text-[10px] text-[var(--ink-muted)]">
+                      <span className="section-num accent-readable text-[11px]">
                         {String(outlineIdx + 1).padStart(2, '0')}
                       </span>
-                      <span>{renderInline(text, { ...inlineOpts, highlightFacts: false })}</span>
+                      <span>{renderInline(text, labelOpts)}</span>
                     </a>
                   );
                 })}
@@ -186,26 +228,20 @@ export function BlockRenderer({
                   : ''
               }`}
             >
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--fact-border)' }} />
-                Main Facts
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#C58B12' }} />
-                Years &amp; Numbers
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--worked-border)' }} />
-                Worked &amp; Formulas
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--trap-border)' }} />
-                Exam Traps
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--memo-border)' }} />
-                Memory Aids
-              </span>
+              {highlightLegend.map((item) => (
+                <span
+                  key={item.label}
+                  className="study-color-key"
+                  style={{ backgroundColor: item.bg, color: item.ink }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="w-2 h-2 rounded-full shrink-0"
+                    style={{ backgroundColor: item.color }}
+                  />
+                  {item.label}
+                </span>
+              ))}
             </div>
           )}
         </nav>
@@ -213,39 +249,43 @@ export function BlockRenderer({
       {blocks.map((block, idx) => {
         if (block.type === 'heading') {
           const text = auditMode && block.auditText ? block.auditText : block.text;
+          const num = sectionNumber.get(idx);
+          const inner = (
+            <>
+              {num && (
+                <span aria-hidden="true" className="section-num accent-readable">
+                  {num}
+                </span>
+              )}
+              <span>{renderInline(text, labelOpts)}</span>
+            </>
+          );
           return block.level === 3 ? (
             <h4
               key={idx}
               id={`lesson-sec-${idx}`}
-              className="scroll-mt-20 font-editorial text-[1.22rem] font-bold text-[var(--ink-primary)] mt-8 mb-3 pb-1.5 border-b border-[var(--border-subtle)] leading-snug"
+              className="notes-section-heading scroll-mt-20 font-editorial text-[1.3em] font-bold text-[var(--ink-primary)] mt-10 mb-3 leading-snug"
             >
-              {renderInline(text, richOpts)}
+              {inner}
             </h4>
           ) : (
             <h5
               key={idx}
               id={`lesson-sec-${idx}`}
-              className="scroll-mt-20 font-sans-ui font-bold text-[0.98rem] text-[var(--ink-primary)] pt-3 tracking-tight"
+              className="notes-subheading scroll-mt-20 font-sans-ui font-bold text-[1.15em] text-[var(--ink-primary)] mt-10 tracking-tight leading-snug"
             >
-              {renderInline(text, richOpts)}
+              {inner}
             </h5>
           );
         }
 
         if (block.type === 'math') {
-          return (
-            <div
-              key={idx}
-              className="my-5 px-4 py-3 border-y border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 overflow-x-auto text-center"
-            >
-              <RichMarkdown text={block.content} options={richOpts} />
-            </div>
-          );
+          return <RichMarkdown key={idx} text={block.content} options={richOpts} className="text-center" />;
         }
 
         if (block.type === 'prose') {
           const content = auditMode && block.auditContent ? block.auditContent : block.content;
-          return <RichMarkdown key={idx} text={content} options={richOpts} className="reader-prose" />;
+          return <RichMarkdown key={idx} text={content} options={proseOpts} className="reader-prose" />;
         }
 
         if (block.type === 'table') {
@@ -387,87 +427,42 @@ export function BlockRenderer({
 
         if (block.type === 'callout') {
           const content = auditMode && block.auditContent ? block.auditContent : block.content;
-
-          if (block.kind === 'fact') {
+          const meta = CALLOUT_META[block.kind];
+          const label = renderInline(block.label || meta.label, labelOpts);
+          // An empty callout labels the list or table after it: show its tag, not an empty box.
+          if (!content.trim()) {
             return (
-              <div
-                key={idx}
-                className="my-4 rounded-md border border-[var(--border-subtle)] border-l-[3px] p-4 sm:px-5"
-                style={{
-                  borderLeftColor: 'var(--fact-border)',
-                  backgroundColor: 'var(--fact-bg)',
-                }}
-              >
-                <div className="flex items-center justify-between gap-3 mb-2 flex-wrap">
-                  <div
-                    className="flex items-center gap-2 text-sm font-semibold"
-                    style={{ color: 'var(--fact-ink)' }}
-                  >
-                    <BookmarkCheck className="w-4 h-4" />
-                    <span>{block.label || 'Key Exam Fact'}</span>
-                  </div>
-                  {onSaveTrapCard && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onSaveTrapCard(block.content, block.leafId);
-                        setSavedNotice(idx);
-                        setTimeout(() => setSavedNotice(null), 1800);
-                      }}
-                      className="flex items-center gap-1.5 text-[11px] font-medium px-2 py-1 rounded-md border border-[var(--fact-border)]/25 bg-[var(--bg-surface)]/70 hover:bg-[var(--bg-surface)] text-[var(--fact-ink)] cursor-pointer"
-                    >
-                      <BookmarkPlus className="w-3.5 h-3.5" />
-                      {savedNotice === idx ? 'Saved' : 'Save to revision cards'}
-                    </button>
-                  )}
-                </div>
-                <RichMarkdown
-                  text={content}
-                  options={richOpts}
-                  className="text-sm leading-7 text-[var(--ink-primary)]"
-                />
+              <div key={idx} className={`callout-label callout-${block.kind}`}>
+                <CalloutTag icon={meta.icon}>{label}</CalloutTag>
               </div>
             );
           }
+          const body = (
+            <RichMarkdown text={content} options={richOpts} className="reader-prose" />
+          );
+          const saveButton = onSaveTrapCard && (
+            <button
+              type="button"
+              onClick={() => {
+                onSaveTrapCard(block.content, block.leafId);
+                setSavedNotice(idx);
+                setTimeout(() => setSavedNotice(null), 1800);
+              }}
+              className="callout-action"
+            >
+              <BookmarkPlus className="w-3.5 h-3.5" />
+              {savedNotice === idx ? 'Saved' : 'Save to revision cards'}
+            </button>
+          );
 
-          if (block.kind === 'trap') {
+          if (block.kind === 'fact' || block.kind === 'trap') {
             return (
-              <div
-                key={idx}
-                className="my-4 rounded-md border border-[var(--border-subtle)] border-l-[3px] p-4 sm:px-5"
-                style={{
-                  borderLeftColor: 'var(--trap-border)',
-                  backgroundColor: 'var(--trap-bg)',
-                }}
-              >
-                <div className="flex items-center justify-between gap-3 mb-2 flex-wrap">
-                  <div
-                    className="flex items-center gap-2 text-sm font-semibold"
-                    style={{ color: 'var(--trap-ink)' }}
-                  >
-                    <AlertTriangle className="w-4 h-4" />
-                    <span>{block.label || 'Common Mistake to Avoid'}</span>
-                  </div>
-                  {onSaveTrapCard && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onSaveTrapCard(block.content, block.leafId);
-                        setSavedNotice(idx);
-                        setTimeout(() => setSavedNotice(null), 1800);
-                      }}
-                      className="flex items-center gap-1.5 text-[11px] font-medium px-2 py-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 hover:bg-[var(--bg-surface)] text-[var(--trap-ink)] cursor-pointer"
-                    >
-                      <BookmarkPlus className="w-3.5 h-3.5" />
-                      {savedNotice === idx ? 'Saved' : 'Save to revision cards'}
-                    </button>
-                  )}
+              <div key={idx} className={`study-callout callout-${block.kind}`}>
+                <div className="callout-head">
+                  <CalloutTag icon={meta.icon}>{label}</CalloutTag>
+                  {saveButton}
                 </div>
-                <RichMarkdown
-                  text={content}
-                  options={richOpts}
-                  className="text-sm leading-7 text-[var(--ink-primary)]"
-                />
+                {body}
               </div>
             );
           }
@@ -475,31 +470,18 @@ export function BlockRenderer({
           if (block.kind === 'worked') {
             const isHidden = revealedWorked[idx] === true;
             return (
-              <div
-                key={idx}
-                className="my-4 rounded-md border border-[var(--border-subtle)] border-l-[3px] p-4 sm:px-5"
-                style={{
-                  borderLeftColor: 'var(--worked-border)',
-                  backgroundColor: 'var(--worked-bg)',
-                }}
-              >
-                <div className="flex items-center justify-between gap-3 mb-2 flex-wrap">
-                  <div
-                    className="flex items-center gap-2 text-sm font-semibold"
-                    style={{ color: 'var(--worked-ink)' }}
-                  >
-                    <Calculator className="w-4 h-4" />
-                    <span>
-                      {block.label || 'Worked Example'}
-                      {block.title ? ` — ${block.title}` : ''}
-                    </span>
-                  </div>
+              <div key={idx} className="study-callout callout-worked">
+                <div className="callout-head">
+                  <CalloutTag icon={meta.icon}>
+                    {label}
+                    {block.title ? <> — {renderInline(block.title, labelOpts)}</> : null}
+                  </CalloutTag>
                   <button
                     type="button"
                     onClick={() =>
                       setRevealedWorked((prev) => ({ ...prev, [idx]: !prev[idx] }))
                     }
-                    className="flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] text-[var(--ink-secondary)] cursor-pointer"
+                    className="callout-action"
                   >
                     {isHidden ? (
                       <>
@@ -513,30 +495,8 @@ export function BlockRenderer({
                   </button>
                 </div>
                 <div className={isHidden ? 'blur-md select-none opacity-40 transition-all' : 'transition-all'}>
-                  <RichMarkdown text={content} options={richOpts} className="text-sm leading-7" />
+                  {body}
                 </div>
-              </div>
-            );
-          }
-
-          if (block.kind === 'memo') {
-            return (
-              <div
-                key={idx}
-                className="my-4 rounded-md border border-[var(--border-subtle)] border-l-[3px] p-4 sm:px-5"
-                style={{
-                  borderLeftColor: 'var(--memo-border)',
-                  backgroundColor: 'var(--memo-bg)',
-                }}
-              >
-                <div
-                  className="flex items-center gap-2 text-sm font-semibold mb-2"
-                  style={{ color: 'var(--memo-ink)' }}
-                >
-                  <Lightbulb className="w-4 h-4" />
-                  <span>{block.label || 'Memory Tip'}</span>
-                </div>
-                <RichMarkdown text={content} options={richOpts} className="text-sm leading-7" />
               </div>
             );
           }
@@ -544,58 +504,33 @@ export function BlockRenderer({
           if (block.kind === 'deeper') {
             const open = !foldDeeper || expandedDeeper[idx];
             return (
-              <div
-                key={idx}
-                className="my-4 rounded-md border border-[var(--border-subtle)] border-l-[3px] p-4 sm:px-5"
-                style={{
-                  borderLeftColor: 'var(--deeper-border)',
-                  backgroundColor: 'var(--deeper-bg)',
-                }}
-              >
+              <div key={idx} className="study-callout callout-deeper">
                 <button
                   type="button"
                   onClick={() =>
                     setExpandedDeeper((prev) => ({ ...prev, [idx]: !open }))
                   }
                   aria-expanded={open}
-                  className="w-full flex items-center justify-between gap-3 text-left cursor-pointer"
+                  className="callout-head w-full text-left cursor-pointer"
                 >
-                  <span
-                    className="flex items-center gap-2 text-sm font-semibold"
-                    style={{ color: 'var(--deeper-border)' }}
-                  >
-                    <Telescope className="w-4 h-4" />
-                    <span>{block.label || 'Extra Depth'}</span>
-                  </span>
+                  <CalloutTag icon={meta.icon}>{label}</CalloutTag>
                   {open ? (
                     <ChevronDown className="w-4 h-4 shrink-0 text-[var(--deeper-border)]" />
                   ) : (
                     <ChevronRight className="w-4 h-4 shrink-0 text-[var(--deeper-border)]" />
                   )}
                 </button>
-                {open && (
-                  <div className="mt-2.5">
-                    <RichMarkdown text={content} options={richOpts} className="text-sm leading-7" />
-                  </div>
-                )}
+                {open && body}
               </div>
             );
           }
 
           return (
-            <div
-              key={idx}
-              className="my-4 rounded-md border border-[var(--border-subtle)] border-l-[3px] p-4 sm:px-5"
-              style={{
-                borderLeftColor: 'var(--note-border)',
-                backgroundColor: 'var(--note-bg)',
-              }}
-            >
-              <div className="flex items-center gap-2 text-sm font-semibold mb-2 text-[var(--ink-secondary)]">
-                <Info className="w-4 h-4" />
-                <span>{block.label || 'Note'}</span>
+            <div key={idx} className={`study-callout callout-${block.kind}`}>
+              <div className="callout-head">
+                <CalloutTag icon={meta.icon}>{label}</CalloutTag>
               </div>
-              <RichMarkdown text={content} options={richOpts} className="text-sm leading-7" />
+              {body}
             </div>
           );
         }

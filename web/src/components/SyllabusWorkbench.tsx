@@ -172,6 +172,8 @@ export function SyllabusWorkbench() {
   }, [flatLeaves, selectedLeafId]);
 
   const activeLeaf = flatLeaves[activeLeafIdx] || null;
+  const masteredInChapter = flatLeaves.filter((lf) => state.leafStatus[lf.id] === 'mastered').length;
+  const flaggedInChapter = flatLeaves.filter((lf) => state.leafStatus[lf.id] === 'weak').length;
   const prevLeaf = activeLeafIdx > 0 ? flatLeaves[activeLeafIdx - 1] : null;
   const nextLeaf = activeLeafIdx < flatLeaves.length - 1 ? flatLeaves[activeLeafIdx + 1] : null;
 
@@ -837,9 +839,9 @@ export function SyllabusWorkbench() {
                   <span className="mx-1.5">·</span>
                   <span className="text-[var(--ink-secondary)] font-medium">{chapter.title}</span>
                 </div>
-                <div className="shrink-0 font-mono-code text-[11px]">
+                <div className="shrink-0">
                   {subTab === 'notes' && activeLeaf
-                    ? `Lesson ${activeLeafIdx + 1}/${flatLeaves.length} · ~${activeLeaf.estimatedMinutes}m`
+                    ? `about ${activeLeaf.estimatedMinutes} min`
                     : chapter.bookId === 'prelims'
                       ? 'Paper-I Prelims'
                       : `Paper-II · Part ${chapter.partNumeral}`}
@@ -851,22 +853,54 @@ export function SyllabusWorkbench() {
                 <div className={`${fontFamilyCls} ${fontSizeCls}`}>
                   {settings.readingMode === 'leaf' && activeLeaf ? (
                     <article className="space-y-5">
-                      {/* Clean Book Lesson Heading */}
-                      <header className="space-y-2 pb-5 border-b border-[var(--border-subtle)]/80">
-                        <div className="text-[11.5px] font-sans-ui font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-                          <span className="accent-readable" style={{ color: accentDark }}>
-                            Section {activeLeaf.sectionNum}
-                          </span>
-                          <span className="mx-1.5">·</span>
-                          <span>{activeLeaf.topicTitle}</span>
+                      {/* Lesson opener: the section number set large in the chapter's colour */}
+                      <header className="pb-6 border-b border-[var(--border-subtle)]/80">
+                        <div
+                          aria-hidden="true"
+                          className="lesson-hero-num accent-readable"
+                          style={{ color: accentDark }}
+                        >
+                          {activeLeaf.sectionNum}
                         </div>
-                        <h1 className="font-editorial text-2xl sm:text-[1.95rem] font-bold text-[var(--ink-primary)] leading-[1.28] tracking-tight">
+                        <h1 className="font-editorial text-[1.8rem] sm:text-[2.3rem] font-bold text-[var(--ink-primary)] leading-[1.18] tracking-tight">
+                          <span className="sr-only">Section {activeLeaf.sectionNum}: </span>
                           {renderInline(activeLeaf.title)}
                         </h1>
-                        {activeLeaf.hindi && settings.hindiMode !== 'off' && (
-                          <p className="font-hindi text-[0.94rem] text-[var(--ink-secondary)] pt-0.5">
-                            {activeLeaf.hindi}
-                          </p>
+                        <p className="mt-2 font-sans-ui text-sm text-[var(--ink-secondary)]">
+                          {activeLeaf.topicTitle}
+                          {activeLeaf.hindi && settings.hindiMode !== 'off' && (
+                            <span className="font-hindi block mt-1 text-[0.94rem]">{activeLeaf.hindi}</span>
+                          )}
+                        </p>
+                        {flatLeaves.length > 1 && (
+                          <nav aria-label={`Lessons in chapter ${chapter.number}`} className="mt-5 font-sans-ui">
+                            <ol className="lesson-track" style={{ ['--track' as string]: accentDark }}>
+                              {flatLeaves.map((lf, i) => {
+                                const status = state.leafStatus[lf.id];
+                                const mark =
+                                  status === 'mastered' ? ' (mastered)' : status === 'weak' ? ' (flagged)' : '';
+                                return (
+                                  <li key={lf.id}>
+                                    <button
+                                      type="button"
+                                      onClick={() => navigateToLeaf(lf.id, { subTab: 'notes' })}
+                                      aria-current={i === activeLeafIdx ? 'page' : undefined}
+                                      aria-label={`${lf.sectionNum} ${lf.title}${mark}`}
+                                      title={`${lf.sectionNum} ${lf.title}${mark}`}
+                                      className={`lesson-tick${status === 'mastered' ? ' is-mastered' : ''}${
+                                        status === 'weak' ? ' is-weak' : ''
+                                      }`}
+                                    />
+                                  </li>
+                                );
+                              })}
+                            </ol>
+                            <p className="mt-2 text-xs text-[var(--ink-muted)]">
+                              Lesson {activeLeafIdx + 1} of {flatLeaves.length}
+                              {masteredInChapter > 0 && `, ${masteredInChapter} mastered`}
+                              {flaggedInChapter > 0 && `, ${flaggedInChapter} flagged to revisit`}
+                            </p>
+                          </nav>
                         )}
                       </header>
 
@@ -1536,13 +1570,7 @@ export function SyllabusWorkbench() {
                     onFigureClick={(fig) => setLightboxFig(fig)}
                   />
 
-                  <div
-                    className="p-5 rounded-xl border-l-4 space-y-3"
-                    style={{
-                      borderLeftColor: 'var(--memo-border)',
-                      backgroundColor: 'var(--memo-bg)',
-                    }}
-                  >
+                  <div className="study-callout callout-memo p-5 space-y-3">
                     <h3 className="font-editorial text-xl font-bold" style={{ color: 'var(--memo-ink)' }}>
                       Mnemonics & Exam Traps
                     </h3>

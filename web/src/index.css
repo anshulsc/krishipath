@@ -18,27 +18,27 @@
   --accent-tint: #EDF4F0;
   --table-head-bg: #F8F9FA;
   --table-zebra: rgba(248, 249, 250, 0.72);
-  --trap-border: #A95045;
-  --trap-bg: #FDF7F6;
-  --trap-ink: #74342D;
-  --memo-border: #6E4994;
-  --memo-bg: #F6F1FB;
-  --memo-ink: #4E316E;
-  --worked-border: #2C5880;
-  --worked-bg: #EEF4FA;
-  --worked-ink: #1F4466;
-  --num-bg: #FEF5D4;
-  --num-ink: #7A4B00;
-  --num-border: rgba(180, 120, 16, 0.3);
+  --trap-border: #B74335;
+  --trap-bg: #FFF0EC;
+  --trap-ink: #842D24;
+  --memo-border: #8052B3;
+  --memo-bg: #F4EAFF;
+  --memo-ink: #592C80;
+  --worked-border: #2C70B5;
+  --worked-bg: #E9F3FF;
+  --worked-ink: #194E80;
+  --num-bg: #FFE59A;
+  --num-ink: #704200;
+  --num-border: #D39A24;
   --deeper-border: #526A83;
-  --deeper-bg: #F5F7FA;
+  --deeper-bg: #F0F4F8;
   --note-border: #6B7280;
   --note-bg: #F8F9FA;
-  --fact-bg: #EEF5F0;
-  --fact-border: #2E6A3E;
-  --fact-ink: #1F4D2B;
-  --mark-bg: rgba(46, 106, 62, 0.11);
-  --mark-underline: rgba(46, 106, 62, 0.35);
+  --fact-bg: #E3F4E7;
+  --fact-border: #278545;
+  --fact-ink: #1C6130;
+  --mark-bg: #DCF0CE;
+  --mark-underline: #7EA53B;
   --highlight-mark-bg: var(--mark-bg);
   --shadow-soft: none;
   --shadow-book: none;
@@ -61,27 +61,27 @@
   --accent-tint: #E8EEE5;
   --table-head-bg: #F2ECDC;
   --table-zebra: rgba(242, 236, 220, 0.58);
-  --trap-border: #A55345;
-  --trap-bg: #F8ECE5;
-  --trap-ink: #71392F;
-  --memo-border: #6E4994;
-  --memo-bg: #F1EAF5;
-  --memo-ink: #4C2F6B;
-  --worked-border: #2C5880;
-  --worked-bg: #EAEFF4;
-  --worked-ink: #1F4466;
-  --num-bg: #F6E6B8;
-  --num-ink: #6D4200;
-  --num-border: rgba(154, 107, 30, 0.34);
+  --trap-border: #AD4D37;
+  --trap-bg: #F9E1D6;
+  --trap-ink: #773121;
+  --memo-border: #7B4A9C;
+  --memo-bg: #EDDEF6;
+  --memo-ink: #522E71;
+  --worked-border: #366D9E;
+  --worked-bg: #DFEBF6;
+  --worked-ink: #234E75;
+  --num-bg: #F5D989;
+  --num-ink: #634000;
+  --num-border: #B98521;
   --deeper-border: #5C6E80;
-  --deeper-bg: #EEEDE5;
+  --deeper-bg: #E8EAE5;
   --note-border: #776E60;
   --note-bg: #F2ECDC;
-  --fact-bg: #EAEFE5;
-  --fact-border: #2E6A3E;
-  --fact-ink: #1F4D2B;
-  --mark-bg: rgba(154, 107, 30, 0.14);
-  --mark-underline: rgba(154, 107, 30, 0.38);
+  --fact-bg: #DDEAD6;
+  --fact-border: #447F37;
+  --fact-ink: #2B5923;
+  --mark-bg: #E2EDBE;
+  --mark-underline: #8B9D35;
   --highlight-mark-bg: var(--mark-bg);
   --shadow-soft: none;
   --shadow-book: none;
@@ -104,27 +104,27 @@
   --accent-tint: #1B2A25;
   --table-head-bg: #181B20;
   --table-zebra: rgba(24, 27, 32, 0.62);
-  --trap-border: #D28C82;
-  --trap-bg: #251B1B;
-  --trap-ink: #E7B9B2;
-  --memo-border: #B794DC;
-  --memo-bg: rgba(139, 92, 186, 0.16);
-  --memo-ink: #DEC9F5;
-  --worked-border: #6DA4D4;
-  --worked-bg: rgba(56, 124, 184, 0.15);
-  --worked-ink: #B7D7F2;
-  --num-bg: rgba(234, 179, 8, 0.16);
-  --num-ink: #FCD34D;
-  --num-border: rgba(252, 211, 77, 0.28);
+  --trap-border: #E59082;
+  --trap-bg: rgba(190, 72, 54, 0.23);
+  --trap-ink: #FFC0B5;
+  --memo-border: #C3A0EB;
+  --memo-bg: rgba(139, 92, 186, 0.25);
+  --memo-ink: #E3D0FA;
+  --worked-border: #80B9EC;
+  --worked-bg: rgba(56, 124, 184, 0.24);
+  --worked-ink: #C2E0FA;
+  --num-bg: rgba(234, 179, 8, 0.24);
+  --num-ink: #FDE68A;
+  --num-border: rgba(252, 211, 77, 0.52);
   --deeper-border: #91A6BA;
   --deeper-bg: #1A2026;
   --note-border: #8F98A2;
   --note-bg: #181B20;
-  --fact-bg: rgba(46, 106, 62, 0.16);
-  --fact-border: #5DAE73;
-  --fact-ink: #A7DFB7;
-  --mark-bg: rgba(93, 174, 115, 0.18);
-  --mark-underline: rgba(93, 174, 115, 0.42);
+  --fact-bg: rgba(46, 150, 75, 0.22);
+  --fact-border: #72C98A;
+  --fact-ink: #B5E8C3;
+  --mark-bg: rgba(116, 156, 51, 0.30);
+  --mark-underline: #A5BA62;
   --highlight-mark-bg: var(--mark-bg);
   --shadow-soft: none;
   --shadow-book: none;
@@ -199,16 +199,158 @@ html, body {
   font-weight: 700;
   color: var(--ink-primary);
 }
-.highlights-on .reader-prose li > strong:first-child,
-.highlights-on .reader-prose li > span > strong:first-child {
-  background: var(--mark-bg);
-  padding: 0.05em 0.3em;
-  border-radius: 3px;
-  color: var(--fact-ink);
+/* Key terms. A bold term gets a light highlighter stroke; a "**Label:**" that opens a note gets a chip.
+   Inside a callout both take the box's tone, so colour always says what kind of box you are in. */
+.highlights-on .reader-prose strong:not(.hl-warn) {
+  background-image: linear-gradient(transparent 60%, var(--swipe, var(--mark-bg)) 60%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
-.highlights-on .reader-prose p strong {
-  border-bottom: 1.5px solid var(--mark-underline);
-  padding-bottom: 0.5px;
+.highlights-on .reader-prose .note-lead {
+  margin-right: 0.12em;
+  padding: 0.04em 0.32em;
+  border-bottom: 2px solid var(--mark-underline);
+  border-radius: 4px;
+  background: var(--mark-bg);
+  color: var(--fact-ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.highlights-on .reader-prose .note-lead strong {
+  background: none;
+  color: inherit;
+}
+.highlights-on .study-callout .note-lead {
+  border-bottom-color: var(--tone);
+  background: var(--bg-surface);
+  color: var(--tone-ink);
+}
+
+/* Callout boxes: one tone per meaning (green fact, red trap, blue worked, purple memory). */
+.study-callout {
+  --tone: var(--note-border);
+  --tone-bg: var(--note-bg);
+  --tone-ink: var(--ink-secondary);
+  --swipe: color-mix(in srgb, var(--tone) 24%, transparent);
+  margin: 1.15rem 0;
+  padding: 0.85rem 1.1rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);
+  border-left: 4px solid var(--tone);
+  border-radius: 0.75rem;
+  background: var(--tone-bg);
+  font-size: 0.96em;
+}
+.callout-fact { --tone: var(--fact-border); --tone-bg: var(--fact-bg); --tone-ink: var(--fact-ink); }
+.callout-trap { --tone: var(--trap-border); --tone-bg: var(--trap-bg); --tone-ink: var(--trap-ink); }
+.callout-worked { --tone: var(--worked-border); --tone-bg: var(--worked-bg); --tone-ink: var(--worked-ink); }
+.callout-memo { --tone: var(--memo-border); --tone-bg: var(--memo-bg); --tone-ink: var(--memo-ink); }
+.callout-deeper { --tone: var(--deeper-border); --tone-bg: var(--deeper-bg); --tone-ink: var(--deeper-border); }
+.callout-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.7rem;
+}
+.callout-head:last-child {
+  margin-bottom: 0;
+}
+.callout-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.28rem 0.62rem;
+  border-radius: 0.45rem;
+  background: var(--tone);
+  color: var(--bg-elevated);
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.study-callout > .callout-tag {
+  margin-bottom: 0.7rem;
+}
+.callout-label {
+  margin: 1.15rem 0 0.4rem;
+}
+.callout-tag code {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+}
+.callout-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--bg-surface) 75%, transparent);
+  color: var(--tone-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.callout-action:hover {
+  background: var(--bg-surface);
+}
+.study-callout .notes-list > li::marker,
+.study-callout .notes-sublist > li::marker {
+  color: var(--tone);
+}
+.study-callout .reader-prose > :last-child,
+.study-callout .reader-prose > :last-child > :last-child,
+.study-callout > .notes-pointer-group:last-child,
+.study-callout > .notes-pointer-group:last-child > :last-child {
+  margin-bottom: 0;
+}
+
+/* Quotations and passages: kept whole, set apart, never split into points. */
+.study-quote {
+  --quote: var(--chapter-accent, var(--accent-default));
+  position: relative;
+  margin: 1.3rem 0;
+  padding: 1rem 1.25rem 1rem 3rem;
+  border-left: 4px solid var(--quote);
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: color-mix(in srgb, var(--quote) 7%, var(--bg-surface));
+  font-family: 'Literata', 'Noto Sans Devanagari', Georgia, serif;
+  line-height: 1.8;
+  color: var(--ink-primary);
+}
+[data-theme="slate"] .study-quote {
+  --quote: var(--accent-default);
+}
+.study-quote::before {
+  content: '\201C';
+  position: absolute;
+  top: 0.2rem;
+  left: 0.75rem;
+  font-family: Georgia, serif;
+  font-size: 3.2rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--quote) 60%, transparent);
+}
+.study-quote p {
+  margin: 0 0 0.75rem;
+}
+.study-quote p:last-child {
+  margin-bottom: 0;
+}
+.study-color-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.42rem;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 5px;
+  font-weight: 600;
 }
 .hl-num {
   background: transparent;
@@ -222,19 +364,136 @@ html, body {
   border-bottom: 1px solid var(--num-border);
   padding: 0.03em 0.28em;
   border-radius: 3px;
-  font-weight: 600;
+  font-weight: 650;
 }
 .highlights-on .hl-warn {
   background: var(--trap-bg);
   color: var(--trap-ink);
+  border-bottom: 2px solid var(--trap-border);
   padding: 0.03em 0.3em;
   border-radius: 3px;
   font-weight: 700;
 }
+/* Inline maths stays quiet (ink only); only displayed formulas get a box. */
+.highlights-on .hl-formula {
+  color: var(--worked-ink);
+}
 .highlights-on .hl-code {
   background: var(--worked-bg) !important;
   color: var(--worked-ink) !important;
-  border: 1px solid color-mix(in srgb, var(--worked-border) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--worked-border) 36%, transparent);
+}
+.hl-formula-display {
+  margin: 1rem 0;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.55rem;
+  overflow-x: auto;
+}
+.highlights-on .hl-formula-display {
+  background: var(--worked-bg);
+  color: var(--worked-ink);
+  border: 1px solid color-mix(in srgb, var(--worked-border) 38%, transparent);
+  border-left: 4px solid var(--worked-border);
+}
+/* Inside a box, a formula sits on a plain card instead of a second coloured frame. */
+.highlights-on .study-callout .hl-formula-display {
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
+  background: var(--bg-surface);
+  color: inherit;
+}
+/* Lesson opener: the section number, set large in the chapter's colour, is the page's anchor. */
+.lesson-hero-num {
+  margin-bottom: 0.4rem;
+  font-family: 'Literata', Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: clamp(2.75rem, 8vw, 3.75rem);
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* One tick per lesson in the chapter: mastered fills with the chapter colour, flagged turns red,
+   the open lesson stands taller. */
+.lesson-track {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lesson-track > li {
+  flex: 1 1 0;
+  max-width: 28px;
+}
+.lesson-tick {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: height 0.15s ease;
+}
+.lesson-tick:hover {
+  height: 10px;
+}
+.lesson-tick:focus-visible {
+  outline: 2px solid var(--track);
+  outline-offset: 2px;
+}
+.lesson-tick.is-mastered {
+  background: color-mix(in srgb, var(--track) 55%, var(--bg-canvas));
+}
+.lesson-tick.is-weak {
+  background: var(--trap-border);
+}
+.lesson-tick[aria-current] {
+  height: 14px;
+  background: var(--track);
+}
+[data-theme="slate"] .lesson-tick.is-mastered,
+[data-theme="slate"] .lesson-tick[aria-current] {
+  filter: brightness(1.68) saturate(1.18);
+}
+
+/* Section headings: numbered like the lesson outline, each one opening a new chunk of the page. */
+.notes-section-heading,
+.notes-subheading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+.section-num {
+  flex-shrink: 0;
+  font-family: 'Literata', Georgia, serif;
+  font-size: 0.86em;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--chapter-accent, var(--accent-default));
+}
+
+/* Marker pen: on first view, key-term strokes sweep in left to right (set up in BlockRenderer).
+   Screen only, so a printed page never misses strokes that were not scrolled to yet. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .highlights-on .ink-wait strong:not(.hl-warn) {
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+  }
+  .highlights-on .ink-wait.ink-go strong:not(.hl-warn) {
+    background-size: 100% 100%;
+    transition: background-size 0.7s cubic-bezier(0.3, 0.75, 0.25, 1) 0.12s;
+  }
+  .highlights-on .ink-wait.ink-go li:nth-child(n + 2) strong:not(.hl-warn) {
+    transition-delay: 0.24s;
+  }
+  .highlights-on .ink-wait.ink-go li:nth-child(n + 3) strong:not(.hl-warn) {
+    transition-delay: 0.36s;
+  }
 }
 .notes-pointer-group {
   margin-bottom: 0.85rem;
@@ -242,6 +501,13 @@ html, body {
 .reader-prose .notes-pointer-lead {
   margin-bottom: 0.35rem;
   font-weight: 650;
+}
+.highlights-on .reader-prose .notes-pointer-lead {
+  padding: 0.18rem 0.5rem;
+  border-left: 3px solid var(--fact-border);
+  border-radius: 0 0.35rem 0.35rem 0;
+  background: linear-gradient(90deg, var(--fact-bg), transparent 90%);
+  color: var(--fact-ink);
 }
 .notes-pointer-group .notes-list {
   margin-bottom: 0;
@@ -258,10 +524,13 @@ html, body {
   color: var(--fact-border);
   font-weight: 700;
 }
+.reader-prose ol.notes-list > li::marker {
+  color: var(--worked-border);
+}
 .notes-sublist {
   margin: 0.38rem 0 0.25rem 0.25rem;
   padding-left: 1.05rem;
-  border-left: 2px solid var(--border-subtle);
+  border-left: 2px solid color-mix(in srgb, var(--worked-border) 26%, transparent);
   list-style-type: circle;
 }
 .notes-sublist > li {
@@ -282,6 +551,17 @@ html, body {
   margin-bottom: 0.28rem;
   font-size: 0.96em;
   color: var(--ink-secondary);
+}
+.highlights-on .book-table-head {
+  background-color: var(--worked-bg);
+  color: var(--worked-ink);
+}
+.highlights-on .book-table tbody td:first-child {
+  background-color: color-mix(in srgb, var(--fact-bg) 48%, transparent);
+  color: var(--fact-ink);
+}
+.highlights-on .book-table tbody tr:nth-child(even) td:first-child {
+  background-color: color-mix(in srgb, var(--fact-bg) 70%, transparent);
 }
 .reader-prose em {
   color: var(--ink-secondary);

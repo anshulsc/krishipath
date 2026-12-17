@@ -1,5 +1,7 @@
 import React from 'react';
 import katex from 'katex';
+import { AlertTriangle, BookmarkCheck, Calculator, Info, Lightbulb, Telescope } from 'lucide-react';
+import type { Block } from '../types';
 
 export interface RichTextOptions {
   hindiMode?: 'full' | 'hover' | 'off';
@@ -8,18 +10,28 @@ export interface RichTextOptions {
   auditMode?: boolean;
   highlightFacts?: boolean;
   pointersMode?: boolean;
+  /** Lesson prose only: render "**Common mistake to avoid:** …" / "Remember …" paragraphs as callout boxes. */
+  cueBoxes?: boolean;
 }
 
 const DEVA_RE = /[\u0900-\u097F]/;
 const TERM_HINDI_RE = /^(.*?)\s*\(([^()]*[\u0900-\u097F][^()]*)\)$/;
 
-// Semantic yellow-highlight pattern for years, articles, amendments, percentages,
-// quantitative thresholds with units, and genetic/math ratios inside plain text.
+// Semantic yellow-highlight pattern for years (incl. BCE/CE eras and ranges), articles, amendments,
+// percentages, quantitative thresholds with units, and genetic/math ratios inside plain text.
 const KEY_NUM_RE =
-  /(\b(?:Articles?\s+\d+[A-Z]?(?:\s*[–-]\s*\d+[A-Z]?)?|\d+(?:st|nd|rd|th)\s+Amendment(?:\s+Act)?|Schedule\s+\d+)\b|\b(?:1[5-9]\d{2}|20[0-3]\d)(?:\s*[–-]\s*(?:1[5-9]\d{2}|20[0-3]\d|\d{2}))?\b|\b(?:pH\s*[<>≤≥~]?\s*\d+(?:\.\d+)?(?:\s*[–-]\s*\d+(?:\.\d+)?)?|\d+(?:,\d{3})*(?:\.\d+)?(?:\s*[–-]\s*\d+(?:,\d{3})*(?:\.\d+)?)?\s*(?:%|°C|°F|DAS|DAT|DAP|dS\/m|MPa|bars?|mm\/h|kg\/ha|q\/ha|t\/ha|L\/h|L\/ha|ppm|cmol|HP|kW|rpm|km\/h|m\/s|MT|crore|lakh)\b|\d+:\d+(?::\d+){0,3}))/g;
+  /(\b(?:Articles?\s+\d+[A-Z]?(?:\s*[–-]\s*\d+[A-Z]?)?|\d+(?:st|nd|rd|th)\s+Amendment(?:\s+Act)?|Schedule\s+\d+)\b|\b\d{1,4}(?:\s*[–-]\s*\d{1,4})?\s*(?:BCE|BC|CE|AD)\b|\b(?:1[5-9]\d{2}|20[0-3]\d)(?:\s*[–-]\s*(?:1[5-9]\d{2}|20[0-3]\d|\d{2}))?\b|\b(?:pH\s*[<>≤≥~]?\s*\d+(?:\.\d+)?(?:\s*[–-]\s*\d+(?:\.\d+)?)?|\d+(?:,\d{3})*(?:\.\d+)?(?:\s*[–-]\s*\d+(?:,\d{3})*(?:\.\d+)?)?\s*(?:%|°C|°F|DAS|DAT|DAP|dS\/m|MPa|bars?|mm\/h|kg\/ha|q\/ha|t\/ha|L\/h|L\/ha|ppm|cmol|HP|kW|rpm|km\/h|m\/s|MT|crore|lakh)(?!\w)|\d+:\d+(?::\d+){0,3}))/g;
 
-// Bold warning/exception trigger (muted crimson highlight)
+// Bold warning/exception trigger (muted crimson highlight): shouted keywords anywhere in the bold,
+// or a bold that is nothing but a negation ("**not**", "**never**").
 const WARN_BOLD_RE = /\b(NEVER|ONLY|EXCEPT|ZERO|NOT|NO GYPSUM|AVOID|FORBIDDEN)\b/;
+const NEGATION_BOLD_RE = /^(?:not|never|no|cannot|do not|don't|only|except|avoid)$/i;
+
+// "**Label:** explanation": a bold label closed by a colon (inside or right after the bold) opens a note.
+const LEAD_RE = /^\*\*([^*\n]+?)\*\*(\s*:)?(?=\s|$)/;
+
+const TRAP_CUE_RE = /^\*\*(Common mistakes?(?: to avoid)?|Exam trap|Caution|Do not confuse)\s*:?\*\*\s*:?\s*/i;
+const MEMO_CUE_RE = /^(?:Also\s+)?Remember\b/;
 
 // Abbreviations that must NEVER trigger a sentence split
 const ABBREV_END_RE =
@@ -74,13 +86,13 @@ function renderLatex(tex: string, displayMode: boolean, key: string): React.Reac
     return displayMode ? (
       <div
         key={key}
-        className="my-3 overflow-x-auto py-1"
+        className="hl-formula-display"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     ) : (
       <span
         key={key}
-        className="inline-block align-baseline"
+        className="hl-formula inline-block align-baseline"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     );
@@ -143,7 +155,8 @@ export function renderInline(text: string, opts: RichTextOptions = {}): React.Re
           );
         }
       } else {
-        const isWarn = highlightFacts && WARN_BOLD_RE.test(inner);
+        const isWarn =
+          highlightFacts && (WARN_BOLD_RE.test(inner) || NEGATION_BOLD_RE.test(inner.trim()));
         nodes.push(
           <strong key={key} className={isWarn ? 'hl-warn' : undefined}>
             {renderInline(inner, { ...opts, highlightFacts: isWarn ? false : highlightFacts })}
@@ -227,6 +240,49 @@ export function renderInline(text: string, opts: RichTextOptions = {}): React.Re
   }
 
   return nodes;
+}
+
+/** One note point: a leading "**Label:**" becomes a lead chip, the rest renders inline. */
+export function renderPoint(text: string, opts: RichTextOptions = {}): React.ReactNode {
+  const m = LEAD_RE.exec(text);
+  if (!m || !(m[2] || m[1].trimEnd().endsWith(':'))) return renderInline(text, opts);
+  return (
+    <>
+      <span className="note-lead">
+        {renderInline(`**${m[1]}**${m[2] ? ':' : ''}`, { ...opts, highlightFacts: false })}
+      </span>
+      {renderInline(text.slice(m[0].length), opts)}
+    </>
+  );
+}
+
+/** Icon and fallback label of each callout kind, shared by the reader, cue boxes and the PDF export. */
+export const CALLOUT_META: Record<
+  Extract<Block, { type: 'callout' }>['kind'],
+  { icon: React.ComponentType<{ className?: string }>; label: string }
+> = {
+  fact: { icon: BookmarkCheck, label: 'Key Exam Fact' },
+  trap: { icon: AlertTriangle, label: 'Common Mistake to Avoid' },
+  worked: { icon: Calculator, label: 'Worked Example' },
+  deeper: { icon: Telescope, label: 'Extra Depth' },
+  memo: { icon: Lightbulb, label: 'Memory Tip' },
+  note: { icon: Info, label: 'Note' },
+};
+
+/** Solid label tab shared by data callouts and prose-detected cue boxes. */
+export function CalloutTag({
+  icon: Icon,
+  children,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  children: React.ReactNode;
+}) {
+  return (
+    <span className="callout-tag">
+      <Icon className="w-3.5 h-3.5 shrink-0" />
+      <span>{children}</span>
+    </span>
+  );
 }
 
 /**
@@ -398,10 +454,10 @@ function renderListTree(
           if (pts.length >= 2 && pts[0].length >= 28) {
             return (
               <li key={`${keyPrefix}-${idx}`}>
-                <span>{renderInline(pts[0], options)}</span>
+                <span>{renderPoint(pts[0], options)}</span>
                 <ul className="notes-sublist">
                   {pts.slice(1).map((sub, si) => (
-                    <li key={si}>{renderInline(sub, options)}</li>
+                    <li key={si}>{renderPoint(sub, options)}</li>
                   ))}
                 </ul>
               </li>
@@ -410,13 +466,83 @@ function renderListTree(
         }
         return (
           <li key={`${keyPrefix}-${idx}`}>
-            <span>{renderInline(item.text, options)}</span>
+            <span>{renderPoint(item.text, options)}</span>
             {item.children.length > 0 &&
               renderListTree(item.children, options, depth + 1, `${keyPrefix}-${idx}-c`)}
           </li>
         );
       })}
     </Tag>
+  );
+}
+
+/** A markdown `>` quotation, kept whole: passages are read as written, never split into points. */
+function renderQuote(lines: string[], options: RichTextOptions | undefined, key: string): React.ReactNode {
+  const quoteOpts = { ...options, highlightFacts: false };
+  const paras = lines
+    .map((line) => line.replace(/^\s*>\s?/, '').trimEnd())
+    .join('\n')
+    .split(/\n\s*\n/);
+  return (
+    <blockquote key={key} className="study-quote">
+      {paras.map((para, pi) => (
+        <p key={pi}>
+          {para.split('\n').map((line, li) => (
+            <React.Fragment key={li}>
+              {li > 0 && <br />}
+              {renderInline(line, quoteOpts)}
+            </React.Fragment>
+          ))}
+        </p>
+      ))}
+    </blockquote>
+  );
+}
+
+function detectCue(text: string): { tone: 'trap' | 'memo'; label: string; body: string } | null {
+  const trap = TRAP_CUE_RE.exec(text);
+  if (trap) return { tone: 'trap', label: trap[1], body: text.slice(trap[0].length) };
+  // A "Remember …:" line only introduces what follows, so it stays an ordinary paragraph.
+  if (MEMO_CUE_RE.test(text) && !text.endsWith(':')) return { tone: 'memo', label: 'Remember', body: text };
+  return null;
+}
+
+/** An ordinary paragraph: scan-friendly points in Pointers mode, otherwise lines with breaks. */
+function renderProseParagraph(
+  text: string,
+  options: RichTextOptions | undefined,
+  key: string
+): React.ReactNode {
+  const lines = text.split('\n');
+  if (options?.pointersMode && !lines.some((line) => line.trim().startsWith('$$'))) {
+    const lead = lines.length > 1 ? lines[0].trim() : '';
+    const points = (lead ? lines.slice(1) : lines).flatMap((line) =>
+      splitIntoNotePoints(line.trim())
+    );
+
+    if (points.length > 0 && (points.length > 1 || !text.endsWith(':'))) {
+      return (
+        <div key={key} className="notes-pointer-group">
+          {lead && <p className="notes-pointer-lead">{renderInline(lead, options)}</p>}
+          <ul className="notes-list list-disc">
+            {points.map((point, pointIdx) => (
+              <li key={pointIdx}>{renderPoint(point, options)}</li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+  }
+
+  return (
+    <p key={key} className="mb-3 last:mb-0">
+      {lines.map((line, li) => (
+        <React.Fragment key={li}>
+          {li > 0 && <br />}
+          {renderPoint(line, options)}
+        </React.Fragment>
+      ))}
+    </p>
   );
 }
 
@@ -444,6 +570,10 @@ export function RichMarkdown({
 
         const lines = trimmed.split('\n');
 
+        if (lines.every((line) => /^\s*>/.test(line))) {
+          return renderQuote(lines, options, `p-${idx}`);
+        }
+
         // True nested bullet / numbered list (including bold-lead + list)
         const parsedList = parseIndentedList(lines);
         if (parsedList) {
@@ -451,7 +581,7 @@ export function RichMarkdown({
             <div key={`p-${idx}`} className="my-2">
               {parsedList.lead && (
                 <p className="mb-1.5 font-medium text-[var(--ink-primary)]">
-                  {renderInline(parsedList.lead, options)}
+                  {renderPoint(parsedList.lead, options)}
                 </p>
               )}
               {renderListTree(parsedList.items, options, 0, `list-${idx}`)}
@@ -475,37 +605,18 @@ export function RichMarkdown({
           );
         }
 
-        // Turn ordinary lesson prose into scan-friendly notes, including short single-sentence points.
-        if (options?.pointersMode && !lines.some((line) => line.trim().startsWith('$$'))) {
-          const lead = lines.length > 1 ? lines[0].trim() : '';
-          const points = (lead ? lines.slice(1) : lines).flatMap((line) =>
-            splitIntoNotePoints(line.trim())
+        const cue = options?.cueBoxes ? detectCue(trimmed) : null;
+        if (cue) {
+          return (
+            // A div, not <aside>: the app's print stylesheet hides every aside as page chrome.
+            <div key={`p-${idx}`} role="note" className={`study-callout callout-${cue.tone}`}>
+              <CalloutTag icon={CALLOUT_META[cue.tone].icon}>{cue.label}</CalloutTag>
+              {renderProseParagraph(cue.body, { ...options, cueBoxes: false }, `cue-${idx}`)}
+            </div>
           );
-
-          if (points.length > 0 && (points.length > 1 || !trimmed.endsWith(':'))) {
-            return (
-              <div key={`p-${idx}`} className="notes-pointer-group">
-                {lead && <p className="notes-pointer-lead">{renderInline(lead, options)}</p>}
-                <ul className="notes-list list-disc">
-                  {points.map((point, pointIdx) => (
-                    <li key={pointIdx}>{renderInline(point, options)}</li>
-                  ))}
-                </ul>
-              </div>
-            );
-          }
         }
 
-        return (
-          <p key={`p-${idx}`} className="mb-3 last:mb-0">
-            {lines.map((line, li) => (
-              <React.Fragment key={li}>
-                {li > 0 && <br />}
-                {renderInline(line, options)}
-              </React.Fragment>
-            ))}
-          </p>
-        );
+        return renderProseParagraph(trimmed, options, `p-${idx}`);
       })}
     </div>
   );
