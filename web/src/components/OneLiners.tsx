@@ -8,6 +8,7 @@ import { QueueCard, QueuePage, VideoProgress } from './VideoQueue';
 import { AskForFolders, IdeaCard, Thumbnail, useVideoIdeas } from './VideoIdeas';
 import { disagrees, LineDetails, LineHistory, noteOn } from './LineHistory';
 import { FIELD, ICON_BUTTON, PRIMARY, SECONDARY } from './ui';
+import { useKeys } from '../lib/geminiKeys';
 import { runJob, type Job } from '../lib/lineJobs';
 import { addFirst, addLinks, addPlaylist, linksIn, waitingIn } from '../lib/videoQueue';
 import { printHtml } from '../lib/exportChapterPdf';
@@ -87,6 +88,7 @@ const Notice = ({ children }: { children: React.ReactNode }) => (
 
 export default function OneLiners() {
   const { state } = useApp();
+  const hasKey = useKeys().length > 0;
   const { lines, folders: known, videos, videoInfos, user, error, open, working, justAdded, request, queue } = useLineState();
   const [feed, setFeed] = useState<IcarFeed | null>(null);
   const [naming, setNaming] = useState<'new' | 'edit' | null>(null);
@@ -552,7 +554,7 @@ export default function OneLiners() {
       {folder === 'icar' && !topic && feed && (
         <IcarNews
           feed={feed}
-          disabled={!user || !!working || !state.settings.geminiApiKey}
+          disabled={!user || !!working || !hasKey}
           onMaterial={(material, url) => run({ materials: [material], url, folder, next: 0 })}
         />
       )}
@@ -880,6 +882,7 @@ function LineEditor(props: {
 }) {
   const { start, lines, folders } = props;
   const { state } = useApp();
+  const hasKey = useKeys().length > 0;
   const [q, setQ] = useState(start.q ?? '');
   const [a, setA] = useState(start.a ?? '');
   const [folder, setFolder] = useState(start.folder ?? '');
@@ -953,7 +956,7 @@ function LineEditor(props: {
         <button type="submit" disabled={improving} className={PRIMARY}>
           Save
         </button>
-        {state.settings.geminiApiKey && (
+        {hasKey && (
           <button type="button" onClick={improve} disabled={improving || !(q + a).trim()} className={SECONDARY}>
             {improving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />} Improve
           </button>
@@ -994,7 +997,7 @@ function AddBox(props: {
   const [byHand, setByHand] = useState(false);
   const [recording, setRecording] = useState<{ rec: Recording; since: number } | null>(null);
   const [now, setNow] = useState(0);
-  const hasKey = !!state.settings.geminiApiKey;
+  const hasKey = useKeys().length > 0;
   const busy = !!working || reading;
 
   const submitText = () => {

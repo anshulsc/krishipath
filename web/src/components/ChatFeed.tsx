@@ -199,7 +199,7 @@ export function MessageView(props: {
   onLeave: () => void;
 }) {
   const { message: m, question, working, last, onRetry, onEdit, onLeave } = props;
-  const { state, searchIndex, activeContext, navigateToLeaf, addSavedNote, pinWebUpdate } = useApp();
+  const { state, searchIndex, activeContext, navigateToLeaf, addSavedNote, pinWebUpdate, setSettingsModalOpen } = useApp();
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -264,6 +264,11 @@ export function MessageView(props: {
             {onRetry && (
               <button type="button" onClick={onRetry} className="block min-h-8 font-semibold underline underline-offset-2 cursor-pointer">
                 Try again
+              </button>
+            )}
+            {last && m.limited && (
+              <button type="button" onClick={() => setSettingsModalOpen(true)} className="block min-h-8 font-semibold underline underline-offset-2 cursor-pointer">
+                Keys and limits
               </button>
             )}
           </div>

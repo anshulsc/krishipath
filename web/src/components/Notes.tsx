@@ -3,6 +3,7 @@ import { AudioLines, Check, CircleHelp, Copy, GraduationCap, ListPlus, Loader2, 
 import { useApp } from '../context/AppContext';
 import { canDictate, dictate } from '../lib/dictation';
 import { tidyNote, type NoteDraft } from '../lib/gemini';
+import { useKeys } from '../lib/geminiKeys';
 import { aiErrorMessage } from '../lib/oneLinerAi';
 import { RichMarkdown } from '../lib/renderRichText';
 import type { SavedAiNote } from '../types';
@@ -13,6 +14,7 @@ const HOW: Record<SavedAiNote['mode'], string> = { book: '', hybrid: '', web: ',
 /** Writes or changes a note: typed or spoken in rough, and tidied by the assistant on request. */
 export function NoteForm(props: { start?: NoteDraft; lesson?: string; onSave: (note: NoteDraft) => void; onCancel: () => void; children?: React.ReactNode }) {
   const { settings } = useApp().state;
+  const hasKey = useKeys().length > 0;
   const [question, setQuestion] = useState(props.start?.question ?? '');
   const [answer, setAnswer] = useState(props.start?.answer ?? '');
   const [busy, setBusy] = useState<'' | 'tidy' | 'listen'>('');
@@ -67,7 +69,7 @@ export function NoteForm(props: { start?: NoteDraft; lesson?: string; onSave: (n
             <Mic className={`w-4 h-4 ${busy === 'listen' ? 'text-[var(--trap-border)] animate-pulse' : ''}`} /> {busy === 'listen' ? 'Listening' : 'Speak'}
           </button>
         )}
-        {settings.geminiApiKey && (
+        {hasKey && (
           <button type="button" onClick={tidy} disabled={!!busy || !answer.trim()} className={SECONDARY}>
             {busy === 'tidy' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />} Tidy up
           </button>
@@ -83,6 +85,7 @@ export function NoteForm(props: { start?: NoteDraft; lesson?: string; onSave: (n
 
 function NoteCard({ note, showLesson, onDelete }: { note: SavedAiNote; showLesson: boolean; onDelete: () => void }) {
   const { state, navigateToLeaf, updateSavedNote, triggerAiChat } = useApp();
+  const hasKey = useKeys().length > 0;
   const [editing, setEditing] = useState(false);
   const [history, setHistory] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -129,7 +132,7 @@ function NoteCard({ note, showLesson, onDelete }: { note: SavedAiNote; showLesso
           ))}
         </p>
       )}
-      {state.settings.geminiApiKey && (
+      {hasKey && (
         <div className="flex flex-wrap gap-2 mt-3">
           <button type="button" onClick={() => triggerAiChat('Make one-liners from this note.', { selectedText: words, skill: 'add-facts' })} className={SMALL}>
             <ListPlus className="w-3.5 h-3.5" /> Make one-liners

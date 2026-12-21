@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { Plus, Search } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useKeys } from '../lib/geminiKeys';
 import { NoteForm, NotesList, useNewNote } from './Notes';
 import { FIELD, PRIMARY, SECONDARY } from './ui';
 
 /** The student's saved notes, in the assistant's panel. Works without an API key. */
 export function SavedNotes() {
   const { state, activeContext, triggerAiChat } = useApp();
+  const hasKey = useKeys().length > 0;
   const [here, setHere] = useState(false);
   const [search, setSearch] = useState('');
   const [writing, setWriting] = useState(false);
@@ -65,7 +67,7 @@ export function SavedNotes() {
                 ? 'No note has these words.'
                 : 'Mark words in a lesson and choose Note, or save any answer of the assistant. Notes show up here, on the lesson page and in the chapter PDF.'}
             </p>
-            {!wanted && activeContext && state.settings.geminiApiKey && (
+            {!wanted && activeContext && hasKey && (
               <button type="button" onClick={() => triggerAiChat('Write a short revision note of the open lesson and save it to my notes.')} className={SECONDARY}>
                 Let the assistant write one on §{activeContext.sectionNum}
               </button>

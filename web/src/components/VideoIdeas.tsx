@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Loader2, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useKeys } from '../lib/geminiKeys';
 import { aiErrorMessage, videoFacts, youtubeId } from '../lib/oneLinerAi';
 import { saveVideos, useLineState } from '../lib/lineStore';
 import { waitingIn } from '../lib/videoQueue';
@@ -20,6 +21,7 @@ export const Thumbnail = ({ url, stacked, className = 'w-20 h-11' }: { url: stri
 /** Which videos Gemini would put together. It is asked once by itself for every new video, else on request. */
 export function useVideoIdeas() {
   const { settings } = useApp().state;
+  const hasKey = useKeys().length > 0;
   const { videos, videoInfos, user } = useLineState();
   const busy = waitingIn(videoInfos).length > 0; // ask once for all of them, at the end
   const [kept, setKept] = useState(keptIdeas);
@@ -27,7 +29,7 @@ export function useVideoIdeas() {
   const [answer, setAnswer] = useState('');
   const tried = useRef('');
   const loose = videos.filter((v) => !v.group);
-  const possible = !!user && !!videoInfos && !!settings.geminiApiKey && videos.length > 1 && loose.length > 0;
+  const possible = !!user && !!videoInfos && hasKey && videos.length > 1 && loose.length > 0;
 
   const keep = (next: typeof kept) => {
     keepIdeas(next);

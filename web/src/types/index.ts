@@ -415,7 +415,6 @@ export interface UserSettings {
   auditMode: boolean;
   readingMode: 'leaf' | 'scroll';
   tutorLang: 'english-hindi' | 'hinglish' | 'hindi';
-  geminiApiKey: string;
   chatModel: string;
   liveVoiceModel: string;
   tokenSaver: boolean;

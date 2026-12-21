@@ -2,15 +2,11 @@ import React, { useRef, useState } from 'react';
 import {
   Check,
   Download,
-  ExternalLink,
-  Eye,
-  EyeOff,
-  KeyRound,
-  ShieldCheck,
   Upload,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { GeminiKeys } from './GeminiKeys';
 
 export function SettingsModal() {
   const {
@@ -22,7 +18,6 @@ export function SettingsModal() {
     importProgress,
   } = useApp();
 
-  const [showKey, setShowKey] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -39,7 +34,7 @@ export function SettingsModal() {
     a.download = `krishipath-progress-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setStatusMsg('Progress backup exported (API key excluded for security).');
+    setStatusMsg('Progress backup exported (without your Gemini keys).');
   };
 
   const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -84,47 +79,9 @@ export function SettingsModal() {
         </div>
 
         <div className="p-5 space-y-6">
-          {/* Gemini API Key Section */}
+          {/* Gemini keys and models */}
           <section className="p-4 rounded-xl bg-[var(--bg-subtle)]/70 border border-[var(--border-subtle)] space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 font-semibold text-sm text-[var(--ink-primary)]">
-                <KeyRound className="w-4 h-4 text-[#3A4A9C]" />
-                <span>Study Assistant API Key</span>
-              </div>
-              <a
-                href="https://aistudio.google.com/apikey"
-                target="_blank"
-                rel="noreferrer"
-                className="text-xs font-semibold text-[#3A4A9C] flex items-center gap-1 hover:underline"
-              >
-                Get Free Key <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
-
-            <div className="relative">
-              <input
-                type={showKey ? 'text' : 'password'}
-                value={settings.geminiApiKey}
-                onChange={(e) => updateSettings({ geminiApiKey: e.target.value.trim() })}
-                placeholder="AIzaSy…"
-                className="w-full pr-10 pl-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] text-sm font-mono-code text-[var(--ink-primary)] outline-none focus:border-[#3A4A9C]"
-              />
-              <button
-                type="button"
-                onClick={() => setShowKey((s) => !s)}
-                className="absolute right-2.5 top-2.5 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
-              >
-                {showKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-
-            <p className="text-[11px] text-[var(--ink-muted)] flex items-start gap-1.5 leading-relaxed">
-              <ShieldCheck className="w-4 h-4 text-[#2E6A3E] shrink-0 mt-0.5" />
-              <span>
-                Your key stays in this browser and is sent only to Google when you use the Study Assistant.
-                It is not included in progress backups.
-              </span>
-            </p>
+            <GeminiKeys />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div>

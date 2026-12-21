@@ -34,6 +34,7 @@ npm run dev
 - Deleting marks a line with the time (`deleted`); only "Remove for good" in the History removes it.
 - ICAR news: `python3 web/compiler/fetch_icar.py` rewrites `web/public/data/icar_feed.json`. The deploy workflow runs it daily; GitHub pauses scheduled runs after 60 days without a commit.
 - ICAR website: `python3 web/compiler/fetch_icar_site.py` rewrites `web/public/data/icar_site.json` from ICAR's own site map, daily in the same workflow. `web/src/lib/openSearch.ts` searches it together with Wikipedia.
+- Gemini keys (`web/src/lib/geminiKeys.ts`): every request to Gemini goes through this file. The keys are used in their order; when Google refuses one (limit of the day or minute, or not valid), the next takes over, separately for answers, videos, Google searches and voice calls. Google has no way to ask what is left, so the numbers in Settings are counted on the device, and the limit of a day is learned from the refusal. Google counts limits per project, not per key. Keys stay in the browser and are not in backups.
 - Video queue (`web/src/lib/videoQueue.ts`): everything known of a video, its progress and its place in the queue is one document, `users/{uid}/videos/{youtubeId}`; a new field also has to be allowed in `firestore.rules`. The device that works on a video marks it with `by` and `busy`, so that two open devices do not do the same one. Pausing and waiting for the limit are per device. Google's free limit starts again at midnight Pacific time. The browser holds the Gemini key, so nothing runs while the site is closed.
 
 ## Study Assistant
@@ -42,7 +43,7 @@ npm run dev
 - The wait is mostly Gemini's answer time multiplied by the number of requests. So look-ups of one round run side by side, and a change can end the turn with `finished: true` without another request. A connection silent for 20 seconds is opened again.
 - Keep the fixed instructions first and everything that changes (student profile, date, page) in the question, so that Gemini can reuse its cache.
 - Chats (`web/src/lib/chats.ts`, the last 30), notes and what the assistant remembers are kept in this browser only. One-liners are in Firestore.
-- `web/src/lib/pageView.ts` lets the assistant read and press what is inside `#page`. Settings, with the API key, are outside it.
+- `web/src/lib/pageView.ts` lets the assistant read and press what is inside `#page`. Settings, with the Gemini keys, are outside it.
 
 ## GitHub Pages Deployment
 Pushes to `main` automatically run [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) to build `web/dist` and publish to GitHub Pages.

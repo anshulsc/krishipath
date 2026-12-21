@@ -11,6 +11,8 @@ import type {
   UserSettings,
 } from '../types';
 
+import { adoptKey } from './geminiKeys';
+
 const STORAGE_KEY = 'krishipath_icar_2026_state_v1';
 
 export const DEFAULT_CHAT_MODEL = 'gemini-3.5-flash-lite';
@@ -61,7 +63,6 @@ export const DEFAULT_SETTINGS: UserSettings = {
   auditMode: false,
   readingMode: 'leaf',
   tutorLang: 'english-hindi',
-  geminiApiKey: envKey,
   chatModel: DEFAULT_CHAT_MODEL,
   liveVoiceModel: DEFAULT_LIVE_MODEL,
   tokenSaver: true,
@@ -93,10 +94,14 @@ export function createDefaultState(): PersistedState {
 
 export function loadPersistedState(): PersistedState {
   try {
+    if (envKey) adoptKey(envKey);
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return createDefaultState();
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
     const def = createDefaultState();
+    // Until December 2026 there was one key, among the settings.
+    const { geminiApiKey: oldKey, ...settings } = (parsed.settings ?? {}) as Partial<UserSettings> & { geminiApiKey?: string };
+    if (oldKey) adoptKey(oldKey);
     const rawChat = parsed.settings?.chatModel;
     const rawLive = parsed.settings?.liveVoiceModel;
     const migratedChat = !rawChat || LEGACY_CHAT_MODELS.has(rawChat) ? DEFAULT_CHAT_MODEL : rawChat;
@@ -107,11 +112,10 @@ export function loadPersistedState(): PersistedState {
       savedNotes: Array.isArray(parsed.savedNotes) ? parsed.savedNotes : [],
       settings: {
         ...def.settings,
-        ...(parsed.settings || {}),
+        ...settings,
         chatModel: migratedChat,
         liveVoiceModel: migratedLive,
         tokenSaver: parsed.settings?.tokenSaver ?? true,
-        geminiApiKey: parsed.settings?.geminiApiKey || envKey,
       },
     };
     // Update daily streak
@@ -138,16 +142,10 @@ export function savePersistedState(state: PersistedState): void {
 }
 
 export function exportBackupJson(state: PersistedState): string {
-  // Never export raw API key in backup files for safety!
-  const safe = {
-    ...state,
-    settings: { ...state.settings, geminiApiKey: '' },
-    exportedAt: new Date().toISOString(),
-  };
-  return JSON.stringify(safe, null, 2);
+  return JSON.stringify({ ...state, exportedAt: new Date().toISOString() }, null, 2);
 }
 
-export function importBackupJson(jsonText: string, currentKey: string): PersistedState {
+export function importBackupJson(jsonText: string): PersistedState {
   const parsed = JSON.parse(jsonText) as Partial<PersistedState>;
   const def = createDefaultState();
   const rawChat = parsed.settings?.chatModel;
@@ -162,7 +160,6 @@ export function importBackupJson(jsonText: string, currentKey: string): Persiste
       chatModel: !rawChat || LEGACY_CHAT_MODELS.has(rawChat) ? DEFAULT_CHAT_MODEL : rawChat,
       liveVoiceModel: !rawLive || LEGACY_LIVE_MODELS.has(rawLive) ? DEFAULT_LIVE_MODEL : rawLive,
       tokenSaver: parsed.settings?.tokenSaver ?? true,
-      geminiApiKey: currentKey || parsed.settings?.geminiApiKey || '',
     },
   };
 }

@@ -1,11 +1,12 @@
 /** The Study Assistant: what it knows about the site, and the loop that thinks, uses a tool and goes on. */
-import { GoogleGenAI, type Content, type FunctionCall, type Part } from '@google/genai';
+import { type Content, type FunctionCall, type Part } from '@google/genai';
 import type { UserSettings } from '../types';
 import { SKILLS, type Skill } from './agentSkills';
 import { LOOK_UPS, runTool, toolDeclarations, type App, type Step, type ToolRun } from './agentTools';
 import { loadSearchIndex } from './data';
 import { buildThinkingConfig, type WebSourceRef } from './gemini';
 import { lineState, linesReady } from './lineStore';
+import { generateStream } from './geminiKeys';
 import { failureOf } from './oneLinerAi';
 import { topicsOf } from './oneLiners';
 import { searchCorpus } from './search';
@@ -28,6 +29,8 @@ export interface ChatMessage {
   sources?: WebSourceRef[];
   /** The answer did not come through; the question can be asked again. */
   failed?: boolean;
+  /** Failed because no key was left that Google accepts. */
+  limited?: boolean;
 }
 
 const LANGUAGE: Record<UserSettings['tutorLang'], string> = {
@@ -156,7 +159,6 @@ export async function askAgent(ask: Ask): Promise<Pick<ChatMessage, 'text' | 'le
   const { settings } = app().state;
   ask.onStage('Looking through your book');
   const model = settings.chatModel || DEFAULT_CHAT_MODEL;
-  const ai = new GoogleGenAI({ apiKey: settings.geminiApiKey });
   // Notes from the book go along at once, so that a plain question needs only one request.
   const hits = searchCorpus(await loadSearchIndex(), ask.question, { limit: settings.tokenSaver ? 3 : 5, kinds: ['leaf', 'glossary', 'formula', 'scheme', 'institution'], snippet: 420 });
   const contents: Content[] = [
@@ -202,7 +204,7 @@ export async function askAgent(ask: Ask): Promise<Pick<ChatMessage, 'text' | 'le
       try {
         ask.onStage('Waiting for Gemini');
         const parts: Part[] = [];
-        for await (const chunk of await ai.models.generateContentStream({ model, contents, config: { ...config, abortSignal: attempt.signal } })) {
+        for await (const chunk of generateStream({ model, contents, config: { ...config, abortSignal: attempt.signal } })) {
           attempt.signal.throwIfAborted();
           clearTimeout(silence);
           silence = setTimeout(stop, LONGEST_SILENCE);

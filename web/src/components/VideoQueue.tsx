@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpToLine, Check, ChevronRight, Clock, Hourglass, KeyRound, ListVideo, Loader2, MonitorSmartphone, Pause, Play, TriangleAlert, X, type LucideIcon } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { FREE_HOURS, keyInUse, poolOf, useKeys } from '../lib/geminiKeys';
 import { aiErrorMessage, clock } from '../lib/oneLinerAi';
 import { saveVideos, startLines, useLineState } from '../lib/lineStore';
 import {
@@ -9,21 +10,12 @@ import {
 } from '../lib/videoQueue';
 import type { VideoInfo } from '../lib/oneLiners';
 import { Thumbnail } from './VideoIdeas';
-import { FIELD, ICON_BUTTON, PRIMARY, SECONDARY } from './ui';
+import { clockTime, duration, FIELD, ICON_BUTTON, PRIMARY, SECONDARY } from './ui';
+import { keyName } from './GeminiKeys';
 
-/** Google's free tier takes at most 8 hours of YouTube video a day (rate limits page, December 2026). */
-const FREE_HOURS = 8;
 const LINK = 'min-h-9 text-sm font-medium text-[var(--accent-default)] underline underline-offset-2 cursor-pointer';
 
 const countVideos = (n: number) => `${n} ${n === 1 ? 'video' : 'videos'}`;
-const duration = (seconds: number) => {
-  const minutes = Math.ceil(seconds / 60);
-  return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ''}`;
-};
-const clockTime = (at: number) => {
-  const day = new Date(at).toDateString() === new Date().toDateString() ? 'at' : 'tomorrow at';
-  return `${day} ${new Date(at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}`;
-};
 const titleOf = (v: VideoInfo) => v.title ?? 'Looking up the title';
 
 /** The time, moving on by itself while something waits for it. */
@@ -41,12 +33,13 @@ function useNow(waits: boolean) {
 /** Works through the queue while the site is open, on any page of it. Shows nothing. */
 export function QueueRunner() {
   const { settings } = useApp().state;
+  const keys = useKeys();
   const { user, savedLoaded, starters, videoInfos, queue } = useLineState();
   const waiting = waitingIn(videoInfos);
   const next = waiting[0]?.url;
   const now = useNow(!!next && !queue.url);
   const [other] = elsewhere(videoInfos, now);
-  const ready = !!user && savedLoaded && starters.length > 0 && !!settings.geminiApiKey;
+  const ready = !!user && savedLoaded && starters.length > 0 && keys.length > 0;
 
   useEffect(() => {
     if (queueExpected()) startLines();
@@ -57,6 +50,13 @@ export function QueueRunner() {
   useEffect(() => {
     if (ready && next && !queue.url && !other && (next === queue.wanted || (!queue.paused && queue.resumeAt <= now))) workOn(next, settings);
   }, [ready, next, queue, now, other]);
+  // Another key or model may be free: whatever was in the way, try again.
+  const asks = [settings.chatModel, ...keys.map((k) => k.key)].join();
+  const before = useRef(asks);
+  useEffect(() => {
+    if (asks !== before.current && queue.why) startQueue();
+    before.current = asks;
+  }, [asks]);
   // Titles and lengths of the others, for the list and the time it will take.
   const bare = waiting.some((v) => v.length === undefined && v.url !== queue.url);
   useEffect(() => {
@@ -82,6 +82,7 @@ function Strip({ videos, className = 'h-2' }: { videos: VideoInfo[]; className?:
 /** What is going on, with the one button that helps. `video` limits it to that video. `bar` where no strip shows how far it is. */
 export function QueueNow({ video, bar = !!video }: { video?: VideoInfo; bar?: boolean }) {
   const { state, setSettingsModalOpen } = useApp();
+  const keys = useKeys();
   const { videoInfos, queue } = useLineState();
   const waiting = waitingIn(videoInfos);
   const now = useNow(waiting.length > 0 && !queue.url);
@@ -113,11 +114,12 @@ export function QueueNow({ video, bar = !!video }: { video?: VideoInfo; bar?: bo
   const from = about.next ? `Carry on from ${clock(about.next)}` : 'Start';
   const place = video ? waiting.findIndex((v) => v.url === video.url) : 0;
 
+  const inUse = keyInUse(keys, poolOf(state.settings.chatModel, 'video'));
   if (queue.url === about.url) {
     return row(
       Loader2,
       video ? 'Making one-liners from this video' : titleOf(about),
-      `${queue.says}. Goes on while this site is open, on any page.`,
+      `${queue.says}. ${keys.length > 1 && inUse ? `Uses ${keyName(inUse)}. ` : ''}Goes on while this site is open, on any page.`,
       !queue.paused && (
         <button type="button" onClick={pauseQueue} className={SECONDARY}>
           <Pause className="w-4 h-4" /> Stop
@@ -127,7 +129,7 @@ export function QueueNow({ video, bar = !!video }: { video?: VideoInfo; bar?: bo
   }
   if (about.problem) return row(TriangleAlert, video ? 'This video could not be read' : titleOf(about), about.problem, goOn('Try again'), 'text-[var(--trap-border)]');
   if (about.queued === undefined) return about.next ? row(Hourglass, 'Not finished yet', upTo, goOn(from)) : null;
-  if (!state.settings.geminiApiKey) {
+  if (!keys.length) {
     return row(KeyRound, 'Your Gemini key is missing', 'The queue starts as soon as it is in the Settings.', (
       <button type="button" onClick={() => setSettingsModalOpen(true)} className={PRIMARY}>Open Settings</button>
     ));
@@ -139,7 +141,12 @@ export function QueueNow({ video, bar = !!video }: { video?: VideoInfo; bar?: bo
   }
   if (queue.wanted === about.url && !queue.url) return row(Loader2, titleOf(about), 'Starting');
   if (queue.paused) return row(queue.why ? TriangleAlert : Pause, queue.why || 'Stopped on this device', `${upTo}${countVideos(waiting.length)} left.`, goOn(from), queue.why ? 'text-[var(--trap-border)]' : undefined);
-  if (queue.resumeAt > now) return row(Clock, queue.why, `${upTo}Goes on by itself ${clockTime(queue.resumeAt)} if this site is open.`, goOn('Try now'));
+  if (queue.resumeAt > now) return row(Clock, queue.why, `${upTo}Goes on by itself ${clockTime(queue.resumeAt)} if this site is open.`, (
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        {goOn('Try now')}
+        <button type="button" onClick={() => setSettingsModalOpen(true)} className={LINK}>Keys and limits</button>
+      </div>
+    ));
   if (place > 0 || queue.url) {
     return row(Hourglass, 'In the queue', `${upTo}${place > 0 ? `${countVideos(place)} before it.` : 'It is next.'}`, place > 0 && (
       <button type="button" onClick={() => doNext(about.url)} className={SECONDARY}>
@@ -187,12 +194,13 @@ export function QueueCard({ onOpen }: { onOpen: () => void }) {
 /** The whole queue: what is done, what is left, how long it takes, and a box for more. */
 export function QueuePage({ onOpenVideo }: { onOpenVideo: (url: string) => void }) {
   const { user, videoInfos } = useLineState();
+  const free = Math.max(1, useKeys().length);
   const [undo, setUndo] = useState<{ said: string; run: () => void } | null>(null);
   const parts = queueParts(videoInfos);
   const all = parts.flatMap((p) => p.videos);
   const left = leftIn(all);
   const stuck = all.filter((v) => v.problem).length;
-  const days = Math.ceil(left.seconds / (FREE_HOURS * 3600));
+  const days = Math.ceil(left.seconds / (free * FREE_HOURS * 3600));
 
   const remove = (videos: VideoInfo[], what: string) => {
     takeOut(videos.map((v) => v.url));
@@ -213,7 +221,7 @@ export function QueuePage({ onOpenVideo }: { onOpenVideo: (url: string) => void 
             {left.seconds > 0 && (
               <p className="mt-1 text-sm text-[var(--ink-muted)]">
                 {left.unsure ? 'At least ' : ''}
-                {duration(left.seconds)} of video. Free Gemini reads about {FREE_HOURS} hours a day, so {days < 2 ? 'this fits into one day' : `this takes about ${days} days`}.
+                {duration(left.seconds)} of video. {free > 1 ? `With ${free} free keys Gemini` : 'Free Gemini'} reads about {free * FREE_HOURS} hours a day, so {days < 2 ? 'this fits into one day' : `this takes about ${days} days`}.
               </p>
             )}
           </div>

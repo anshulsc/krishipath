@@ -415,10 +415,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const exportProgress = useCallback(() => exportBackupJson(state), [state]);
   const importProgress = useCallback(
     (jsonText: string) => {
-      const next = importBackupJson(jsonText, state.settings.geminiApiKey);
+      const next = importBackupJson(jsonText);
       setState(next);
     },
-    [state.settings.geminiApiKey]
+    []
   );
 
   return (

@@ -10,6 +10,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { loadCurrentAffairs } from '../lib/data';
 import { fetchLiveCurrentAffairs, generateGroundedMcqs } from '../lib/gemini';
+import { useKeys } from '../lib/geminiKeys';
 import { RichMarkdown } from '../lib/renderRichText';
 import type { CurrentAffairsItem, QuestionItem } from '../types';
 import { QuestionCard } from './QuestionCard';
@@ -31,6 +32,7 @@ export function CurrentAffairsHub() {
     triggerAiVoice,
     setSettingsModalOpen,
   } = useApp();
+  const hasKey = useKeys().length > 0;
 
   const [archived, setArchived] = useState<CurrentAffairsItem[]>([]);
   const [selectedCat, setSelectedCat] = useState<string>('All');
@@ -55,7 +57,7 @@ export function CurrentAffairsHub() {
   );
 
   const handleFetchLive = async (cat: string) => {
-    if (!state.settings.geminiApiKey) {
+    if (!hasKey) {
       setSettingsModalOpen(true);
       return;
     }
@@ -63,7 +65,6 @@ export function CurrentAffairsHub() {
     setFetchError('');
     try {
       const fresh = await fetchLiveCurrentAffairs(
-        state.settings.geminiApiKey,
         state.settings.chatModel,
         cat,
         state.settings.tokenSaver
@@ -78,14 +79,13 @@ export function CurrentAffairsHub() {
   };
 
   const handleTurnIntoQuiz = async (item: CurrentAffairsItem) => {
-    if (!state.settings.geminiApiKey) {
+    if (!hasKey) {
       setSettingsModalOpen(true);
       return;
     }
     setMakingQuizId(item.id);
     try {
       const qs = await generateGroundedMcqs({
-        apiKey: state.settings.geminiApiKey,
         model: state.settings.chatModel,
         topicTitle: `Current Affairs: ${item.title}`,
         sourceText: `${item.title}\n${item.excerpt}\n${item.content}`,

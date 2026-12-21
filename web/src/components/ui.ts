@@ -11,4 +11,10 @@ export const ICON_BUTTON =
   'w-9 h-9 inline-flex items-center justify-center rounded-md text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer';
 
 export const day = (at: number) => new Date(at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+/** With the day when it is not today. */
+export const clockTime = (at: number) => `${new Date(at).toDateString() === new Date().toDateString() ? 'at' : 'tomorrow at'} ${time(at)}`;
+export const duration = (seconds: number) => {
+  const minutes = Math.ceil(seconds / 60);
+  return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ''}`;
+};
 export const time = (at: number) => new Date(at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });

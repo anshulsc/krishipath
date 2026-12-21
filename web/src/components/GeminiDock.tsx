@@ -5,6 +5,7 @@ import {
   Zap, type LucideIcon,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { AddKey } from './GeminiKeys';
 import { aboutStudent, askAgent, before, onScreen, systemPrompt, type ChatMessage } from '../lib/agent';
 import { SKILLS, skillOf, suggestionsFor, type Skill, type Suggestion } from '../lib/agentSkills';
 import { openTarget, runTool, toolDeclarations, type App, type Step, type Target } from '../lib/agentTools';
@@ -13,6 +14,7 @@ import { loadSearchIndex } from '../lib/data';
 import { canDictate, dictate as listen } from '../lib/dictation';
 import { GeminiLiveVoiceClient, type VoiceStatus } from '../lib/geminiLive';
 import { startLines, useLineState } from '../lib/lineStore';
+import { limitOf, useKeys } from '../lib/geminiKeys';
 import { aiErrorMessage } from '../lib/oneLinerAi';
 import type { UserSettings } from '../types';
 import { MessageView, plainText, speak, Working } from './ChatFeed';
@@ -77,7 +79,7 @@ export function GeminiDock() {
   const [stage, setStage] = useState('');
   const [away, setAway] = useState(false); // the end of the chat is out of sight
   const [peek, setPeek] = useState(''); // shown over the page while the chat is closed on a phone
-  const [keyDraft, setKeyDraft] = useState('');
+  const hasKey = useKeys().length > 0;
   const [dictating, setDictating] = useState(false);
 
   const [voice, setVoice] = useState<{ status: VoiceStatus; message: string }>({ status: 'idle', message: '' });
@@ -233,7 +235,7 @@ export function GeminiDock() {
   /** `instead`: the answer that is asked for again and goes away. */
   const send = async (question: string, more: { skill?: Skill; web?: boolean; quote?: string; instead?: string; aloud?: boolean } = {}) => {
     const asked = question.trim();
-    if (!asked || answering || !settings.geminiApiKey) return;
+    if (!asked || answering || !hasKey) return;
     setMarked('');
     if (inCall) {
       put(crypto.randomUUID(), 'user', () => ({ text: asked, quote: more.quote, voice: true }));
@@ -275,7 +277,7 @@ export function GeminiDock() {
       if (more.aloud) speak(answer.text, settings.tutorLang);
       if (moved) makeRoom(answer.text);
     } catch (e) {
-      put(id, 'assistant', (m) => (controller.signal.aborted ? { text: m.text || 'Stopped.' } : { text: aiErrorMessage(e), failed: true }));
+      put(id, 'assistant', (m) => (controller.signal.aborted ? { text: m.text || 'Stopped.' } : { text: aiErrorMessage(e), failed: true, limited: !!limitOf(e) }));
     } finally {
       setAnswering(null);
       setStage('');
@@ -301,7 +303,6 @@ export function GeminiDock() {
     ].join('\n\n');
     if (client.current !== live) return; // ended while getting ready
     await live.start({
-      apiKey: settings.geminiApiKey,
       liveModel: settings.liveVoiceModel,
       voiceName: settings.voiceName,
       systemInstruction: instructions,
@@ -357,7 +358,7 @@ export function GeminiDock() {
     const { kind, prompt = '', mode, selectedText, skill: skillId } = pendingAiAction;
     const skill = skillId ? skillOf(skillId) : undefined;
     setListOpen(false);
-    if (!settings.geminiApiKey || (kind === 'chat' && !prompt)) {
+    if (!hasKey || (kind === 'chat' && !prompt)) {
       setInput(prompt);
       setMarked(selectedText ?? '');
       field.current?.focus();
@@ -546,7 +547,7 @@ export function GeminiDock() {
             {turn.at(-1) === last && (
               <>
                 {answering && stage && last?.id === answering.id && <Working stage={stage} since={answering.since} />}
-                {!answering && !inCall && last?.role === 'assistant' && !last.failed && last.text.length > 200 && settings.geminiApiKey && (
+                {!answering && !inCall && last?.role === 'assistant' && !last.failed && last.text.length > 200 && hasKey && (
                   <div className="chat-in flex flex-wrap gap-2">
                     {FOLLOW_UPS.map((f) => (
                       <button key={f.title} type="button" onClick={() => pick(f)} className={CHIP}>
@@ -690,36 +691,13 @@ export function GeminiDock() {
                 </div>
               )}
 
-              {!settings.geminiApiKey ? (
-                <form
-                  className="chat-card p-4 space-y-3"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    updateSettings({ geminiApiKey: keyDraft.trim() });
-                    setKeyDraft('');
-                  }}
-                >
+              {!hasKey ? (
+                <div className="chat-card p-4 space-y-3">
                   <p className="text-sm flex gap-2">
                     <KeyRound className="w-4 h-4 mt-0.5 shrink-0" /> The assistant needs your free Google AI Studio key. It stays in this browser.
                   </p>
-                  <input
-                    type="password"
-                    value={keyDraft}
-                    onChange={(e) => setKeyDraft(e.target.value)}
-                    aria-label="Google AI Studio key"
-                    placeholder="Paste the key here"
-                    required
-                    className="w-full px-3 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-strong)] text-base"
-                  />
-                  <div className="flex items-center justify-between gap-2">
-                    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer" className="text-sm underline underline-offset-2">
-                      Get a free key
-                    </a>
-                    <button type="submit" className="min-h-10 px-4 rounded-lg bg-[#2E6A3E] text-white text-sm font-semibold cursor-pointer">
-                      Save key
-                    </button>
-                  </div>
-                </form>
+                  <AddKey />
+                </div>
               ) : (
                 <form
                   onSubmit={(e) => {

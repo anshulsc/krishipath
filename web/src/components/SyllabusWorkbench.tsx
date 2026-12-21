@@ -28,6 +28,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { loadChapter } from '../lib/data';
 import { generateGroundedMcqs } from '../lib/gemini';
+import { useKeys } from '../lib/geminiKeys';
 import { renderInline, RichMarkdown } from '../lib/renderRichText';
 import type { Block, ChapterData, LeafData, LeafStatus, QuestionItem } from '../types';
 import { BlockRenderer } from './BlockRenderer';
@@ -60,6 +61,7 @@ export function SyllabusWorkbench() {
     triggerAiChat,
     setSettingsModalOpen,
   } = useApp();
+  const hasKey = useKeys().length > 0;
 
   const [railBook, setRailBook] = useState<'prelims' | 'mains'>(selectedBook);
   const [railQuery, setRailQuery] = useState('');
@@ -270,7 +272,7 @@ export function SyllabusWorkbench() {
 
   const handleGenerateFreshMcqs = async () => {
     if (!chapter) return;
-    if (!settings.geminiApiKey) {
+    if (!hasKey) {
       setSettingsModalOpen(true);
       return;
     }
@@ -281,7 +283,6 @@ export function SyllabusWorkbench() {
         ? activeLeaf.blocks.map((b) => ('content' in b ? b.content : '')).join('\n')
         : chapter.revisionCard.map((r) => `${r.focus}: ${r.recall} (${r.caution})`).join('\n');
       const qs = await generateGroundedMcqs({
-        apiKey: settings.geminiApiKey,
         model: settings.chatModel,
         topicTitle: activeLeaf ? `${chapter.title} — ${activeLeaf.title}` : chapter.title,
         sourceText: srcText,

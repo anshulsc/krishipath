@@ -1,4 +1,5 @@
-import { GoogleGenAI, Type } from '@google/genai';
+import { Type } from '@google/genai';
+import { generate } from './geminiKeys';
 import { buildThinkingConfig } from './gemini';
 import { settleGroup, topicsOf, type VideoFolder } from './oneLiners';
 import { DEFAULT_CHAT_MODEL } from './storage';
@@ -45,7 +46,7 @@ export async function suggestFolders(videos: VideoFolder[], settings: UserSettin
     loose_videos: loose.map((v, i) => ({ number: i + 1, ...facts(v) })),
   };
   const model = settings.chatModel || DEFAULT_CHAT_MODEL;
-  const response = await new GoogleGenAI({ apiKey: settings.geminiApiKey }).models.generateContent({
+  const response = await generate({
     model,
     contents: JSON.stringify(material),
     config: {

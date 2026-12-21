@@ -18,6 +18,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { loadChapter, loadMocks } from '../lib/data';
 import { generateGroundedMcqs } from '../lib/gemini';
+import { useKeys } from '../lib/geminiKeys';
 import { renderInline, RichMarkdown } from '../lib/renderRichText';
 import type { MockAttemptRecord, MockTest, QuestionItem } from '../types';
 import { isOptionCorrect } from './QuestionCard';
@@ -54,6 +55,7 @@ export function MockArena() {
     triggerAiVoice,
     setSettingsModalOpen,
   } = useApp();
+  const hasKey = useKeys().length > 0;
 
   const [mocks, setMocks] = useState<MockTest[]>([]);
   const [loading, setLoading] = useState(true);
@@ -130,7 +132,7 @@ export function MockArena() {
   };
 
   const startUnitDrill = async (mode: 'book' | 'ai') => {
-    if (mode === 'ai' && !state.settings.geminiApiKey) {
+    if (mode === 'ai' && !hasKey) {
       setSettingsModalOpen(true);
       return;
     }
@@ -146,7 +148,6 @@ export function MockArena() {
           .map((l) => `${l.title}: ${l.blocks.map((b) => ('content' in b ? b.content : '')).join(' ')}`)
           .join('\n');
         qs = await generateGroundedMcqs({
-          apiKey: state.settings.geminiApiKey,
           model: state.settings.chatModel,
           topicTitle: ch.title,
           sourceText: src,

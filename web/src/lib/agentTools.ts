@@ -284,9 +284,8 @@ const TOOLS: Record<string, Tool> = {
       const url = str(a.url);
       if (url) {
         if (youtubeId(url)) throw new Slip('This is a YouTube video. Use make_one_liners for it.');
-        const { geminiApiKey, chatModel } = app.state.settings;
         const page = new URL(url);
-        const said = (await readOpen(page))?.slice(0, 12000) ?? (await readWebPage(geminiApiKey, chatModel, page.href, str(a.question)));
+        const said = (await readOpen(page))?.slice(0, 12000) ?? (await readWebPage(app.state.settings.chatModel, page.href, str(a.question)));
         return {
           result: { url: page.href, content: said },
           label: `Read ${page.hostname}`,
@@ -310,7 +309,6 @@ const TOOLS: Record<string, Tool> = {
     required: ['query'],
     doing: (a) => `Searching the web for ${str(a.query)}`,
     run: async (a, app) => {
-      const { geminiApiKey, chatModel } = app.state.settings;
       const query = need(a, 'query');
       const free = async (note: string) => {
         const { found, silent } = await searchOpen(query, 4);
@@ -322,7 +320,7 @@ const TOOLS: Record<string, Tool> = {
       };
       if (a.google !== true) return free('Use only what these texts say. If the answer is not in them, read_source a page, or search again with google true.');
       try {
-        const web = await runLiveWebSearch(geminiApiKey, chatModel, query, undefined, false);
+        const web = await runLiveWebSearch(app.state.settings.chatModel, query, undefined, false);
         return {
           result: { checked_on: web.verifiedDate, summary: web.text, sources: web.sources.slice(0, 5) },
           label: `Searched Google for ${query}`,

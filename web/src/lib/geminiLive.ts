@@ -1,4 +1,5 @@
-import { GoogleGenAI, Modality, type FunctionDeclaration } from '@google/genai';
+import { type GoogleGenAI, Modality, type FunctionDeclaration } from '@google/genai';
+import { withKey } from './geminiKeys';
 import { arrayBufferToBase64 } from './oneLinerAi';
 import { DEFAULT_LIVE_MODEL } from './storage';
 
@@ -48,7 +49,6 @@ export class GeminiLiveVoiceClient {
   private stopped = false;
 
   async start(params: {
-    apiKey: string;
     liveModel: string;
     voiceName: string;
     systemInstruction: string;
@@ -57,7 +57,7 @@ export class GeminiLiveVoiceClient {
     opening: string;
     callbacks: LiveVoiceCallbacks;
   }) {
-    const { apiKey, liveModel, voiceName, systemInstruction, tools, opening, callbacks } = params;
+    const { liveModel, voiceName, systemInstruction, tools, opening, callbacks } = params;
 
     callbacks.onStatusChange('connecting', 'Connecting');
 
@@ -80,21 +80,17 @@ export class GeminiLiveVoiceClient {
     if (this.stopped) return this.stop(); // ended while the browser was asking for the microphone
     this.setMuted(this.muted);
 
-    const ai = new GoogleGenAI({
-      apiKey,
-      httpOptions: { apiVersion: 'v1beta' },
-    });
-
     let currentModelText = '';
     let currentUserText = '';
     const cancelled = new Set<string | undefined>();
 
-    let setupDone = () => {};
-    const ready = new Promise<void>((resolve) => (setupDone = resolve));
-
-    try {
-      const opened = ai.live.connect({
-        model: liveModel || DEFAULT_LIVE_MODEL,
+    const model = liveModel || DEFAULT_LIVE_MODEL;
+    const connect = (ai: GoogleGenAI, refused: (e: unknown) => void) => new Promise<void>((connected, failed) => {
+      let talking = false;
+      let setupDone = () => {};
+      const ready = new Promise<void>((resolve) => (setupDone = resolve));
+      ai.live.connect({
+        model,
         config: {
           responseModalities: [Modality.AUDIO],
           speechConfig: {
@@ -137,7 +133,10 @@ export class GeminiLiveVoiceClient {
               };
             };
 
-            if (msg.setupComplete) setupDone();
+            if (msg.setupComplete) {
+              talking = true;
+              setupDone();
+            }
             for (const id of msg.toolCallCancellation?.ids ?? []) cancelled.add(id);
 
             const sc = msg.serverContent;
@@ -188,22 +187,28 @@ export class GeminiLiveVoiceClient {
           // A lost connection comes here as well, so there is no need for onerror.
           onclose: (ev: CloseEvent) => {
             if (this.stopped) return;
-            this.stop();
             // Google gives its reason here, for example a wrong key, an unknown model or a used-up limit.
             const why = ev.reason
               ? `Google says: ${ev.reason}`
               : ev.code === 1006
                 ? 'The connection was lost. Check the internet, then call again.'
                 : `Google gave no reason (code ${ev.code}). Call again, or choose another voice model in Settings.`;
-            callbacks.onStatusChange('error', `The voice call was cut off. ${why}`);
+            const cut = new Error(`The voice call was cut off. ${why}`);
+            if (!talking) return failed(cut); // another key may work
+            refused(cut);
+            this.stop();
+            callbacks.onStatusChange('error', cut.message);
           },
         },
       }).then((session) => {
         this.session = session;
         if (this.stopped) session.close(); // ended while connecting
         return ready; // Google wants nothing sent before this
-      });
-      await within(20, opened, 'Google did not answer the call. Check the internet, or choose another voice model in Settings.');
+      }).then(connected, failed);
+    });
+    try {
+      const silent = 'Google did not answer the call. Check the internet, or choose another voice model in Settings.';
+      await withKey(model, 'voice', (ai, refused) => within(20, connect(ai, refused), silent));
       if (this.stopped) return;
 
       await this.startMicCapture(callbacks);

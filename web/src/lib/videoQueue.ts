@@ -4,6 +4,7 @@
  */
 import { playlistId, playlistVideos, videoFacts, videoLengths, videoUrl, youtubeId } from './oneLinerAi';
 import { lineState, saveVideos, setLineState, type QueueState } from './lineStore';
+import { nextReset } from './geminiKeys';
 import { runJob } from './lineJobs';
 import { settleGroup, type VideoInfo } from './oneLiners';
 import type { UserSettings } from '../types';
@@ -176,14 +177,6 @@ export function runHere() {
 
 // ---- Working ----
 
-/** Google's free daily limits start again at midnight in California. */
-function nextReset(now = Date.now()): number {
-  const there = new Date(new Date(now).toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
-  const midnight = new Date(there).setHours(24, 2, 0, 0); // two minutes later, to be safe
-  // Up to a minute more, so that two devices do not start in the same second.
-  return now + midnight - there.getTime() + Math.random() * 60_000;
-}
-
 let looking = false;
 /** Finds title, channel and length of waiting videos that have none yet, a few at a time. */
 export async function lookUp() {
@@ -231,9 +224,10 @@ export async function workOn(url: string, settings: UserSettings) {
     }
   );
   clearInterval(heartbeat);
+  // Up to a minute after the limit is back, so that two devices do not start in the same second.
   const later: Partial<QueueState> =
     failure?.kind === 'day-limit'
-      ? { resumeAt: nextReset(), why: "Today's free Gemini limit is used up." }
+      ? { resumeAt: nextReset() + Math.random() * 60_000, why: "Today's free Gemini limit is used up." }
       : failure?.kind === 'minute-limit'
         ? { resumeAt: Date.now() + 3_600_000, why: "Gemini's free limit is used up for now." }
         : failure?.kind === 'busy'

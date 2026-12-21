@@ -1,5 +1,6 @@
-import { GoogleGenAI, MediaResolution, Type, type Part } from '@google/genai';
+import { MediaResolution, Type, type Part } from '@google/genai';
 import { buildThinkingConfig } from './gemini';
+import { generate, limitOf, type Limit } from './geminiKeys';
 import { loadChapter } from './data';
 import { topicsOf, type Folder, type OneLiner } from './oneLiners';
 import { DEFAULT_CHAT_MODEL } from './storage';
@@ -57,7 +58,7 @@ export async function makeLines(
   const folders = place.folder ? allFolders.filter((f) => f.id === place.folder) : allFolders;
   const ownWords = ['text', 'voice', 'line'].includes(material.kind);
   const topicsIn = (id: string) => topicsOf(existing.filter((l) => l.folder === id && l.topic)).map((t) => t.title);
-  const response = await new GoogleGenAI({ apiKey: settings.geminiApiKey }).models.generateContent({
+  const response = await generate({
     model,
     contents: [{ role: 'user', parts: [...material.parts, { text: 'Make the one-liners from this material.' }] }],
     config: {
@@ -167,14 +168,14 @@ class PieceError extends Error {
   }
 }
 
-export type Failure = 'key' | 'day-limit' | 'minute-limit' | 'busy' | 'too-much' | 'refused' | 'other';
+export type Failure = Limit | 'busy' | 'too-much' | 'refused' | 'other';
 
 /** What went wrong, sorted by what helps: waiting, a smaller piece, skipping, or only the reader. */
 export function failureOf(e: unknown): Failure {
   if (e instanceof PieceError) return e.failure;
+  const limit = limitOf(e);
+  if (limit) return limit;
   const status = (e as { status?: number }).status;
-  if (status === 401 || /API[_ ]key/i.test(String(e))) return 'key';
-  if (status === 429) return /per ?day|daily|quota_exceeded/i.test(String(e)) ? 'day-limit' : 'minute-limit';
   if ([408, 500, 502, 503, 504].includes(status ?? 0)) return 'busy';
   if (status === 400 && /token/i.test(String(e))) return 'too-much';
   // How Chrome, Firefox and Safari word a dropped connection.
