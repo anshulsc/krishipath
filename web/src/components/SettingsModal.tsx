@@ -170,7 +170,7 @@ export function SettingsModal() {
                   className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-mono-code text-[var(--ink-primary)]"
                 />
                 <div className="flex flex-wrap gap-1.5">
-                  {(['gemini-4-live', 'gemini-live-1', 'gemini-3.8-live'] as const).map((m) => (
+                  {(['gemini-4-live', 'gemini-live-1', 'gemini-3.8-live', 'gemini-3.1-flash-live-preview'] as const).map((m) => (
                     <button
                       key={m}
                       type="button"
