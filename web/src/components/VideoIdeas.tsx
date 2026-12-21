@@ -3,6 +3,7 @@ import { Loader2, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { aiErrorMessage, videoFacts, youtubeId } from '../lib/oneLinerAi';
 import { saveVideos, useLineState } from '../lib/lineStore';
+import { waitingIn } from '../lib/videoQueue';
 import { keepIdeas, keptIdeas, suggestFolders, type VideoIdea } from '../lib/videoIdeas';
 import type { VideoFolder } from '../lib/oneLiners';
 import { PRIMARY, SECONDARY } from './ui';
@@ -19,7 +20,8 @@ export const Thumbnail = ({ url, stacked, className = 'w-20 h-11' }: { url: stri
 /** Which videos Gemini would put together. It is asked once by itself for every new video, else on request. */
 export function useVideoIdeas() {
   const { settings } = useApp().state;
-  const { videos, videoInfos, user, working } = useLineState();
+  const { videos, videoInfos, user } = useLineState();
+  const busy = waitingIn(videoInfos).length > 0; // ask once for all of them, at the end
   const [kept, setKept] = useState(keptIdeas);
   const [asking, setAsking] = useState(false);
   const [answer, setAnswer] = useState('');
@@ -36,7 +38,7 @@ export function useVideoIdeas() {
     setAnswer('');
     try {
       // Videos added before channels were stored.
-      const found = await Promise.all(loose.filter((v) => !v.channel).map(async (v) => ({ url: v.url, channel: (await videoFacts(youtubeId(v.url)!)).channel, playlist: v.playlist })));
+      const found = await Promise.all(loose.filter((v) => !v.channel).map(async (v) => ({ url: v.url, channel: (await videoFacts(youtubeId(v.url)!)).channel })));
       const news = found.filter((f) => f.channel);
       if (news.length) saveVideos(news);
       const ideas = await suggestFolders(videos.map((v): VideoFolder => ({ ...v, ...news.find((n) => n.url === v.url) })), settings);
@@ -51,10 +53,10 @@ export function useVideoIdeas() {
 
   const unseen = loose.map((v) => v.url).filter((url) => !kept.seen.includes(url)).join();
   useEffect(() => {
-    if (!possible || working || asking || !unseen || tried.current === unseen) return;
+    if (!possible || busy || asking || !unseen || tried.current === unseen) return;
     tried.current = unseen;
     ask(false);
-  }, [possible, working, asking, unseen]);
+  }, [possible, busy, asking, unseen]);
 
   const ideas = kept.ideas
     .map((idea) => ({ ...idea, videos: loose.filter((v) => idea.urls.includes(v.url)), exists: videos.some((v) => v.group === idea.folder) }))

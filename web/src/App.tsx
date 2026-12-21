@@ -10,6 +10,7 @@ import { MockArena } from './components/MockArena';
 import { SettingsModal } from './components/SettingsModal';
 import { SyllabusWorkbench } from './components/SyllabusWorkbench';
 import { TopNav } from './components/TopNav';
+import { QueueRunner } from './components/VideoQueue';
 import { VaultsExplorer } from './components/VaultsExplorer';
 
 const OneLiners = lazy(() => import('./components/OneLiners'));
@@ -44,6 +45,7 @@ function AppShell() {
         )}
       </div>
       <AskSelection />
+      <QueueRunner />
       <GeminiDock />
       <CommandPalette />
       <SettingsModal />

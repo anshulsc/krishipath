@@ -12,15 +12,32 @@ export const loadCloud = () => import('./cloud');
 type Cloud = Awaited<ReturnType<typeof loadCloud>>;
 type StoredLine = import('./cloud').StoredLine;
 
-/** What is open: a folder, a topic inside it, a video, a folder of videos, or the history. Null is the main page. `named`: just started, may be empty. */
-export type Open = { folder: string; topic?: string; named?: boolean } | { video: string } | { group: string } | { history: true } | null;
+/** What is open: a folder, a topic inside it, a video, a folder of videos, the history, or the video queue. Null is the main page. `named`: just started, may be empty. */
+export type Open = { folder: string; topic?: string; named?: boolean } | { video: string } | { group: string } | { history: true } | { queue: true } | null;
 
-/** Long work the assistant asks the page to do: a YouTube video, or a lesson of the book. */
-export type LineRequest = ({ videoId: string; playlistId?: string } | { leafId: string }) & {
+/** Long work the assistant asks the page to do: lines from a lesson of the book. */
+export type LineRequest = {
+  leafId: string;
   folder: string | null;
   topic?: string;
   onDone: (report: string) => void;
 };
+
+export interface QueueState {
+  /** The video this tab is working on, and what is happening to it. */
+  url: string;
+  says: string;
+  paused: boolean;
+  /** Asked for by name: runs even when the rest is stopped or waits. */
+  wanted: string;
+  /** When to go on after a limit or a lost connection, and the reason. */
+  resumeAt: number;
+  why: string;
+  /** A video just asked for: its folder opens with the first lines, unless the reader has left `from`. */
+  follow: { url: string; from: Open } | null;
+  /** What came of the last video. */
+  report: { url: string; text: string; problem?: string } | null;
+}
 
 interface LineState {
   starters: OneLiner[];
@@ -42,6 +59,7 @@ interface LineState {
   working: string;
   justAdded: ReadonlySet<string>;
   request: LineRequest | null;
+  queue: QueueState;
 }
 
 let state: LineState = {
@@ -59,6 +77,7 @@ let state: LineState = {
   working: '',
   justAdded: new Set(),
   request: null,
+  queue: { url: '', says: '', paused: false, wanted: '', resumeAt: 0, why: '', follow: null, report: null },
 };
 const listeners = new Set<() => void>();
 
@@ -93,12 +112,16 @@ export function startLines() {
       c.watchUser((user) => {
         unwatch.forEach((stop) => stop());
         unwatch = [];
+        unsent.clear();
         setLineState({ user, saved: [], savedLoaded: false, videoInfos: null });
         if (!user) return;
         const refused = (e: unknown) => setLineState({ error: c.cloudErrorMessage(e) });
         unwatch = [
           c.watchLines(user.uid, (saved) => setLineState({ saved, savedLoaded: true }), refused),
-          c.watchVideos(user.uid, (videoInfos) => setLineState({ videoInfos }), refused),
+          c.watchVideos(user.uid, (videoInfos) => {
+            setLineState({ videoInfos: [...unsent].reduce(withPatches, videoInfos) });
+            adoptOldProgress();
+          }, refused),
         ];
       });
     })
@@ -108,7 +131,7 @@ export function startLines() {
 /** The list once it is complete, or as far as it is known after `ms`. */
 export function linesReady(ms: number): Promise<LineState> {
   startLines();
-  const ready = () => state.starters.length > 0 && (state.user === null || state.savedLoaded);
+  const ready = () => state.starters.length > 0 && (state.user === null || (state.savedLoaded && !!state.videoInfos));
   return new Promise((resolve) => {
     if (ready()) return resolve(state);
     const done = () => {
@@ -152,8 +175,28 @@ export async function saveLines(changed: OneLiner[], by?: Past['by']): Promise<s
   return write((c, uid) => c.saveLines(uid, next.map(changesIn)));
 }
 
-/** Saves what is known of videos, such as the folder they are in. */
-export const saveVideos = (infos: VideoInfo[]) => write((c, uid) => c.saveVideos(uid, infos));
+/** Changes to videos that are not stored yet. The cloud's list lags behind them, so they are put on top of it. */
+const unsent = new Set<VideoInfo[]>();
+function withPatches(infos: VideoInfo[], patches: VideoInfo[]): VideoInfo[] {
+  const byUrl = new Map(infos.map((v) => [v.url, v]));
+  for (const patch of patches) byUrl.set(patch.url, { ...byUrl.get(patch.url), ...patch });
+  return [...byUrl.values()];
+}
+/** Changes what is known of videos: only the given fields; one given as undefined is taken away. The state has it at once. */
+export function saveVideos(patches: VideoInfo[]) {
+  unsent.add(patches);
+  if (state.videoInfos) setLineState({ videoInfos: withPatches(state.videoInfos, patches) });
+  return write((c, uid) => c.saveVideos(uid, patches)).finally(() => unsent.delete(patches));
+}
+
+/** How far videos had come was kept on the device until December 2026. */
+function adoptOldProgress() {
+  const KEY = 'krishipath_video_progress_v1';
+  const old: Record<string, { next: number; length: number; done: boolean; folder: string | null }> = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+  localStorage.removeItem(KEY);
+  const unknown = Object.entries(old).filter(([url]) => state.videoInfos!.find((v) => v.url === url)?.next === undefined);
+  if (unknown.length) saveVideos(unknown.map(([url, p]) => ({ url, next: p.next, length: p.length, ...(p.done && { done: Date.now() }), ...(p.folder && { folder: p.folder }) })));
+}
 
 /** Deleted lines leave the list but stay in the history. */
 export const removeLines = (gone: OneLiner[]) => {

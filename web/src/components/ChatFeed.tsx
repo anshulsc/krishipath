@@ -11,6 +11,7 @@ import { speechLanguage } from '../lib/dictation';
 import { RichMarkdown } from '../lib/renderRichText';
 import type { UserSettings } from '../types';
 import { LeafMark } from './LeafMark';
+import { WebHits } from './WebHits';
 import { SMALL } from './ui';
 
 const ACTION =
@@ -255,6 +256,7 @@ export function MessageView(props: {
     <div className="group min-w-0 text-[var(--ink-primary)]">
       {!!m.steps?.length && <Steps steps={m.steps} working={working} />}
       {m.failed ? (
+        <>
         <div role="alert" className="chat-in flex gap-3 text-sm rounded-xl px-3 py-3 bg-[var(--trap-bg)] text-[var(--trap-ink)]">
           <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
           <div className="min-w-0 break-words">
@@ -266,6 +268,13 @@ export function MessageView(props: {
             )}
           </div>
         </div>
+        {last && question && (
+          <section aria-label="Found without AI" className="chat-in mt-4 -mx-4">
+            <h3 className="px-4 text-sm font-semibold">Found without AI</h3>
+            <WebHits query={question.slice(0, 150)} limit={3} />
+          </section>
+        )}
+        </>
       ) : (
         text && (
           <div className="chat-prose font-editorial text-base leading-[1.65]">

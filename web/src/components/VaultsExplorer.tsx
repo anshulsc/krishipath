@@ -18,9 +18,10 @@ import { loadVaults } from '../lib/data';
 import { renderInline } from '../lib/renderRichText';
 import type { VaultsData } from '../types';
 import { FormulaCalculators } from './FormulaCalculators';
+import { IcarMap } from './IcarMap';
 import { QuestionCard } from './QuestionCard';
 
-type VaultTab = 'formulas' | 'atlas' | 'glossary' | 'institutions' | 'pyq';
+type VaultTab = 'formulas' | 'atlas' | 'glossary' | 'institutions' | 'pyq' | 'icar';
 
 export function VaultsExplorer() {
   const { state, navigateToLeaf, recordPracticeAnswer, triggerAiChat } = useApp();
@@ -91,6 +92,7 @@ export function VaultsExplorer() {
             { id: 'glossary', label: `Glossary & Abbr (${vaults.glossary.length + vaults.abbreviations.length})`, icon: <Languages className="w-4 h-4" /> },
             { id: 'institutions', label: 'Institutes, Varieties & Schemes', icon: <Landmark className="w-4 h-4" /> },
             { id: 'pyq', label: `2016 Official PYQ Bank (${vaults.pyqBank.length})`, icon: <FileSpreadsheet className="w-4 h-4" /> },
+            { id: 'icar', label: 'ICAR Website', icon: <Globe className="w-4 h-4" /> },
           ] as const
         ).map((t) => (
           <button
@@ -108,6 +110,8 @@ export function VaultsExplorer() {
           </button>
         ))}
       </div>
+
+      {tab === 'icar' && <IcarMap query={query} />}
 
       {/* ==================== TAB 1: FORMULAS & CALCULATORS ==================== */}
       {tab === 'formulas' && (

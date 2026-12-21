@@ -5,7 +5,7 @@ on:
     branches: ["main"]
   workflow_dispatch:
   schedule:
-    - cron: "30 0 * * *" # 6:00 am in India: refresh the ICAR news in the One-Liners tab
+    - cron: "30 0 * * *" # 6:00 am in India: refresh the ICAR news and the map of its website
 
 permissions:
   contents: read
@@ -33,6 +33,11 @@ jobs:
       # If icar.org.in cannot be read, the site ships the last committed copy with its own "checked" date.
       - name: Fetch ICAR research news
         run: python3 web/compiler/fetch_icar.py
+        continue-on-error: true
+        timeout-minutes: 5
+
+      - name: Map the ICAR website
+        run: python3 web/compiler/fetch_icar_site.py
         continue-on-error: true
         timeout-minutes: 5
 

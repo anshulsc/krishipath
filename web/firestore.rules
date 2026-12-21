@@ -28,13 +28,19 @@ service cloud.firestore {
       allow create, update: if owner() && line.size() <= 60 && validLine(request.resource.data);
     }
 
-    // What is known of a YouTube video, under its 11-letter id: its channel, playlist and the reader's folder.
+    // What is known of a YouTube video, under its 11-letter id: channel, playlist, the reader's folder, and its place in the queue.
     match /users/{uid}/videos/{video} {
       function text(d, field, longest) {
         return !(field in d) || (d[field] is string && d[field].size() > 0 && d[field].size() <= longest);
       }
+      function whole(d, field) {
+        return !(field in d) || d[field] is int;
+      }
       function validVideo(d) {
-        return d.keys().hasOnly(['group', 'channel', 'playlist']) && text(d, 'group', 60) && text(d, 'channel', 100) && text(d, 'playlist', 200);
+        return d.keys().hasOnly(['group', 'channel', 'playlist', 'title', 'length', 'next', 'done', 'queued', 'list', 'folder', 'problem', 'by', 'busy'])
+          && text(d, 'group', 60) && text(d, 'channel', 100) && text(d, 'playlist', 200) && text(d, 'title', 200)
+          && text(d, 'list', 100) && text(d, 'folder', 30) && text(d, 'problem', 400) && text(d, 'by', 40)
+          && whole(d, 'length') && whole(d, 'next') && whole(d, 'done') && whole(d, 'queued') && whole(d, 'busy');
       }
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid && video.size() == 11 && validVideo(request.resource.data);

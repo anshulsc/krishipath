@@ -47,12 +47,13 @@ export const SKILLS: Skill[] = [
   {
     id: 'video',
     title: 'YouTube to one-liners',
-    hint: 'Any length, done in parts, own folder',
+    hint: 'One video, many links or a playlist',
     ask: 'Make one-liners from this YouTube video: ',
-    when: 'the student gives a YouTube link',
-    guide: `1. make_one_liners with the link. Give a folder only if the student named one; else every line finds its own.
-2. Say that it runs in parts on the One-Liners page, that the tab must stay open, and that a message comes here when it is done.
-3. Do not try to watch or describe the video yourself.`,
+    when: 'the student gives YouTube links or a playlist, or asks how far the queue is',
+    guide: `1. make_one_liners with all links in one call. Give a folder only if the student named one; else every line finds its own.
+2. One video: say that it runs in parts, that the site must stay open, and that a message comes here when it is done. A playlist or several links: say how many videos were added, that they are done one by one, and that the queue goes on by itself when the free limit is back.
+3. For how far it is, use video_queue from list_one_liners: done and left for each playlist.
+4. Do not try to watch or describe a video yourself.`,
   },
   {
     id: 'explain-lesson',
@@ -104,7 +105,7 @@ export const SKILLS: Skill[] = [
     hint: 'Checked on the web, with sources',
     ask: "Give me the latest current affairs for the exam: agriculture, ICAR and national. Then offer to save them as one-liners.",
     when: 'the student wants news, a briefing, or updated facts',
-    guide: `1. search_web for agriculture and ICAR news, then once for national and international news. Use the current month and year. search_site with where "icar_news" for ICAR.
+    guide: `1. search_web with google true for agriculture and ICAR news, then once for national and international news. Use the current month and year. search_site with where "icar_news" for ICAR.
 2. Tell five to eight facts that an exam can ask, each with its date or number. Leave out opinions and politics.
 3. Compare with the student's one-liners on the same subject (search_site). Point out lines that are now out of date.
 4. Offer to save them. If the student agrees: add_one_liners in Current Affairs or Scientific Research (ICAR), source "web", with the url.`,

@@ -167,13 +167,14 @@ class PieceError extends Error {
   }
 }
 
-export type Failure = 'day-limit' | 'minute-limit' | 'busy' | 'too-much' | 'refused' | 'other';
+export type Failure = 'key' | 'day-limit' | 'minute-limit' | 'busy' | 'too-much' | 'refused' | 'other';
 
 /** What went wrong, sorted by what helps: waiting, a smaller piece, skipping, or only the reader. */
 export function failureOf(e: unknown): Failure {
   if (e instanceof PieceError) return e.failure;
   const status = (e as { status?: number }).status;
-  if (status === 429) return /per ?day/i.test(String(e)) ? 'day-limit' : 'minute-limit';
+  if (status === 401 || /API[_ ]key/i.test(String(e))) return 'key';
+  if (status === 429) return /per ?day|daily|quota_exceeded/i.test(String(e)) ? 'day-limit' : 'minute-limit';
   if ([408, 500, 502, 503, 504].includes(status ?? 0)) return 'busy';
   if (status === 400 && /token/i.test(String(e))) return 'too-much';
   // How Chrome, Firefox and Safari word a dropped connection.
@@ -191,9 +192,9 @@ function plainMessage(e: unknown): string {
 export function aiErrorMessage(e: unknown): string {
   const status = (e as { status?: number }).status;
   const failure = failureOf(e);
-  if (failure === 'day-limit') return "Today's free Gemini limit is used up. Carry on tomorrow; nothing made so far is lost.";
+  if (failure === 'day-limit') return "Today's free Gemini limit is used up. Nothing made so far is lost.";
   if (failure === 'minute-limit') return "Gemini's free limit is used up for now. Try again in a few minutes.";
-  if (status === 401 || /API[_ ]key/i.test(String(e))) return 'The Gemini key is not working. Check it in Settings.';
+  if (failure === 'key') return 'The Gemini key is not working. Check it in Settings.';
   if (status === 403) return 'Gemini cannot open this. If it is a video, it must be public.';
   if (failure === 'busy') {
     return status ? 'Gemini is busy right now. Try again in a few minutes.' : 'The internet connection dropped. Try again when it is back.';
@@ -230,40 +231,25 @@ export const clock = (seconds: number) => {
   return `${h ? `${h}:${String(m).padStart(2, '0')}` : m}:${String(s).padStart(2, '0')}`;
 };
 
-/** How far a video has been worked through, kept on this device so that it can be carried on days later. */
-export interface VideoProgress {
-  next: number;
-  /** Length in seconds, 0 when unknown. */
-  length: number;
-  done: boolean;
-  /** The folder it was pasted into, or null when each line finds its own. */
-  folder: string | null;
-}
-
-const PROGRESS_KEY = 'krishipath_video_progress_v1';
-const allProgress = (): Record<string, VideoProgress> => JSON.parse(localStorage.getItem(PROGRESS_KEY) ?? '{}');
-export const videoProgress = (url: string): VideoProgress | undefined => allProgress()[url];
-export function keepVideoProgress(url: string, progress: VideoProgress | undefined) {
-  localStorage.setItem(PROGRESS_KEY, JSON.stringify({ ...allProgress(), [url]: progress }));
-}
-
 async function youtubeSays(page: string): Promise<{ title?: string; author_name?: string }> {
   const response = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(page)}`).catch(() => null);
   return response?.ok ? response.json() : {};
 }
 
 /** Title, channel and playlist, as far as YouTube tells them. It tells nothing when the video may not be embedded. */
-export async function videoFacts(id: string, playlist?: string) {
-  const [video, list] = await Promise.all([youtubeSays(videoUrl(id)), playlist ? youtubeSays(`https://www.youtube.com/playlist?list=${playlist}`) : undefined]);
+export async function videoFacts(id?: string, playlist?: string) {
+  const [video, list] = await Promise.all([id ? youtubeSays(videoUrl(id)) : undefined, playlist ? youtubeSays(`https://www.youtube.com/playlist?list=${playlist}`) : undefined]);
   return {
-    title: video.title?.trim().slice(0, 200) || 'YouTube video',
-    channel: video.author_name?.trim().slice(0, 100) || undefined,
+    title: video?.title?.trim().slice(0, 200) || 'YouTube video',
+    channel: video?.author_name?.trim().slice(0, 100) || undefined,
     playlist: list?.title?.trim().slice(0, 200) || undefined,
   };
 }
 
 interface YtPlayer {
+  cueVideoById(id: string): void;
   getDuration(): number;
+  getPlaylist(): string[] | null;
   destroy(): void;
 }
 interface YtWindow {
@@ -271,50 +257,82 @@ interface YtWindow {
   onYouTubeIframeAPIReady?: () => void;
 }
 
+const NO_YOUTUBE = 'YouTube cannot be reached. Check the internet connection, or a blocker in the browser.';
 let ytApi: Promise<void> | undefined;
 function loadYtApi(): Promise<void> {
   ytApi ??= new Promise((resolve, reject) => {
     (window as unknown as YtWindow).onYouTubeIframeAPIReady = resolve;
     const script = document.createElement('script');
     script.src = 'https://www.youtube.com/iframe_api';
-    setTimeout(() => reject(new Error('YouTube player too slow')), 12000);
+    setTimeout(() => reject(new Error(NO_YOUTUBE)), 12000);
     script.onerror = () => {
       ytApi = undefined;
-      reject(new Error('YouTube player blocked'));
+      reject(new Error(NO_YOUTUBE));
     };
     document.head.append(script);
   });
   return ytApi;
 }
 
-/** Length in whole seconds from YouTube's own player, or 0 when YouTube will not say or is blocked. */
-export async function videoLength(id: string): Promise<number> {
-  try {
-    await loadYtApi();
-  } catch {
-    return 0;
-  }
+const CUED = 5; // the player's word for a video that is loaded but not playing
+const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** YouTube's own player, out of sight, for what only it tells. `news` says what became of the video it was given last. */
+async function withPlayer<T>(options: object, use: (player: YtPlayer, news: { last: '' | 'loaded' | 'refused' }) => Promise<T>): Promise<T> {
+  await loadYtApi();
   const holder = document.createElement('div');
   holder.style.cssText = 'position:fixed;left:-9999px;width:200px;height:200px';
   const target = holder.appendChild(document.createElement('div'));
   document.body.append(holder);
+  const news: { last: '' | 'loaded' | 'refused' } = { last: '' };
   let player: YtPlayer | undefined;
   try {
-    return await new Promise<number>((resolve) => {
-      setTimeout(() => resolve(0), 12000);
+    await new Promise<void>((resolve, reject) => {
+      setTimeout(() => reject(new Error(NO_YOUTUBE)), 12000);
       player = new (window as unknown as Required<YtWindow>).YT.Player(target, {
-        videoId: id,
+        ...options,
         events: {
-          onReady: (e: { target: YtPlayer }) => resolve(Math.floor(e.target.getDuration())),
-          onError: () => resolve(0),
+          onReady: () => resolve(),
+          onStateChange: (e: { data: number }) => e.data === CUED && (news.last = 'loaded'),
+          onError: () => (news.last = 'refused'),
         },
       });
     });
+    return await use(player!, news);
   } finally {
     player?.destroy();
     holder.remove();
   }
 }
+
+/** Lengths in whole seconds, 0 for one that YouTube does not tell, or for all when YouTube is blocked. */
+export const videoLengths = (ids: string[]): Promise<number[]> =>
+  withPlayer({ videoId: ids[0] }, async (player, news) => {
+    const lengths: number[] = [];
+    for (const id of ids) {
+      Object.assign(news, { last: '' });
+      player.cueVideoById(id);
+      let length = 0;
+      // A live stream has no length; a slow line needs a moment. About 5 s are enough.
+      for (let tries = 0; tries < 100 && news.last !== 'refused' && !length; tries++) {
+        await pause(50);
+        if (news.last === 'loaded') length = Math.floor(player.getDuration());
+      }
+      lengths.push(length);
+    }
+    return lengths;
+  }).catch(() => ids.map(() => 0));
+
+/** The videos of a public or unlisted playlist in its order, at most 200. */
+export const playlistVideos = (list: string): Promise<string[]> =>
+  withPlayer({ playerVars: { listType: 'playlist', list } }, async (player) => {
+    for (let tries = 0; tries < 50; tries++) {
+      const ids = player.getPlaylist();
+      if (ids?.length) return [...new Set(ids)];
+      await pause(100);
+    }
+    throw new Error('YouTube does not show this playlist. It must be public or unlisted.');
+  });
 
 // ---- Voice ----
 

@@ -320,7 +320,7 @@ export interface CurrentAffairsItem {
 
 export interface SearchDoc {
   id: string;
-  kind: 'leaf' | 'glossary' | 'abbreviation' | 'formula' | 'sciname' | 'institution' | 'scheme' | 'figure' | 'pyq' | 'current_affairs';
+  kind: 'leaf' | 'glossary' | 'abbreviation' | 'formula' | 'sciname' | 'institution' | 'scheme' | 'figure' | 'pyq' | 'current_affairs' | 'icar';
   title: string;
   hindi?: string;
   bookId?: string;

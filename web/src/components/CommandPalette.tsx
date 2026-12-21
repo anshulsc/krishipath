@@ -11,6 +11,8 @@ import {
 import { useApp } from '../context/AppContext';
 import { searchCorpus } from '../lib/search';
 import type { SearchDoc } from '../types';
+import { WebHits } from './WebHits';
+import { SMALL } from './ui';
 
 const KIND_LABELS: Record<SearchDoc['kind'], string> = {
   leaf: 'Lesson',
@@ -23,6 +25,7 @@ const KIND_LABELS: Record<SearchDoc['kind'], string> = {
   figure: 'Diagram',
   pyq: 'Past Question',
   current_affairs: 'Current Affairs',
+  icar: 'ICAR website',
 };
 
 const FILTER_LABELS = {
@@ -33,6 +36,7 @@ const FILTER_LABELS = {
   figure: 'Diagrams',
   pyq: 'Past Questions',
   current_affairs: 'Current Affairs',
+  web: 'ICAR website and Wikipedia',
 } as const;
 
 export function CommandPalette() {
@@ -46,7 +50,7 @@ export function CommandPalette() {
   } = useApp();
 
   const [query, setQuery] = useState('');
-  const [kindFilter, setKindFilter] = useState<'all' | SearchDoc['kind']>('all');
+  const [kindFilter, setKindFilter] = useState<keyof typeof FILTER_LABELS>('all');
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -59,9 +63,9 @@ export function CommandPalette() {
   }, [cmdPaletteOpen]);
 
   const hits = useMemo(() => {
-    if (!query.trim()) return [];
+    if (!query.trim() || kindFilter === 'web') return [];
     return searchCorpus(searchIndex, query, {
-      limit: 16,
+      limit: kindFilter === 'all' ? 8 : 16,
       kinds: kindFilter === 'all' ? undefined : [kindFilter],
     });
   }, [searchIndex, query, kindFilter]);
@@ -96,7 +100,8 @@ export function CommandPalette() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search chapters, lessons, glossary terms, formulas, diagrams, or past questions…"
+            placeholder="Search the book, ICAR's website and Wikipedia"
+            aria-label="Search"
             className="w-full bg-transparent text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] text-sm sm:text-base outline-none"
           />
           <button
@@ -110,7 +115,7 @@ export function CommandPalette() {
 
         {/* Kind Filter Chips */}
         <div className="flex items-center gap-1.5 px-4 py-2 bg-[var(--bg-subtle)]/50 border-b border-[var(--border-subtle)] overflow-x-auto">
-          {(['all', 'leaf', 'glossary', 'formula', 'figure', 'pyq', 'current_affairs'] as const).map(
+          {(['all', 'leaf', 'glossary', 'formula', 'figure', 'pyq', 'current_affairs', 'web'] as const).map(
             (k) => (
               <button
                 key={k}
@@ -138,10 +143,10 @@ export function CommandPalette() {
                   setCmdPaletteOpen(false);
                   triggerAiChat(query, { mode: 'hybrid' });
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#3A4A9C] text-white text-xs font-semibold hover:opacity-90 cursor-pointer"
+                className={`${SMALL} !rounded-full`}
               >
                 <MessageSquare className="w-3.5 h-3.5" />
-                Ask Study Assistant (Book + Web): “{query.slice(0, 36)}”
+                Ask the Study Assistant
               </button>
               <button
                 type="button"
@@ -149,10 +154,10 @@ export function CommandPalette() {
                   setCmdPaletteOpen(false);
                   triggerAiChat(query, { mode: 'web' });
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--ink-primary)] text-xs font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer"
+                className={`${SMALL} !rounded-full`}
               >
-                <Globe className="w-3.5 h-3.5 text-[#2C5880]" />
-                Search Latest Web Only
+                <Globe className="w-3.5 h-3.5" />
+                Ask with Google search
               </button>
             </div>
           )}
@@ -185,11 +190,8 @@ export function CommandPalette() {
             </div>
           )}
 
-          {query.trim() && hits.length === 0 && (
-            <div className="p-8 text-center text-sm text-[var(--ink-muted)]">
-              No book matches for “{query}”. Try <strong>Ask Study Assistant</strong> or{' '}
-              <strong>Search Latest Web Only</strong> above.
-            </div>
+          {query.trim() && hits.length === 0 && kindFilter !== 'web' && (
+            <p className="px-4 py-3 text-sm text-[var(--ink-muted)]">Nothing in the book for “{query}”.</p>
           )}
 
           {hits.map(({ doc, snippet }) => (
@@ -232,6 +234,12 @@ export function CommandPalette() {
               <ArrowRight className="w-4 h-4 text-[var(--ink-muted)] shrink-0 mt-1" />
             </button>
           ))}
+          {query.trim().length > 2 && (kindFilter === 'all' || kindFilter === 'web') && (
+            <section aria-label="Beyond the book" className="py-2">
+              <h2 className="px-4 pt-2 font-editorial font-semibold">Beyond the book</h2>
+              <WebHits query={query.trim()} />
+            </section>
+          )}
         </div>
       </div>
     </div>

@@ -12,7 +12,9 @@ import { loadChapter } from './data';
 import { DEFAULT_PDF_OPTIONS, exportChapterAsPdf, printHtml } from './exportChapterPdf';
 import { readWebPage, runLiveWebSearch, type WebSourceRef } from './gemini';
 import { addLines, lineState, linesReady, removeLines, saveLines, saveVideos, setLineState, type Open } from './lineStore';
-import { aiErrorMessage, lessonText, playlistId, youtubeId } from './oneLinerAi';
+import { aiErrorMessage, clock, failureOf, lessonText, videoUrl, youtubeId } from './oneLinerAi';
+import { addFirst, addLinks, linksIn, queueParts } from './videoQueue';
+import { loadIcarSite, readOpen, searchIcar, searchOpen } from './openSearch';
 import {
   loadIcarFeed,
   placePdfHtml,
@@ -208,15 +210,17 @@ export async function savePdf(wanted: PdfWanted, app: AppContextValue) {
   exportChapterAsPdf(await loadChapter(wanted.chapterId), DEFAULT_PDF_OPTIONS, pinnedUpdates.filter(inChapter), savedNotes.filter(inChapter));
 }
 
+const asSource = ({ title, url }: { title: string; url: string }): WebSourceRef => ({ title, url, domain: new URL(url).hostname.replace(/^www\./, '') });
+
 // ---- The tools ----
 
 const TOOLS: Record<string, Tool> = {
   search_site: {
     description:
-      "Search everything on this site: the student's one-liners, 338 lessons, formulas, glossary, institutes, schemes, diagrams, 2016 past questions, current affairs, ICAR news and saved notes. Also use it to look for similar content before adding, and to see where a new fact fits (fits_in).",
+      "Search everything on this site: the student's one-liners, 338 lessons, formulas, glossary, institutes, schemes, diagrams, 2016 past questions, current affairs, ICAR news, a map of ICAR's own website (icar_website: pages with links, institutes with their websites) and saved notes. Also use it to look for similar content before adding, and to see where a new fact fits (fits_in).",
     parameters: {
       query: text('A few telling words, best in English: "Hirakud dam", not a whole sentence'),
-      where: oneOf(['everywhere', 'lessons', 'one_liners', 'reference', 'past_questions', 'current_affairs', 'icar_news', 'notes'], 'Default everywhere'),
+      where: oneOf(['everywhere', 'lessons', 'one_liners', 'reference', 'past_questions', 'current_affairs', 'icar_news', 'icar_website', 'notes'], 'Default everywhere'),
     },
     required: ['query'],
     doing: (a) => `Looking for ${str(a.query)}`,
@@ -248,6 +252,18 @@ const TOOLS: Record<string, Tool> = {
         const hits = items.filter((i) => words.some((w) => `${i.title} ${i.note}`.toLowerCase().includes(w)));
         found.icar_news = where === 'icar_news' && !hits.length ? items.slice(0, 12) : hits.slice(0, limit);
       }
+      let sources: WebSourceRef[] | undefined;
+      if (inside('icar_website')) {
+        const pages = (await searchIcar(query, limit)).filter((p) => p.from.startsWith('ICAR website'));
+        found.icar_website = pages;
+        if (where === 'icar_website') {
+          sources = pages.slice(0, 4).map(asSource);
+          if (!pages.length) {
+            const site = await loadIcarSite();
+            found.whole_map = [...new Set(site.pages.map((p) => p.section))].map((s) => `${s}: ${site.pages.filter((p) => p.section === s).slice(0, 14).map((p) => p.title).join('; ')}`);
+          }
+        }
+      }
       if (inside('notes')) {
         const words = query.toLowerCase().split(/\s+/);
         found.notes = app.state.savedNotes
@@ -256,7 +272,7 @@ const TOOLS: Record<string, Tool> = {
           .map((n) => ({ note_id: n.id, question: n.question, answer: n.answer.slice(0, 300) }));
       }
       const lessons = (found.lessons as { lesson_id?: string }[] | undefined)?.flatMap((l) => l.lesson_id ?? []);
-      return { result: found, label: `Looked for ${query}`, lessons: lessons?.slice(0, 3) };
+      return { result: found, label: `Looked for ${query}`, lessons: lessons?.slice(0, 3), sources };
     },
   },
 
@@ -270,7 +286,7 @@ const TOOLS: Record<string, Tool> = {
         if (youtubeId(url)) throw new Slip('This is a YouTube video. Use make_one_liners for it.');
         const { geminiApiKey, chatModel } = app.state.settings;
         const page = new URL(url);
-        const said = await readWebPage(geminiApiKey, chatModel, page.href, str(a.question));
+        const said = (await readOpen(page))?.slice(0, 12000) ?? (await readWebPage(geminiApiKey, chatModel, page.href, str(a.question)));
         return {
           result: { url: page.href, content: said },
           label: `Read ${page.hostname}`,
@@ -289,19 +305,33 @@ const TOOLS: Record<string, Tool> = {
 
   search_web: {
     description:
-      'Search Google for what is new or missing on this site: current affairs, MSP, schemes, appointments, awards, ICAR news, exam notices. Returns a summary and its sources.',
-    parameters: { query: text('Specific question with the year') },
+      "Search outside this site. Without google it looks in Wikipedia and on ICAR's website: free, best for summits, organisations, persons, schemes, institutes, places, history; ask it with the few words such a page would have. With google true it asks Google, which uses up the student's limit: for prices, MSP, appointments, exam notices and news of the last weeks, or when the free search did not have the answer.",
+    parameters: { query: text('With the year, if it matters'), google: flag('Ask Google') },
     required: ['query'],
     doing: (a) => `Searching the web for ${str(a.query)}`,
     run: async (a, app) => {
       const { geminiApiKey, chatModel } = app.state.settings;
       const query = need(a, 'query');
-      const web = await runLiveWebSearch(geminiApiKey, chatModel, query, undefined, false);
-      return {
-        result: { checked_on: web.verifiedDate, summary: web.text, sources: web.sources.slice(0, 5) },
-        label: `Searched the web for ${query}`,
-        sources: web.sources,
+      const free = async (note: string) => {
+        const { found, silent } = await searchOpen(query, 4);
+        return {
+          result: { found, no_answer_from: silent.length ? silent : undefined, note },
+          label: `Searched Wikipedia and ICAR for ${query}`,
+          sources: found.slice(0, 4).map(asSource),
+        };
       };
+      if (a.google !== true) return free('Use only what these texts say. If the answer is not in them, read_source a page, or search again with google true.');
+      try {
+        const web = await runLiveWebSearch(geminiApiKey, chatModel, query, undefined, false);
+        return {
+          result: { checked_on: web.verifiedDate, summary: web.text, sources: web.sources.slice(0, 5) },
+          label: `Searched Google for ${query}`,
+          sources: web.sources,
+        };
+      } catch (e) {
+        if (!['day-limit', 'minute-limit'].includes(failureOf(e))) throw e;
+        return free("The free limit for Google is used up, so this is from Wikipedia and ICAR's website. Tell the student that, and that newer facts may be missing.");
+      }
     },
   },
 
@@ -341,7 +371,7 @@ const TOOLS: Record<string, Tool> = {
 
   list_one_liners: {
     description:
-      'The one-liners as they are now, with ids. Without a folder it gives all folders, topics and videos with their number of lines. possible_repeats finds lines that may say the same thing twice, different_answers lines that two videos answer differently, edited and deleted the history of changes.',
+      'The one-liners as they are now, with ids. Without a folder it gives all folders, topics and videos with their number of lines, and the queue of videos: what is done and what is left. possible_repeats finds lines that may say the same thing twice, different_answers lines that two videos answer differently, edited and deleted the history of changes.',
     parameters: {
       folder: text('Folder name'),
       topic: text('Topic in that folder'),
@@ -363,6 +393,14 @@ const TOOLS: Record<string, Tool> = {
               topics: topicsOf(state.lines.filter((l) => l.folder === f.id)).map((t) => `${t.title} (${t.lines.length})`),
             })),
             videos: state.videos.map((v) => ({ title: v.title, url: v.url, lines: v.lines.length, channel: v.channel, playlist: v.playlist, in_folder: v.group })),
+            video_queue: {
+              now: state.queue.says || (state.queue.paused ? 'stopped' : state.queue.why || 'nothing running'),
+              playlists: queueParts(state.videoInfos).map((p) => ({
+                name: p.title,
+                done: p.videos.filter((v) => v.done).length,
+                left: p.videos.filter((v) => !v.done).map((v) => `${v.title ?? v.url}${v.next ? `, done up to ${clock(v.next)}` : ''}${v.problem ? `, problem: ${v.problem}` : ''}`),
+              })),
+            },
           },
         };
       }
@@ -545,7 +583,7 @@ const TOOLS: Record<string, Tool> = {
           return video;
         });
         const group = settleGroup(str(a.new_name), videos);
-        const before = inside.map(({ url, group, channel, playlist }) => ({ url, group, channel, playlist }));
+        const before = inside.map(({ url, group }) => ({ url, group }));
         await saved(saveVideos(before.map((v) => ({ ...v, group }))));
         return {
           label: group ? `Put ${count(inside.length, 'video')} into ${group}` : `Took ${count(inside.length, 'video')} out of the folder`,
@@ -576,30 +614,34 @@ const TOOLS: Record<string, Tool> = {
 
   make_one_liners: {
     description:
-      'Start long work on the One-Liners page: turn a whole YouTube video (any length, done in parts, gets its own folder) or a whole lesson into one-liners. It goes on by itself; the chat gets a message when it is done.',
-    parameters: { youtube_link: text('Link to a public video'), lesson_id: text('Lesson of the book'), folder: text('Only when all lines belong in one folder'), topic: text('Only for a lesson: just this topic') },
+      'Start long work on the One-Liners page: turn a YouTube video (any length, done in parts, gets its own folder), a whole playlist, several videos, or a lesson into one-liners. One video starts at once and the chat gets a message when it is done. A playlist or several videos go into the queue, which works through them one by one as far as the free Gemini limit allows.',
+    parameters: { youtube_links: text('Links to public videos or playlists, separated by spaces'), lesson_id: text('Lesson of the book'), folder: text('For one video or a lesson, only when all lines belong in one folder'), topic: text('Only for a lesson: just this topic') },
     doing: () => 'Starting',
     run: async (a, app) => {
       await signedIn();
-      if (lineState().working) throw new Error(`Another job is still running: ${lineState().working}. Only one runs at a time.`);
-      const link = str(a.youtube_link);
-      const videoId = youtubeId(link);
-      if (link && !videoId) throw new Slip('This is not a link to a YouTube video.');
-      const lesson = videoId ? null : lessonDoc(app, need(a, 'lesson_id'));
       const folder = str(a.folder) ? folderOf(str(a.folder)).id : null;
-      const open: Target = { oneLiners: videoId ? { video: `https://www.youtube.com/watch?v=${videoId}` } : folder ? { folder } : null };
+      const links = str(a.youtube_links);
+      const { videos, playlists } = linksIn(links);
+      if (links && !videos.length && !playlists.length) throw new Slip('There is no link to a YouTube video or playlist in this.');
+      if (playlists.length || videos.length > 1) {
+        const open: Target = { oneLiners: { queue: true } };
+        const said = await addLinks(links);
+        openTarget(open, app);
+        return { label: 'Added to the video queue', details: [said], open, moved: true, result: { added: said, note: 'The queue runs by itself while the site is open. Do not wait for it.' } };
+      }
       app.setActiveTab('one-liners');
-      setLineState({
-        open: null,
-        request: {
-          ...(videoId ? { videoId, playlistId: playlistId(link) } : { leafId: lesson!.leafId! }),
-          folder,
-          topic: str(a.topic) || undefined,
-          onDone: (report) => app.report(`${videoId ? 'The video' : lessonName(lesson!)}: ${report}`, open),
-        },
-      });
+      const [id] = videos;
+      if (id) {
+        setLineState({ open: null });
+        addFirst(id, { folder }).then((report) => app.report(`The video: ${report}`, { oneLiners: { video: videoUrl(id) } }));
+      } else {
+        const lesson = lessonDoc(app, need(a, 'lesson_id'));
+        if (lineState().working) throw new Error(`Another job is still running: ${lineState().working}. Only one runs at a time.`);
+        const onDone = (report: string) => app.report(`${lessonName(lesson)}: ${report}`, { oneLiners: folder ? { folder } : null });
+        setLineState({ open: null, request: { leafId: lesson.leafId!, folder, topic: str(a.topic) || undefined, onDone } });
+      }
       return {
-        label: videoId ? 'Started on the video' : `Started on ${lessonName(lesson!)}`,
+        label: id ? 'Started on the video' : 'Started on the lesson',
         open: { tab: 'one-liners' },
         moved: true,
         result: { started: true, note: 'It runs by itself while this tab stays open. Do not wait for it.' },
@@ -831,7 +873,7 @@ const TOOLS: Record<string, Tool> = {
     description:
       'Open a place on the site for the student: a section, a lesson, a chapter tab, or a one-liner folder, topic or video. Use part to also press a tab inside the section, such as "Glossary" or "Mistake Notebook".',
     parameters: {
-      section: oneOf([...Object.keys(SECTIONS), 'saved_notes', 'settings'], 'Leave out when a lesson, chapter or folder is given'),
+      section: oneOf([...Object.keys(SECTIONS), 'video_queue', 'saved_notes', 'settings'], 'Leave out when a lesson, chapter or folder is given'),
       part: text('Name of a tab or deck inside the section'),
       lesson_id: text('Open this lesson'),
       figure: text('Diagram number in that lesson, such as 5.6'),
@@ -873,6 +915,9 @@ const TOOLS: Record<string, Tool> = {
         if (!lines.some((l) => l.folder === folder.id && (!topic || l.topic === topic))) throw new Slip('There is no such folder or topic. See list_one_liners.');
         target = { oneLiners: { folder: folder.id, topic } };
         name = placeName(folder.id, topic);
+      } else if (section === 'video_queue') {
+        target = { oneLiners: { queue: true } };
+        name = 'Video queue';
       } else if (section === 'settings' || section === 'saved_notes') {
         target = { panel: section === 'settings' ? 'settings' : 'notes' };
         name = section === 'settings' ? 'Settings' : 'Saved notes';

@@ -16,6 +16,7 @@ import {
 import {
   collection,
   connectFirestoreEmulator,
+  deleteField,
   doc,
   initializeFirestore,
   onSnapshot,
@@ -83,9 +84,13 @@ const videosOf = (uid: string) => collection(db, 'users', uid, 'videos');
 export const watchVideos = (uid: string, cb: (videos: VideoInfo[]) => void, onError: (e: unknown) => void) =>
   onSnapshot(videosOf(uid), (snap) => cb(snap.docs.map((d) => ({ ...d.data(), url: videoUrl(d.id) }))), onError);
 
+/** Changes only the given fields; one given as undefined is taken away. */
 export function saveVideos(uid: string, videos: VideoInfo[]) {
   const batch = writeBatch(db);
-  for (const { url, group, channel, playlist } of videos) batch.set(doc(videosOf(uid), youtubeId(url)!), { group, channel, playlist });
+  for (const { url, ...patch } of videos) {
+    const fields = Object.entries(patch).map(([name, value]) => [name, value === undefined ? deleteField() : value]);
+    batch.set(doc(videosOf(uid), youtubeId(url)!), Object.fromEntries(fields), { merge: true });
+  }
   return batch.commit();
 }
 

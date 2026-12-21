@@ -1,34 +1,26 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft, BookOpen, Castle, ExternalLink, Eye, EyeOff, FileDown, FlagTriangleRight, FlaskConical, Folder as FolderIcon, FolderPlus, Globe, History,
-  IndianRupee, Landmark, Loader2, Mic, Newspaper, Pencil, PenLine, Plus, Scale, Sparkles, Square, Theater, Wheat, type LucideIcon,
+  IndianRupee, Landmark, ListVideo, Loader2, Mic, Newspaper, Pencil, PenLine, Plus, Scale, Sparkles, Square, Theater, Wheat, type LucideIcon,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { QueueCard, QueuePage, VideoProgress } from './VideoQueue';
 import { AskForFolders, IdeaCard, Thumbnail, useVideoIdeas } from './VideoIdeas';
 import { disagrees, LineDetails, LineHistory, noteOn } from './LineHistory';
 import { FIELD, ICON_BUTTON, PRIMARY, SECONDARY } from './ui';
+import { runJob, type Job } from '../lib/lineJobs';
+import { addFirst, addLinks, addPlaylist, linksIn, waitingIn } from '../lib/videoQueue';
 import { printHtml } from '../lib/exportChapterPdf';
 import {
   aiErrorMessage,
   clock,
-  failureOf,
   improveLine,
-  keepVideoProgress,
   lessonMaterial,
-  LONGEST_VIDEO,
-  makeLines,
   MAX_RECORDING_MS,
   micErrorMessage,
-  PART_SECONDS,
-  playlistId,
-  SHORTEST_PART,
   startRecording,
   videoFacts,
-  videoLength,
-  videoPart,
-  videoProgress,
   videoUrl,
-  youtubeId,
   type Material,
   type Recording,
 } from '../lib/oneLinerAi';
@@ -40,9 +32,7 @@ import {
   saveVideos,
   setLineState,
   startLines,
-  stored,
   useLineState,
-  lineState,
   type LineRequest,
   type Open,
 } from '../lib/lineStore';
@@ -66,12 +56,6 @@ import {
   type VideoGroup,
   type VideoInfo,
 } from '../lib/oneLiners';
-
-/** Something to make lines from. A video is given by its id and length and cut into parts on the way. */
-type Source = { materials: Material[] } | { clip: { id: string; length: number } };
-
-/** `next` is where to go on: the material's number, or the second of the video. */
-type Job = Source & { next: number; folder: string | null; topic?: string; url?: string; video?: string };
 
 /** What the reader can change in a line. */
 type Draft = Pick<OneLiner, 'folder' | 'topic' | 'q' | 'a' | 'check'>;
@@ -103,7 +87,7 @@ const Notice = ({ children }: { children: React.ReactNode }) => (
 
 export default function OneLiners() {
   const { state } = useApp();
-  const { lines, folders: known, videos, user, error, open, working, justAdded, request } = useLineState();
+  const { lines, folders: known, videos, videoInfos, user, error, open, working, justAdded, request, queue } = useLineState();
   const [feed, setFeed] = useState<IcarFeed | null>(null);
   const [naming, setNaming] = useState<'new' | 'edit' | null>(null);
   const [done, setDone] = useState('');
@@ -111,8 +95,7 @@ export default function OneLiners() {
   const [covered, setCovered] = useState(false); // answers hidden, for recall
   const [failedJob, setFailedJob] = useState<Job | null>(null);
   const stopRequested = useRef(false);
-  const linesNow = useRef(lines);
-  linesNow.current = lines;
+  const [offer, setOffer] = useState<{ list: string; title: string } | null>(null); // the playlist that a video was opened from
   const setError = (message: string) => setLineState({ error: message });
   const setWorking = (what: string) => setLineState({ working: what });
 
@@ -128,7 +111,10 @@ export default function OneLiners() {
   const groups = useMemo(() => groupsOf(videos), [videos]);
   const video = open && 'video' in open ? videos.find((v) => v.url === open.video) : undefined;
   const group = open && 'group' in open ? groups.find((g) => g.title === open.group) : undefined;
+  const inQueue = !!open && 'queue' in open;
   const inHistory = !!open && 'history' in open;
+  /** Neither a folder nor the main page: no lines are listed. */
+  const aside = inQueue || inHistory;
   const at = open && 'folder' in open ? open : null;
   // Without lines only a folder or topic just named stays open; otherwise the page above it shows.
   const base = at ? (known.find((f) => f.id === at.folder) ?? (at.named ? ownFolder(at.folder) : undefined)) : undefined;
@@ -147,6 +133,8 @@ export default function OneLiners() {
     setNaming(null);
     setDone('');
     setUndo(null);
+    setOffer(null);
+    setLineState({ queue: { ...queue, report: null } });
     window.scrollTo(0, 0);
   };
 
@@ -164,147 +152,73 @@ export default function OneLiners() {
     return addLines(made);
   };
 
-  const infoOf = ({ url, group, channel, playlist }: VideoFolder): VideoInfo => ({ url, group, channel, playlist });
   /** Puts videos into a folder of videos, or out of theirs. The lines stay where they are. */
   const putTogether = (inside: VideoFolder[], name: string | undefined) => {
-    const before = inside.map(infoOf);
+    const before = inside.map(({ url, group }): VideoInfo => ({ url, group }));
     saveVideos(before.map((v) => ({ ...v, group: name })));
     setDone('');
     const which = inside.length === 1 ? 'The video is' : `${inside.length} videos are`;
     setUndo({ said: name ? `${which} now in ${name}.` : `${which} on ${inside.length === 1 ? 'its' : 'their'} own again. No line was deleted.`, run: () => saveVideos(before) });
   };
 
-  /** Counts down in the status line; ends early when the reader presses Stop. */
-  const wait = async (seconds: number, why: string) => {
-    for (let left = seconds; left > 0 && !stopRequested.current; left--) {
-      setWorking(`${why}. Trying again in ${left} s`);
-      await new Promise((r) => setTimeout(r, 1000));
-    }
-  };
-
-  /** Works through a job piece by piece and returns what came of it. */
+  /** Works through notes or lessons and returns what came of it. */
   const run = async (job: Job): Promise<string> => {
     setError('');
     setDone('');
+    setUndo(null);
     setFailedJob(null);
     stopRequested.current = false;
-    // A phone that goes to sleep halfway would cut the work off.
-    const awake = await navigator.wakeLock?.request('screen').catch(() => undefined);
-    const clip = 'clip' in job ? job.clip : null;
-    const end = 'clip' in job ? job.clip.length || LONGEST_VIDEO : job.materials.length;
-    const unread: string[] = [];
-    let { next } = job;
-    let limit = clip ? PART_SECONDS : 1; // longest part Gemini has not found too much
-    let size = limit;
-    let added = 0;
-    let known = 0; // facts that were in the list already
-    let differ = 0; // of those, the ones with another answer
-    let tries = 0;
-    let failed = '';
+    const { report, next, failure } = await runJob(job, state.settings, { say: setWorking, stopped: () => stopRequested.current });
+    setWorking('');
+    setDone(report);
+    if (failure) {
+      setError(failure.message);
+      setFailedJob({ ...job, next });
+    }
+    return [report, failure?.message].filter(Boolean).join(' ');
+  };
 
-    const finishPiece = (to: number) => {
-      next = to;
-      tries = 0;
-      size = limit;
-      if (clip) keepVideoProgress(job.url!, { next, length: clip.length, done: next >= end, folder: job.folder });
-    };
-
-    while (next < end && !stopRequested.current) {
-      const to = Math.min(next + size, end);
-      const piece = clip
-        ? `${clock(next)} to ${clock(to)}${clip.length ? ` of ${clock(end)}` : ''}`
-        : end > 1
-          ? `Part ${to} of ${end}`
-          : 'Making one-liners';
-      setWorking(added ? `${piece}, ${count(added)} so far` : piece);
+  /** One video starts at once; a playlist or several videos go into the queue. */
+  const startLinks = async (text: string) => {
+    setError('');
+    const { videos: ids, playlists, from } = linksIn(text);
+    if (playlists.length || ids.length > 1) {
+      setWorking('Reading from YouTube');
       try {
-        const material = 'clip' in job ? videoPart(job.clip.id, next, to) : job.materials[next];
-        const made = await makeLines(material, job, linesNow.current, folders, state.settings);
-        const { fresh, known: joined } = addMade(made.map((l) => ({ ...l, url: job.url, video: job.video, leafId: material.leafId })));
-        added += fresh.length;
-        known += joined.length;
-        differ += joined.filter((l) => l.also!.at(-1)!.a).length;
-        // Only then count the piece as done: a tab closed in between must not skip it.
-        await stored(fresh);
-        finishPiece(to);
-        // Show the video's new folder, unless the reader has moved elsewhere meanwhile.
-        if (added + known && clip && lineState().open === open) setLineState({ open: { video: job.url! } });
+        const said = await addLinks(text, group?.title);
+        go({ queue: true });
+        setDone(said);
       } catch (e) {
-        const failure = failureOf(e);
-        const smaller = clip && size > SHORTEST_PART;
-        if (clip && !clip.length && next > 0 && failure === 'other' && (e as { status?: number }).status === 400) {
-          // The length was unknown, and Gemini refuses a part that starts after the end.
-          clip.length = next;
-          keepVideoProgress(job.url!, { next, length: next, done: true, folder: job.folder });
-          break;
-        }
-        if (failure === 'too-much' && smaller) {
-          size = limit = Math.max(SHORTEST_PART, size / 2);
-        } else if (clip && (failure === 'too-much' || failure === 'refused')) {
-          unread.push(`${clock(next)} to ${clock(to)}`);
-          finishPiece(to);
-        } else if (failure === 'minute-limit' && tries < 3) {
-          tries++;
-          await wait(62, "Gemini's free limit for this minute is used up");
-        } else if (failure === 'busy' && tries < 3) {
-          if (smaller) size = Math.max(SHORTEST_PART, size / 2);
-          await wait([5, 20, 60][tries++], 'No answer from Gemini');
-        } else {
-          failed = aiErrorMessage(e);
-          setError(failed);
-          setFailedJob({ ...job, next });
-          break;
-        }
+        setError(aiErrorMessage(e));
       }
+      return setWorking('');
     }
-    awake?.release();
-    setWorking('');
-    const report = [
-      added && `${count(added)} added.`,
-      known && `${count(known)} you had already now ${known === 1 ? 'shows' : 'show'} this ${clip ? 'video' : 'source'} too.`,
-      differ && `${differ === 1 ? 'One has' : `${differ} have`} a different answer here: see the red note on the line.`,
-      unread.length && `Gemini could not read ${unread.join(', ')}.`,
-      clip && stopRequested.current && next < end && `Stopped at ${clock(next)}.`,
-    ];
-    const told = report.filter(Boolean).join(' ');
-    setDone(told);
-    if (told || failed) return `${told} ${failed}`.trim();
-    const nothing = 'No new exam facts were found in this.';
-    if (!stopRequested.current) setError(nothing);
-    return nothing;
-  };
-
-  const startVideo = async (id: string, playlist?: string, into = folder): Promise<string> => {
-    setWorking('Looking up the video');
-    const [length, { title, ...facts }] = await Promise.all([videoLength(id), videoFacts(id, playlist)]);
-    setWorking('');
+    const [id] = ids;
     const url = videoUrl(id);
-    const before = videos.find((v) => v.url === url);
-    // Pasted inside a folder of videos, it goes in there.
-    saveVideos([{ url, group: group?.title ?? before?.group, channel: facts.channel ?? before?.channel, playlist: facts.playlist ?? before?.playlist }]);
-    const progress = before && videoProgress(url);
-    if (progress?.done) {
-      const already = 'This video is already done. Its lines are below.';
-      go({ video: url });
-      setDone(already);
-      return already;
+    if (videoInfos?.find((v) => v.url === url)?.done) {
+      go(videos.some((v) => v.url === url) ? { video: url } : null);
+      return setDone('This video is already done. Its lines are below.');
     }
-    return run({ clip: { id, length }, url, video: before?.title ?? title, folder: progress?.folder ?? into, next: progress?.next ?? 0 });
+    addFirst(id, { folder, group: group?.title });
+    if (!from.length) return setOffer(null);
+    const { playlist } = await videoFacts(undefined, from[0]);
+    if (!playlist) return;
+    saveVideos([{ url, playlist }]);
+    setOffer({ list: from[0], title: playlist });
   };
+  // Show the folder of a video just asked for with its first lines, unless the reader has moved elsewhere meanwhile.
+  useEffect(() => {
+    const { follow } = queue;
+    if (!follow || !videos.some((v) => v.url === follow.url)) return;
+    setLineState({ queue: { ...queue, follow: null }, ...(open === follow.from && { open: { video: follow.url } }) });
+  }, [queue, videos]);
 
-  const answer = async (r: LineRequest) => {
-    if ('videoId' in r) return startVideo(r.videoId, r.playlistId, r.folder);
-    return run({ materials: [await lessonMaterial(r.leafId)], folder: r.folder, topic: r.topic, next: 0 });
-  };
+  const answer = async (r: LineRequest) => run({ materials: [await lessonMaterial(r.leafId)], folder: r.folder, topic: r.topic, next: 0 });
   useEffect(() => {
     if (!request || !user) return;
     setLineState({ request: null });
     answer(request).then(request.onDone, (e) => request.onDone(aiErrorMessage(e)));
   }, [request, user]);
-
-  const progress = video && videoProgress(video.url);
-  const carryOn = () =>
-    run({ clip: { id: youtubeId(video!.url)!, length: progress!.length }, url: video!.url, video: video!.title, folder: progress!.folder, next: progress!.next });
 
   const lessons = topic ? [...new Set(topic.lines.flatMap((l) => l.leafId ?? []))] : [];
   const fromBook = () =>
@@ -327,7 +241,7 @@ export default function OneLiners() {
     }
     if (group) {
       const to = settleGroup(name, videos.filter((v) => v.group !== group.title));
-      saveVideos(group.videos.map((v) => ({ ...infoOf(v), group: to })));
+      saveVideos(group.videos.map((v) => ({ url: v.url, group: to })));
       return go({ group: to! });
     }
     if (topic) {
@@ -344,13 +258,27 @@ export default function OneLiners() {
     go(above);
     if (group) return putTogether(group.videos, undefined);
     if (!video) return remove(shown);
-    keepVideoProgress(video.url, undefined);
+    const { url, next, done: doneAt, queued, list: from } = video;
+    saveVideos([{ url, next: undefined, done: undefined, queued: undefined, list: undefined }]);
     // A fact that another video or the ready-made list gives too stays, without this video.
     const left = shown.map((l) => withoutVideo(l, video.url));
     remove(shown.filter((_, i) => !left[i]));
     saveLines(left.filter((l) => l !== null));
-    setUndo({ said: `${count(shown.length)} deleted.`, run: () => saveLines(shown) });
+    setUndo({
+      said: `${count(shown.length)} deleted.`,
+      run: () => {
+        saveLines(shown);
+        saveVideos([{ url, next, done: doneAt, queued, list: from }]);
+      },
+    });
   };
+
+  // What came of the last video is told in its folder, or on the main page when it gave no lines.
+  const { report } = queue;
+  const here = report && (video ? video.url === report.url : !current && !aside && !videos.some((v) => v.url === report.url)) ? report : null;
+  const told = done || here?.text;
+  // The queue's card tells it when nothing else is waiting.
+  const trouble = error || (!video && waitingIn(videoInfos).length > 0 && here?.problem);
 
   const exportPdf = () => {
     const inside = video ? [video] : group?.videos;
@@ -396,7 +324,7 @@ export default function OneLiners() {
   return (
     <main className="max-w-4xl mx-auto px-4 sm:px-6 py-6 pb-24 space-y-7">
       <div>
-        {(current || inHistory) && (
+        {(current || aside) && (
           <button
             type="button"
             onClick={() => go(above)}
@@ -407,10 +335,10 @@ export default function OneLiners() {
         )}
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
           <div>
-            <h1 className="font-editorial text-[1.75rem] sm:text-4xl leading-tight font-bold break-words">{current?.title ?? (inHistory ? 'History' : 'One-Liners')}</h1>
+            <h1 className="font-editorial text-[1.75rem] sm:text-4xl leading-tight font-bold break-words">{current?.title ?? (inHistory ? 'History' : inQueue ? 'Video queue' : 'One-Liners')}</h1>
             <p className="text-sm text-[var(--ink-muted)] mt-1">
-              {inHistory ? 'What was added, changed and deleted, and by whom' : `${group ? `${countVideos(group.videos.length)}, ` : ''}${count(shown.length)}`}
-              {!current && !inHistory && ' for last-minute reading'}
+              {inHistory ? 'What was added, changed and deleted, and by whom' : inQueue ? 'Drop playlists here. They are worked through one video at a time.' : `${group ? `${countVideos(group.videos.length)}, ` : ''}${count(shown.length)}`}
+              {!current && !aside && ' for last-minute reading'}
               {video && (
                 <>
                   {', '}
@@ -430,11 +358,14 @@ export default function OneLiners() {
               )}
             </p>
           </div>
-          <div className={`flex flex-wrap gap-2 ${inHistory ? 'hidden' : ''}`}>
+          <div className={`flex flex-wrap gap-2 ${aside ? 'hidden' : ''}`}>
             {user && !current && (
               <>
                 <button type="button" onClick={() => setNaming('new')} className={TOOL}>
                   <FolderPlus className="w-4 h-4" /> New folder
+                </button>
+                <button type="button" onClick={() => go({ queue: true })} className={TOOL}>
+                  <ListVideo className="w-4 h-4" /> Queue
                 </button>
                 <button type="button" onClick={() => go({ history: true })} className={TOOL}>
                   <History className="w-4 h-4" /> History
@@ -501,7 +432,8 @@ export default function OneLiners() {
 
       {user === null && <SignIn />}
       {inHistory && <LineHistory />}
-      {user && !inHistory && (
+      {inQueue && <QueuePage onOpenVideo={(url) => go({ video: url })} />}
+      {user && !aside && (
         <AddBox
           key={JSON.stringify(open)}
           folder={folder}
@@ -510,7 +442,7 @@ export default function OneLiners() {
           folders={folders}
           hint={
             !current
-              ? 'Each new line goes into the right folder by itself. A YouTube video also gets a folder of its own.'
+              ? 'Each new line goes into the right folder by itself. A YouTube video also gets a folder of its own; a playlist goes into the queue.'
               : group
                 ? `A YouTube video you add here goes into ${group.title}. Other lines go into the right topic by themselves.`
                 : shown.length
@@ -523,26 +455,26 @@ export default function OneLiners() {
             setWorking('Stopping after this part');
           }}
           onMaterials={(materials) => run({ materials, url: video?.url, video: video?.title, folder, topic: topic?.title, next: 0 })}
-          onVideo={startVideo}
+          onLinks={startLinks}
           onBook={lessons.length ? fromBook : undefined}
           onError={setError}
           onTyped={(l) => addMade([{ ...l, url: video?.url, video: video?.title }])}
         />
       )}
-      {error && (
+      {trouble && (
         <Notice>
-          {error}
+          {trouble}
           {failedJob && (
             <button type="button" onClick={() => run(failedJob)} className="ml-2 font-semibold underline cursor-pointer">
-              {!failedJob.next ? 'Try again' : `Carry on from ${'clip' in failedJob ? clock(failedJob.next) : `part ${failedJob.next + 1}`}`}
+              {!failedJob.next ? 'Try again' : `Carry on from part ${failedJob.next + 1}`}
             </button>
           )}
         </Notice>
       )}
-      {(done || undo) && !error && (
+      {(told || undo) && !trouble && (
         <p role="status" className="text-sm rounded-md px-3 py-2 bg-[var(--fact-bg)] text-[var(--fact-ink)]">
-          {done || undo!.said}
-          {!done && (
+          {told || undo!.said}
+          {!told && (
             <button
               type="button"
               onClick={() => {
@@ -556,25 +488,33 @@ export default function OneLiners() {
           )}
         </p>
       )}
-      {progress && !progress.done && !working && !error && user && (
-        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-[var(--border-strong)] p-3 text-sm">
-          <span className="flex-1 min-w-48">
-            Done up to {clock(progress.next)}
-            {progress.length > 0 && ` of ${clock(progress.length)}`}.
+      {user && video && <VideoProgress video={video} />}
+      {offer && (
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+          <span>
+            This video is from the playlist <strong className="font-semibold">{offer.title}</strong>.
           </span>
-          <button type="button" onClick={carryOn} disabled={!state.settings.geminiApiKey} className={PRIMARY}>
-            Carry on from {clock(progress.next)}
+          <button
+            type="button"
+            onClick={() => {
+              setOffer(null);
+              addPlaylist(offer.list).then(setDone, (e) => setError(aiErrorMessage(e)));
+            }}
+            className={TOOL}
+          >
+            <ListVideo className="w-4 h-4" /> Queue the whole playlist
           </button>
-        </div>
+        </p>
       )}
+      {user && !current && !aside && <QueueCard onOpen={() => go({ queue: true })} />}
 
       {suggested.ideas
-        .filter((idea) => !working && (video ? idea.videos.includes(video) : !current && !inHistory))
+        .filter((idea) => !working && (video ? idea.videos.includes(video) : !current && !aside))
         .map((idea) => (
           <IdeaCard key={idea.folder} idea={idea} onAccept={() => putTogether(idea.videos, idea.folder)} onDrop={() => suggested.drop(idea)} />
         ))}
 
-      {!inHistory && list(
+      {!aside && list(
         'Just added',
         fresh,
         1,
@@ -597,18 +537,18 @@ export default function OneLiners() {
             </React.Fragment>
           ))}
 
-      {!current && !inHistory && (
+      {!current && !aside && (
         <FolderList
           lines={lines}
           folders={folders}
           videos={videos}
           groups={groups}
-          sorter={suggested.possible && !working && <AskForFolders asking={suggested.asking} onAsk={suggested.ask} className={TOOL} />}
+          sorter={suggested.possible && <AskForFolders asking={suggested.asking} onAsk={suggested.ask} className={TOOL} />}
           answer={suggested.answer}
           onOpen={go}
         />
       )}
-      {!current && !inHistory && user && <ShortTopics lines={lines} onOpen={go} />}
+      {!current && !aside && user && <ShortTopics lines={lines} onOpen={go} />}
       {folder === 'icar' && !topic && feed && (
         <IcarNews
           feed={feed}
@@ -760,14 +700,13 @@ function VideoRows({ groups = [], videos, onOpen }: { groups?: VideoGroup[]; vid
         );
       })}
       {videos.map((v) => {
-        const progress = videoProgress(v.url);
         const added = `Added ${new Date(v.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}`;
         return (
           <li key={v.url}>
             <PlaceRow
               sign={<Thumbnail url={v.url} />}
               title={v.title}
-              hint={progress && !progress.done ? `${added}, done up to ${clock(progress.next)}` : added}
+              hint={v.next && !v.done ? `${added}, done up to ${clock(v.next)}` : added}
               total={v.lines.length}
               onOpen={() => onOpen({ video: v.url })}
             />
@@ -1041,13 +980,14 @@ function AddBox(props: {
   working: string;
   onStop: () => void;
   onMaterials: (materials: Material[]) => void;
-  onVideo: (id: string, playlist?: string) => void;
+  /** The text has links to YouTube. */
+  onLinks: (text: string) => void;
   /** Set when the open topic has a lesson in the book. */
   onBook?: () => void;
   onError: (message: string) => void;
   onTyped: (l: Draft) => void;
 }) {
-  const { folder, topic, lines, folders, hint, working, onStop, onMaterials, onVideo, onBook, onError, onTyped } = props;
+  const { folder, topic, lines, folders, hint, working, onStop, onMaterials, onLinks, onBook, onError, onTyped } = props;
   const { state, setSettingsModalOpen } = useApp();
   const [text, setText] = useState('');
   const [reading, setReading] = useState(false);
@@ -1059,8 +999,8 @@ function AddBox(props: {
 
   const submitText = () => {
     onError('');
-    const id = youtubeId(text);
-    if (id) onVideo(id, playlistId(text));
+    const { videos, playlists } = linksIn(text);
+    if (videos.length || playlists.length) onLinks(text);
     else onMaterials([{ kind: 'text', parts: [{ text }] }]);
     setText('');
   };

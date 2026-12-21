@@ -200,7 +200,26 @@ export interface VideoInfo {
   /** The reader's folder in which the video stands with others. */
   group?: string;
   channel?: string;
+  /** Name of the playlist it came from. */
   playlist?: string;
+  /** What YouTube calls it. The reader may have given its lines another name. */
+  title?: string;
+  /** In seconds, 0 when YouTube does not say. */
+  length?: number;
+  /** The second up to which its lines are made, and when the end was reached. */
+  next?: number;
+  done?: number;
+  /** Its place in the queue. Without one it is not in it. */
+  queued?: number;
+  /** Id of the playlist that was put into the queue as a whole. */
+  list?: string;
+  /** All its lines go into this folder; otherwise each finds its own. */
+  folder?: string;
+  /** Why it could not be read. */
+  problem?: string;
+  /** The tab that is working on it, and until when that counts. */
+  by?: string;
+  busy?: number;
 }
 
 export interface VideoFolder extends VideoInfo {

@@ -61,7 +61,8 @@ export function GeminiDock() {
   const appValue = useApp();
   const { state, activeTab, activeContext, aiOpen, setAiOpen, aiDockTab, setAiDockTab, pendingAiAction, clearPendingAiAction, updateSettings, setSettingsModalOpen } = appValue;
   const { settings } = state;
-  const { working: lineJob, user, open: openPlace, folders, videos } = useLineState();
+  const { working, user, open: openPlace, folders, videos, queue } = useLineState();
+  const lineJob = working || queue.says;
 
   const [chats, setChats] = useState<Chat[]>(loadChats);
   const [chatId, setChatId] = useState(chats[0].id);

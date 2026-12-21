@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { initializeApp } from 'firebase/app';
 import { connectAuthEmulator, createUserWithEmailAndPassword, getAuth } from 'firebase/auth';
-import { collection, connectFirestoreEmulator, deleteDoc, doc, getDocs, getFirestore, setDoc, setLogLevel } from 'firebase/firestore';
+import { collection, connectFirestoreEmulator, deleteDoc, deleteField, doc, getDoc, getDocs, getFirestore, setDoc, setLogLevel } from 'firebase/firestore';
 
 setLogLevel('silent'); // the denials below are expected
 
@@ -47,11 +47,15 @@ await denied('another path', setDoc(doc(me.db, 'users', me.uid), { name: 'x' }))
 const video = (who, id = 'dQw4w9WgXcQ', uid = who.uid) => doc(who.db, 'users', uid, 'videos', id);
 await setDoc(video(me), { group: 'Modern History', channel: 'A teacher', playlist: 'History in 30 days' });
 await setDoc(video(me), {});
+await setDoc(video(me), { title: 'Revolt of 1857', length: 2712, next: 600, queued: 1766000000000, list: 'PLhistory', folder: 'polity', by: 'a-tab', busy: 1766000000000 });
+await setDoc(video(me), { queued: deleteField(), done: 1766000000000, problem: 'It must be public.' }, { merge: true });
+assert.deepEqual(Object.keys((await getDoc(video(me))).data()).includes('queued'), false);
 await denied('another account reading videos', getDocs(collection(other.db, 'users', me.uid, 'videos')));
 await denied('another account writing a video', setDoc(video(other, undefined, me.uid), { group: 'x' }));
 await denied('a signed-out visitor writing a video', setDoc(video(guest, undefined, me.uid), { group: 'x' }));
 await denied('something that is not a video id', setDoc(video(me, 'short'), { group: 'x' }));
 await denied('over-long folder of videos', setDoc(video(me), { group: 'x'.repeat(61) }));
+await denied('a place in the queue that is no number', setDoc(video(me), { queued: 'first' }));
 await denied('unknown field of a video', setDoc(video(me), { group: 'x', extra: 1 }));
 
 await deleteDoc(at(me));

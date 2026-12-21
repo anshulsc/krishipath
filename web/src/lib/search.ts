@@ -10,13 +10,18 @@ const STOP_WORDS = new Set([
   'the', 'is', 'in', 'of', 'and', 'to', 'a', 'for', 'on', 'with', 'as', 'by', 'at', 'an',
   'be', 'or', 'are', 'from', 'that', 'this', 'it', 'what', 'which', 'how', 'why', 'about',
   'tell', 'me', 'explain', 'give', 'can', 'you', 'please', 'does', 'do', 'into', 'their',
+  'did', 'has', 'was', 'were', 'when', 'where', 'who',
+  // Hindi written with English letters
+  'hai', 'hain', 'hua', 'hui', 'hue', 'kab', 'kaha', 'kahan', 'kaun', 'kya', 'kis', 'kisne', 'ka', 'ke', 'ki', 'ko', 'mein', 'se', 'tha', 'thi', 'batao',
 ]);
 
-function tokenize(str: string): string[] {
+/** The words that say what a query is about. */
+export function tokenize(str: string): string[] {
   return str
     .toLowerCase()
     .replace(/[^a-z0-9\u0900-\u097f._-]+/g, ' ')
     .split(/\s+/)
+    .map((t) => t.replace(/^[._-]+|[._-]+$/g, ''))
     .filter((t) => t.length >= 2 && !STOP_WORDS.has(t));
 }
 
