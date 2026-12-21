@@ -194,8 +194,16 @@ export function repeatsIn(lines: OneLiner[]): [OneLiner, OneLiner][] {
   return pairs.sort((x, y) => y.share - x.share).map((p) => p.pair);
 }
 
-export interface VideoFolder {
+/** What is known of a YouTube video besides its lines. */
+export interface VideoInfo {
   url: string;
+  /** The reader's folder in which the video stands with others. */
+  group?: string;
+  channel?: string;
+  playlist?: string;
+}
+
+export interface VideoFolder extends VideoInfo {
   title: string;
   /** When its first line was added. */
   at: number;
@@ -203,17 +211,37 @@ export interface VideoFolder {
 }
 
 /** One folder per YouTube video, newest first. It is a second view of the same lines, not a copy. */
-export function videoFolders(lines: OneLiner[]): VideoFolder[] {
+export function videoFolders(lines: OneLiner[], infos: VideoInfo[]): VideoFolder[] {
   const byUrl = new Map<string, VideoFolder>();
   for (const l of lines) {
     for (const { url, video, at } of sourcesOf(l)) {
       if (!video) continue;
       const known = byUrl.get(url);
       if (known) known.lines.push(l);
-      else byUrl.set(url, { url, title: video, at, lines: [l] });
+      else byUrl.set(url, { ...infos.find((i) => i.url === url), url, title: video, at, lines: [l] });
     }
   }
   return [...byUrl.values()].sort((x, y) => y.at - x.at);
+}
+
+export interface VideoGroup {
+  title: string;
+  videos: VideoFolder[];
+  /** The lines of all its videos, each once. */
+  lines: OneLiner[];
+}
+
+/** The reader's folders of videos. Like every own folder, one lasts as long as something is in it. */
+export const groupsOf = (videos: VideoFolder[]): VideoGroup[] =>
+  [...new Set(videos.flatMap((v) => v.group ?? []))].map((title) => {
+    const inside = videos.filter((v) => v.group === title);
+    return { title, videos: inside, lines: [...new Set(inside.flatMap((v) => v.lines))] };
+  });
+
+/** Spells a folder of videos the way it is already spelt. Nothing for an empty name. */
+export function settleGroup(name: string, videos: VideoFolder[]): string | undefined {
+  const wanted = name.trim().slice(0, 60);
+  return videos.find((v) => v.group?.toLowerCase() === wanted.toLowerCase())?.group ?? (wanted || undefined);
 }
 
 // ---- The same fact from several places ----
@@ -317,13 +345,11 @@ export const formatDate = (iso: string) =>
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-/** A folder, a topic in it, or a video; null is the whole list. */
-export type PdfPlace = { folder: string; topic?: string } | { video: string } | null;
+/** A folder, a topic in it, or one or more videos; null is the whole list. */
+export type PdfPlace = { folder: string; topic?: string } | { title: string; videos: VideoFolder[] } | null;
 
 export function placePdfHtml(place: PdfPlace, lines: OneLiner[], folders: Folder[], feed: IcarFeed | null): string {
-  if (place && 'video' in place) {
-    return oneLinersPdfHtml(videoFolders(lines).filter((v) => v.url === place.video), null);
-  }
+  if (place && 'videos' in place) return oneLinersPdfHtml(place.videos, null, place.title);
   if (place?.topic) {
     return oneLinersPdfHtml(topicsOf(lines.filter((l) => l.folder === place.folder)).filter((t) => t.title === place.topic), null);
   }
@@ -333,9 +359,9 @@ export function placePdfHtml(place: PdfPlace, lines: OneLiner[], folders: Folder
 }
 
 /** A5 pages with one column, so the text stays readable on a phone without zooming. */
-function oneLinersPdfHtml(sections: Topic[], feed: IcarFeed | null): string {
+function oneLinersPdfHtml(sections: Topic[], feed: IcarFeed | null, name = 'all folders'): string {
   const total = sections.reduce((n, s) => n + s.lines.length, 0);
-  const title = sections.length === 1 ? `One-Liners: ${sections[0].title}` : 'One-Liners: all folders';
+  const title = `One-Liners: ${sections.length === 1 ? sections[0].title : name}`;
   const body = sections.map((s) => {
     const topics = topicsOf(s.lines);
     const lists = topics.map(

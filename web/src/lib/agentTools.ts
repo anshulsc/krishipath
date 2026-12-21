@@ -11,18 +11,18 @@ import { SKILLS } from './agentSkills';
 import { loadChapter } from './data';
 import { DEFAULT_PDF_OPTIONS, exportChapterAsPdf, printHtml } from './exportChapterPdf';
 import { readWebPage, runLiveWebSearch, type WebSourceRef } from './gemini';
-import { addLines, lineState, linesReady, removeLines, saveLines, setLineState, type Open } from './lineStore';
-import { aiErrorMessage, lessonText, youtubeId } from './oneLinerAi';
+import { addLines, lineState, linesReady, removeLines, saveLines, saveVideos, setLineState, type Open } from './lineStore';
+import { aiErrorMessage, lessonText, playlistId, youtubeId } from './oneLinerAi';
 import {
   loadIcarFeed,
   placePdfHtml,
   repeatsIn,
   settleFolder,
+  settleGroup,
   settleTopic,
   similarLines,
   suggestPlaces,
   topicsOf,
-  videoFolders,
   sourcesOf,
   type OneLiner,
   type PdfPlace,
@@ -362,7 +362,7 @@ const TOOLS: Record<string, Tool> = {
               folder: f.title,
               topics: topicsOf(state.lines.filter((l) => l.folder === f.id)).map((t) => `${t.title} (${t.lines.length})`),
             })),
-            videos: videoFolders(state.lines).map((v) => ({ title: v.title, url: v.url, lines: v.lines.length })),
+            videos: state.videos.map((v) => ({ title: v.title, url: v.url, lines: v.lines.length, channel: v.channel, playlist: v.playlist, in_folder: v.group })),
           },
         };
       }
@@ -526,12 +526,35 @@ const TOOLS: Record<string, Tool> = {
   },
 
   rename_place: {
-    description: 'Rename a topic, move a whole topic to another folder, or rename a folder the student made. If the new name exists already, the two are joined.',
-    parameters: { folder: text('Folder now'), topic: text('Topic now; leave out for a folder'), new_name: text('New name'), new_folder: text('Folder to move the topic to') },
-    required: ['folder'],
+    description:
+      'Rename a topic, move a whole topic to another folder, or rename a folder the student made. If the new name exists already, the two are joined. Or, with videos: put YouTube videos that belong together into the folder new_name; without new_name they stand alone again.',
+    parameters: {
+      videos: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'Links of YouTube videos that have one-liners; then only new_name counts' },
+      folder: text('Folder now'),
+      topic: text('Topic now; leave out for a folder'),
+      new_name: text('New name'),
+      new_folder: text('Folder to move the topic to'),
+    },
     doing: () => 'Renaming',
     run: async (a) => {
-      const { lines } = await signedIn();
+      const { lines, videos } = await signedIn();
+      if (Array.isArray(a.videos) && a.videos.length) {
+        const inside = a.videos.map((link) => {
+          const video = videos.find((v) => youtubeId(v.url) === youtubeId(str(link)));
+          if (!video) throw new Slip(`${str(link)} has no one-liners yet. See list_one_liners for the videos.`);
+          return video;
+        });
+        const group = settleGroup(str(a.new_name), videos);
+        const before = inside.map(({ url, group, channel, playlist }) => ({ url, group, channel, playlist }));
+        await saved(saveVideos(before.map((v) => ({ ...v, group }))));
+        return {
+          label: group ? `Put ${count(inside.length, 'video')} into ${group}` : `Took ${count(inside.length, 'video')} out of the folder`,
+          details: inside.map((v) => v.title),
+          open: { oneLiners: group ? { group } : null },
+          undo: () => refusal(saveVideos(before)),
+          result: { videos: inside.length, folder: group ?? null },
+        };
+      }
       const folder = folderOf(need(a, 'folder'));
       const topic = str(a.topic).toLowerCase();
       if (!topic && !folder.own) throw new Slip(`${folder.title} is a fixed folder and keeps its name. Its topics can be renamed.`);
@@ -569,7 +592,7 @@ const TOOLS: Record<string, Tool> = {
       setLineState({
         open: null,
         request: {
-          ...(videoId ? { videoId } : { leafId: lesson!.leafId! }),
+          ...(videoId ? { videoId, playlistId: playlistId(link) } : { leafId: lesson!.leafId! }),
           folder,
           topic: str(a.topic) || undefined,
           onDone: (report) => app.report(`${videoId ? 'The video' : lessonName(lesson!)}: ${report}`, open),
@@ -817,6 +840,7 @@ const TOOLS: Record<string, Tool> = {
       folder: text('Open this one-liner folder'),
       topic: text('Topic in the folder'),
       video_url: text('Open the one-liners of this YouTube video'),
+      video_folder: text('Open this folder of YouTube videos'),
     },
     doing: () => 'Opening the page',
     run: async (a, app) => {
@@ -832,10 +856,16 @@ const TOOLS: Record<string, Tool> = {
         target = { chapterId: chapter.unitId, chapterTab: str(a.chapter_tab) || 'notes' };
         name = chapter.title;
       } else if (str(a.video_url)) {
-        const video = videoFolders((await linesReady(4000)).lines).find((v) => youtubeId(v.url) === youtubeId(str(a.video_url)));
+        const video = (await linesReady(4000)).videos.find((v) => youtubeId(v.url) === youtubeId(str(a.video_url)));
         if (!video) throw new Slip('This video has no one-liners yet. Use make_one_liners.');
         target = { oneLiners: { video: video.url } };
         name = video.title;
+      } else if (str(a.video_folder)) {
+        const { videos } = await linesReady(4000);
+        const group = settleGroup(str(a.video_folder), videos)!;
+        if (!videos.some((v) => v.group === group)) throw new Slip('There is no such folder of videos. See list_one_liners.');
+        target = { oneLiners: { group } };
+        name = group;
       } else if (str(a.folder)) {
         const { lines, folders } = await linesReady(4000);
         const folder = settleFolder(str(a.folder), folders);

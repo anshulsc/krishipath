@@ -4,6 +4,7 @@ import {
   IndianRupee, Landmark, Loader2, Mic, Newspaper, Pencil, PenLine, Plus, Scale, Sparkles, Square, Theater, Wheat, type LucideIcon,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { AskForFolders, IdeaCard, Thumbnail, useVideoIdeas } from './VideoIdeas';
 import { disagrees, LineDetails, LineHistory, noteOn } from './LineHistory';
 import { FIELD, ICON_BUTTON, PRIMARY, SECONDARY } from './ui';
 import { printHtml } from '../lib/exportChapterPdf';
@@ -19,12 +20,13 @@ import {
   MAX_RECORDING_MS,
   micErrorMessage,
   PART_SECONDS,
+  playlistId,
   SHORTEST_PART,
   startRecording,
+  videoFacts,
   videoLength,
   videoPart,
   videoProgress,
-  videoTitle,
   videoUrl,
   youtubeId,
   type Material,
@@ -35,6 +37,7 @@ import {
   loadCloud,
   removeLines,
   saveLines,
+  saveVideos,
   setLineState,
   startLines,
   stored,
@@ -46,19 +49,22 @@ import {
 import {
   FOLDERS,
   formatDate,
+  groupsOf,
   loadIcarFeed,
   ownFolder,
   placePdfHtml,
   settleFolder,
+  settleGroup,
   settleTopic,
   suggestPlaces,
   topicsOf,
-  videoFolders,
   withoutVideo,
   type Folder,
   type IcarFeed,
   type OneLiner,
   type VideoFolder,
+  type VideoGroup,
+  type VideoInfo,
 } from '../lib/oneLiners';
 
 /** Something to make lines from. A video is given by its id and length and cut into parts on the way. */
@@ -97,11 +103,11 @@ const Notice = ({ children }: { children: React.ReactNode }) => (
 
 export default function OneLiners() {
   const { state } = useApp();
-  const { lines, folders: known, user, error, open, working, justAdded, request } = useLineState();
+  const { lines, folders: known, videos, user, error, open, working, justAdded, request } = useLineState();
   const [feed, setFeed] = useState<IcarFeed | null>(null);
   const [naming, setNaming] = useState<'new' | 'edit' | null>(null);
   const [done, setDone] = useState('');
-  const [deleted, setDeleted] = useState<OneLiner[]>([]); // the last deletion, for Undo
+  const [undo, setUndo] = useState<{ said: string; run: () => void } | null>(null); // the last change that can be taken back
   const [covered, setCovered] = useState(false); // answers hidden, for recall
   const [failedJob, setFailedJob] = useState<Job | null>(null);
   const stopRequested = useRef(false);
@@ -118,8 +124,10 @@ export default function OneLiners() {
   // The assistant can open another place while a name is being typed.
   useEffect(() => setNaming(null), [open]);
 
-  const videos = useMemo(() => videoFolders(lines), [lines]);
+  const suggested = useVideoIdeas();
+  const groups = useMemo(() => groupsOf(videos), [videos]);
   const video = open && 'video' in open ? videos.find((v) => v.url === open.video) : undefined;
+  const group = open && 'group' in open ? groups.find((g) => g.title === open.group) : undefined;
   const inHistory = !!open && 'history' in open;
   const at = open && 'folder' in open ? open : null;
   // Without lines only a folder or topic just named stays open; otherwise the page above it shows.
@@ -131,14 +139,14 @@ export default function OneLiners() {
     ? (topics.find((t) => t.title === at.topic) ?? (at.named ? { title: at.topic, lines: [] } : undefined))
     : undefined;
   const single = topic ?? video;
-  const current = single ?? base;
-  const shown = single ? single.lines : folder ? lines.filter((l) => l.folder === folder) : lines;
+  const current = single ?? group ?? base;
+  const shown = single || group ? (single ?? group)!.lines : folder ? lines.filter((l) => l.folder === folder) : lines;
 
   const go = (to: Open) => {
     setLineState({ open: to });
     setNaming(null);
     setDone('');
-    setDeleted([]);
+    setUndo(null);
     window.scrollTo(0, 0);
   };
 
@@ -149,11 +157,21 @@ export default function OneLiners() {
   const remove = (gone: OneLiner[]) => {
     removeLines(gone);
     setDone('');
-    setDeleted(gone);
+    setUndo({ said: `${count(gone.length)} deleted.`, run: () => saveLines(gone) });
   };
   const addMade = (made: Omit<OneLiner, 'id' | 'at'>[]) => {
-    setDeleted([]);
+    setUndo(null);
     return addLines(made);
+  };
+
+  const infoOf = ({ url, group, channel, playlist }: VideoFolder): VideoInfo => ({ url, group, channel, playlist });
+  /** Puts videos into a folder of videos, or out of theirs. The lines stay where they are. */
+  const putTogether = (inside: VideoFolder[], name: string | undefined) => {
+    const before = inside.map(infoOf);
+    saveVideos(before.map((v) => ({ ...v, group: name })));
+    setDone('');
+    const which = inside.length === 1 ? 'The video is' : `${inside.length} videos are`;
+    setUndo({ said: name ? `${which} now in ${name}.` : `${which} on ${inside.length === 1 ? 'its' : 'their'} own again. No line was deleted.`, run: () => saveVideos(before) });
   };
 
   /** Counts down in the status line; ends early when the reader presses Stop. */
@@ -256,12 +274,14 @@ export default function OneLiners() {
     return nothing;
   };
 
-  const startVideo = async (id: string, into = folder): Promise<string> => {
+  const startVideo = async (id: string, playlist?: string, into = folder): Promise<string> => {
     setWorking('Looking up the video');
-    const [length, title] = await Promise.all([videoLength(id), videoTitle(id)]);
+    const [length, { title, ...facts }] = await Promise.all([videoLength(id), videoFacts(id, playlist)]);
     setWorking('');
     const url = videoUrl(id);
     const before = videos.find((v) => v.url === url);
+    // Pasted inside a folder of videos, it goes in there.
+    saveVideos([{ url, group: group?.title ?? before?.group, channel: facts.channel ?? before?.channel, playlist: facts.playlist ?? before?.playlist }]);
     const progress = before && videoProgress(url);
     if (progress?.done) {
       const already = 'This video is already done. Its lines are below.';
@@ -273,7 +293,7 @@ export default function OneLiners() {
   };
 
   const answer = async (r: LineRequest) => {
-    if ('videoId' in r) return startVideo(r.videoId, r.folder);
+    if ('videoId' in r) return startVideo(r.videoId, r.playlistId, r.folder);
     return run({ materials: [await lessonMaterial(r.leafId)], folder: r.folder, topic: r.topic, next: 0 });
   };
   useEffect(() => {
@@ -292,7 +312,7 @@ export default function OneLiners() {
       .then((materials) => run({ materials, folder, topic: topic!.title, next: 0 }))
       .catch((e) => setError(e.message));
 
-  /** Applies a new name: to a folder or topic about to be started, or to all lines of the open one. */
+  /** Applies a new name: to a folder or topic about to be started, or to the open one. A topic or video can move to another folder too. */
   const rename = (name: string, inFolder: string) => {
     if (naming === 'new') {
       if (!folder) return go({ folder: settleFolder(name, folders).id, named: true });
@@ -300,8 +320,15 @@ export default function OneLiners() {
     }
     if (video) {
       const named = (x: { url?: string; video?: string }) => (x.url === video.url ? name : x.video);
-      saveLines(video.lines.map((l) => ({ ...l, video: named(l), also: l.also?.map((s) => ({ ...s, video: named(s) })) })));
+      if (name !== video.title) saveLines(video.lines.map((l) => ({ ...l, video: named(l), also: l.also?.map((s) => ({ ...s, video: named(s) })) })));
+      const to = settleGroup(inFolder, videos);
+      if (to !== video.group) putTogether([video], to);
       return setNaming(null);
+    }
+    if (group) {
+      const to = settleGroup(name, videos.filter((v) => v.group !== group.title));
+      saveVideos(group.videos.map((v) => ({ ...infoOf(v), group: to })));
+      return go({ group: to! });
     }
     if (topic) {
       const title = settleTopic(name, inFolder, lines.filter((l) => !topic.lines.includes(l)));
@@ -312,19 +339,22 @@ export default function OneLiners() {
     saveLines(shown.map((l) => ({ ...l, folder: id })));
     go({ folder: id });
   };
+  const above: Open = topic ? { folder: folder! } : video?.group ? { group: video.group } : null;
   const removeOpen = () => {
-    go(topic ? { folder: folder! } : null);
+    go(above);
+    if (group) return putTogether(group.videos, undefined);
     if (!video) return remove(shown);
     keepVideoProgress(video.url, undefined);
     // A fact that another video or the ready-made list gives too stays, without this video.
     const left = shown.map((l) => withoutVideo(l, video.url));
     remove(shown.filter((_, i) => !left[i]));
     saveLines(left.filter((l) => l !== null));
-    setDeleted(shown);
+    setUndo({ said: `${count(shown.length)} deleted.`, run: () => saveLines(shown) });
   };
 
   const exportPdf = () => {
-    const place = video ? { video: video.url } : folder ? { folder, topic: topic?.title } : null;
+    const inside = video ? [video] : group?.videos;
+    const place = inside ? { title: current!.title, videos: inside } : folder ? { folder, topic: topic?.title } : null;
     printHtml(placePdfHtml(place, lines, folders, feed));
   };
 
@@ -369,17 +399,17 @@ export default function OneLiners() {
         {(current || inHistory) && (
           <button
             type="button"
-            onClick={() => go(topic ? { folder: folder! } : null)}
+            onClick={() => go(above)}
             className="-ml-1 mb-2 min-h-9 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" /> {topic ? base!.title : 'All folders'}
+            <ArrowLeft className="w-4 h-4" /> {topic ? base!.title : (video?.group ?? 'All folders')}
           </button>
         )}
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
           <div>
             <h1 className="font-editorial text-[1.75rem] sm:text-4xl leading-tight font-bold break-words">{current?.title ?? (inHistory ? 'History' : 'One-Liners')}</h1>
             <p className="text-sm text-[var(--ink-muted)] mt-1">
-              {inHistory ? 'What was added, changed and deleted, and by whom' : count(shown.length)}
+              {inHistory ? 'What was added, changed and deleted, and by whom' : `${group ? `${countVideos(group.videos.length)}, ` : ''}${count(shown.length)}`}
               {!current && !inHistory && ' for last-minute reading'}
               {video && (
                 <>
@@ -387,6 +417,7 @@ export default function OneLiners() {
                   <a href={video.url} target="_blank" rel="noreferrer" className="underline underline-offset-2">
                     watch on YouTube
                   </a>
+                  {video.channel && ` (${video.channel})`}
                 </>
               )}
               {folder === 'icar' && !topic && feed && (
@@ -415,7 +446,7 @@ export default function OneLiners() {
                 {covered ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />} {covered ? 'Show answers' : 'Cover answers'}
               </button>
             )}
-            {user && (single || base?.own) && shown.length > 0 && (
+            {user && (single || group || base?.own) && shown.length > 0 && (
               <button type="button" onClick={() => setNaming('edit')} aria-label={topic ? 'Edit topic' : 'Edit folder'} className={TOOL}>
                 <Pencil className="w-4 h-4" /> Edit
               </button>
@@ -438,7 +469,9 @@ export default function OneLiners() {
           maxLength={video ? 200 : (naming === 'new' ? folder : topic) ? 60 : 30}
           folder={naming === 'edit' && topic ? folder! : undefined}
           folders={folders}
-          deletes={naming === 'edit' ? shown.length : 0}
+          group={video && (video.group ?? '')}
+          groups={groups}
+          removes={naming === 'new' ? '' : group ? 'Take the folder apart' : `Delete all ${count(shown.length)}`}
           onSave={rename}
           onDelete={removeOpen}
           onCancel={() => setNaming(null)}
@@ -460,6 +493,12 @@ export default function OneLiners() {
         </nav>
       )}
 
+      {group && (
+        <nav aria-label="Videos">
+          <VideoRows videos={group.videos} onOpen={go} />
+        </nav>
+      )}
+
       {user === null && <SignIn />}
       {inHistory && <LineHistory />}
       {user && !inHistory && (
@@ -472,7 +511,9 @@ export default function OneLiners() {
           hint={
             !current
               ? 'Each new line goes into the right folder by itself. A YouTube video also gets a folder of its own.'
-              : shown.length
+              : group
+                ? `A YouTube video you add here goes into ${group.title}. Other lines go into the right topic by themselves.`
+                : shown.length
                 ? `New lines go into ${current.title}.`
                 : `${current.title} is saved with its first line.`
           }
@@ -498,15 +539,15 @@ export default function OneLiners() {
           )}
         </Notice>
       )}
-      {(done || deleted.length > 0) && !error && (
+      {(done || undo) && !error && (
         <p role="status" className="text-sm rounded-md px-3 py-2 bg-[var(--fact-bg)] text-[var(--fact-ink)]">
-          {done || `${count(deleted.length)} deleted.`}
+          {done || undo!.said}
           {!done && (
             <button
               type="button"
               onClick={() => {
-                saveLines(deleted);
-                setDeleted([]);
+                undo!.run();
+                setUndo(null);
               }}
               className="ml-2 font-semibold underline cursor-pointer"
             >
@@ -526,6 +567,12 @@ export default function OneLiners() {
           </button>
         </div>
       )}
+
+      {suggested.ideas
+        .filter((idea) => !working && (video ? idea.videos.includes(video) : !current && !inHistory))
+        .map((idea) => (
+          <IdeaCard key={idea.folder} idea={idea} onAccept={() => putTogether(idea.videos, idea.folder)} onDrop={() => suggested.drop(idea)} />
+        ))}
 
       {!inHistory && list(
         'Just added',
@@ -550,7 +597,17 @@ export default function OneLiners() {
             </React.Fragment>
           ))}
 
-      {!current && !inHistory && <FolderList lines={lines} folders={folders} videos={videos} onOpen={go} />}
+      {!current && !inHistory && (
+        <FolderList
+          lines={lines}
+          folders={folders}
+          videos={videos}
+          groups={groups}
+          sorter={suggested.possible && !working && <AskForFolders asking={suggested.asking} onAsk={suggested.ask} className={TOOL} />}
+          answer={suggested.answer}
+          onOpen={go}
+        />
+      )}
       {!current && !inHistory && user && <ShortTopics lines={lines} onOpen={go} />}
       {folder === 'icar' && !topic && feed && (
         <IcarNews
@@ -577,15 +634,21 @@ function NameForm(props: {
   label: string;
   start: string;
   maxLength: number;
+  /** Of a topic: the folder it is in. */
   folder?: string;
   folders: Folder[];
-  deletes: number;
+  /** Of a video: the folder of videos it is in, or empty. */
+  group?: string;
+  groups: VideoGroup[];
+  /** What the button that takes the place away says, or empty. */
+  removes: string;
   onSave: (name: string, folder: string) => void;
   onDelete: () => void;
   onCancel: () => void;
 }) {
   const [name, setName] = useState(props.start);
-  const [folder, setFolder] = useState(props.folder ?? '');
+  const [folder, setFolder] = useState(props.folder ?? props.group ?? '');
+  const known = useId();
   return (
     <form
       className="rounded-[20px] border border-[var(--border-strong)] p-4 space-y-2"
@@ -596,6 +659,16 @@ function NameForm(props: {
     >
       <input className={FIELD} value={name} onChange={(e) => setName(e.target.value)} aria-label={props.label} placeholder={props.label} maxLength={props.maxLength} required pattern=".*\S.*" autoFocus />
       {props.folder && <FolderSelect value={folder} folders={props.folders} onChange={setFolder} />}
+      {props.group !== undefined && (
+        <>
+          <input className={FIELD} value={folder} onChange={(e) => setFolder(e.target.value)} aria-label="Folder for this video" placeholder="Folder for this and similar videos (optional)" maxLength={60} list={known} />
+          <datalist id={known}>
+            {props.groups.map((g) => (
+              <option key={g.title} value={g.title} />
+            ))}
+          </datalist>
+        </>
+      )}
       <div className="flex flex-wrap gap-2">
         <button type="submit" className={PRIMARY}>
           {props.start ? 'Save' : 'Create'}
@@ -603,9 +676,9 @@ function NameForm(props: {
         <button type="button" onClick={props.onCancel} className={SECONDARY}>
           Cancel
         </button>
-        {props.deletes > 0 && (
+        {props.removes && (
           <button type="button" onClick={props.onDelete} className={`${SECONDARY} ml-auto text-[var(--trap-ink)]`}>
-            Delete all {count(props.deletes)}
+            {props.removes}
           </button>
         )}
       </div>
@@ -648,10 +721,12 @@ function ShortTopics({ lines, onOpen }: { lines: OneLiner[]; onOpen: (to: Open) 
   );
 }
 
-function FolderList(props: { lines: OneLiner[]; folders: Folder[]; videos: VideoFolder[]; onOpen: (to: Open) => void }) {
-  const { lines, folders, videos, onOpen } = props;
-  const row = (to: Open, sign: React.ReactNode, title: string, hint: string, total: number, own = 0) => (
-    <button type="button" onClick={() => onOpen(to)} className="w-full flex items-center gap-3.5 py-2.5 px-2 -mx-2 rounded-xl text-left hover:bg-[var(--bg-subtle)] cursor-pointer">
+const countVideos = (n: number) => `${n} ${n === 1 ? 'video' : 'videos'}`;
+
+function PlaceRow(props: { sign: React.ReactNode; title: string; hint: string; total: number; own?: number; onOpen: () => void }) {
+  const { sign, title, hint, total, own = 0, onOpen } = props;
+  return (
+    <button type="button" onClick={onOpen} className="w-full flex items-center gap-3.5 py-2.5 px-2 -mx-2 rounded-xl text-left hover:bg-[var(--bg-subtle)] cursor-pointer">
       {sign}
       <span className="flex-1 min-w-0">
         <span className="block font-semibold leading-snug text-[var(--ink-primary)] break-words line-clamp-2">{title}</span>
@@ -663,28 +738,71 @@ function FolderList(props: { lines: OneLiner[]; folders: Folder[]; videos: Video
       </span>
     </button>
   );
+}
+
+/** Folders of videos first, then single videos. */
+function VideoRows({ groups = [], videos, onOpen }: { groups?: VideoGroup[]; videos: VideoFolder[]; onOpen: (to: Open) => void }) {
+  return (
+    <ul className="grid sm:grid-cols-2 gap-x-10">
+      {groups.map((g) => {
+        const channels = new Set(g.videos.map((v) => v.channel));
+        const by = channels.size === 1 ? g.videos[0].channel : undefined;
+        return (
+          <li key={g.title}>
+            <PlaceRow
+              sign={<Thumbnail url={g.videos[0].url} stacked />}
+              title={g.title}
+              hint={[countVideos(g.videos.length), by].filter(Boolean).join(', ')}
+              total={g.lines.length}
+              onOpen={() => onOpen({ group: g.title })}
+            />
+          </li>
+        );
+      })}
+      {videos.map((v) => {
+        const progress = videoProgress(v.url);
+        const added = `Added ${new Date(v.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}`;
+        return (
+          <li key={v.url}>
+            <PlaceRow
+              sign={<Thumbnail url={v.url} />}
+              title={v.title}
+              hint={progress && !progress.done ? `${added}, done up to ${clock(progress.next)}` : added}
+              total={v.lines.length}
+              onOpen={() => onOpen({ video: v.url })}
+            />
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function FolderList(props: {
+  lines: OneLiner[];
+  folders: Folder[];
+  videos: VideoFolder[];
+  groups: VideoGroup[];
+  /** Button that asks for folders of videos, and what came of it when there is nothing to suggest. */
+  sorter: React.ReactNode;
+  answer: string;
+  onOpen: (to: Open) => void;
+}) {
+  const { lines, folders, videos, groups, sorter, answer, onOpen } = props;
   return (
     <div className="space-y-7">
       {videos.length > 0 && (
         <section>
-          <h2 className="font-editorial text-lg font-semibold mb-1">From YouTube</h2>
-          <ul className="grid sm:grid-cols-2 gap-x-10">
-            {videos.map((v) => {
-              const progress = videoProgress(v.url);
-              const added = `Added ${new Date(v.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}`;
-              return (
-                <li key={v.url}>
-                  {row(
-                    { video: v.url },
-                    <img src={`https://i.ytimg.com/vi/${youtubeId(v.url)}/mqdefault.jpg`} alt="" loading="lazy" className="w-20 h-11 shrink-0 rounded-lg object-cover bg-[var(--bg-subtle)]" />,
-                    v.title,
-                    progress && !progress.done ? `${added}, done up to ${clock(progress.next)}` : added,
-                    v.lines.length
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-1">
+            <h2 className="font-editorial text-lg font-semibold">From YouTube</h2>
+            {sorter}
+          </div>
+          {answer && (
+            <p role="status" className="text-sm text-[var(--ink-muted)] mb-1">
+              {answer}
+            </p>
+          )}
+          <VideoRows groups={groups} videos={videos.filter((v) => !v.group)} onOpen={onOpen} />
         </section>
       )}
       <section>
@@ -695,16 +813,18 @@ function FolderList(props: { lines: OneLiner[]; folders: Folder[]; videos: Video
             const Icon = FOLDER_ICONS[f.id] ?? FolderIcon;
             return (
               <li key={f.id}>
-                {row(
-                  { folder: f.id },
-                  <span className="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center bg-[var(--accent-tint)] text-[var(--accent-default)]">
-                    <Icon className="w-5 h-5" strokeWidth={1.75} />
-                  </span>,
-                  f.title,
-                  f.hint,
-                  inFolder.length,
-                  f.own ? 0 : inFolder.filter((l) => l.at).length
-                )}
+                <PlaceRow
+                  sign={
+                    <span className="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center bg-[var(--accent-tint)] text-[var(--accent-default)]">
+                      <Icon className="w-5 h-5" strokeWidth={1.75} />
+                    </span>
+                  }
+                  title={f.title}
+                  hint={f.hint}
+                  total={inFolder.length}
+                  own={f.own ? 0 : inFolder.filter((l) => l.at).length}
+                  onOpen={() => onOpen({ folder: f.id })}
+                />
               </li>
             );
           })}
@@ -921,7 +1041,7 @@ function AddBox(props: {
   working: string;
   onStop: () => void;
   onMaterials: (materials: Material[]) => void;
-  onVideo: (id: string) => void;
+  onVideo: (id: string, playlist?: string) => void;
   /** Set when the open topic has a lesson in the book. */
   onBook?: () => void;
   onError: (message: string) => void;
@@ -940,7 +1060,7 @@ function AddBox(props: {
   const submitText = () => {
     onError('');
     const id = youtubeId(text);
-    if (id) onVideo(id);
+    if (id) onVideo(id, playlistId(text));
     else onMaterials([{ kind: 'text', parts: [{ text }] }]);
     setText('');
   };

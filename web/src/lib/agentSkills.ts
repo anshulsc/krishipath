@@ -117,8 +117,9 @@ export const SKILLS: Skill[] = [
     when: 'the student wants the list cleaned, checked or sorted',
     guide: `1. list_one_liners with only "possible_repeats". Two lines are a repeat only if they ask the same fact; lines that merely look alike (MSP of wheat, MSP of gram) stay.
 2. list_one_liners with only "answers_to_check". Check each in the book or on the web, correct it with edit_one_liners and answer_checked true.
-3. Show the student what you want to delete or join, and ask once before deleting. Moving a line to a better topic needs no question.
-4. Finish with what changed, in numbers.`,
+3. If videos that stand alone belong together (same playlist, subject or teacher), name the folder you would make and ask. After a yes, rename_place with their links.
+4. Show the student what you want to delete or join, and ask once before deleting. Moving a line to a better topic needs no question.
+5. Finish with what changed, in numbers.`,
   },
   {
     id: 'fix-weak',

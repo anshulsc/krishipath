@@ -14,7 +14,6 @@ import { canDictate, dictate as listen } from '../lib/dictation';
 import { GeminiLiveVoiceClient, type VoiceStatus } from '../lib/geminiLive';
 import { startLines, useLineState } from '../lib/lineStore';
 import { aiErrorMessage } from '../lib/oneLinerAi';
-import { videoFolders } from '../lib/oneLiners';
 import type { UserSettings } from '../types';
 import { MessageView, plainText, speak, Working } from './ChatFeed';
 import { ChatList } from './ChatList';
@@ -62,7 +61,7 @@ export function GeminiDock() {
   const appValue = useApp();
   const { state, activeTab, activeContext, aiOpen, setAiOpen, aiDockTab, setAiDockTab, pendingAiAction, clearPendingAiAction, updateSettings, setSettingsModalOpen } = appValue;
   const { settings } = state;
-  const { working: lineJob, user, open: openPlace, folders, lines } = useLineState();
+  const { working: lineJob, user, open: openPlace, folders, videos } = useLineState();
 
   const [chats, setChats] = useState<Chat[]>(loadChats);
   const [chatId, setChatId] = useState(chats[0].id);
@@ -306,7 +305,7 @@ export function GeminiDock() {
       voiceName: settings.voiceName,
       systemInstruction: instructions,
       tools: toolDeclarations(web),
-      opening: skill && (skill.ask.endsWith(': ') ? `Help me with this: ${skill.title}. Ask me what you need.` : skill.ask),
+      opening: !skill ? 'Greet me in one short sentence and ask what to do.' : skill.ask.endsWith(': ') ? `Help me with this: ${skill.title}. Ask me what you need.` : skill.ask,
       callbacks: {
         onStatusChange: (status, message = '') => setVoice({ status, message }),
         onMicLevel: setMicLevel,
@@ -433,8 +432,10 @@ export function GeminiDock() {
     openPlace && 'folder' in openPlace
       ? (openPlace.topic ?? folders.find((f) => f.id === openPlace.folder)?.title)
       : openPlace && 'video' in openPlace
-        ? videoFolders(lines).find((v) => v.url === openPlace.video)?.title
-        : undefined;
+        ? videos.find((v) => v.url === openPlace.video)?.title
+        : openPlace && 'group' in openPlace
+          ? openPlace.group
+          : undefined;
   const here = suggestionsFor(activeTab, activeContext ? `§${activeContext.sectionNum} ${activeContext.leafTitle}` : undefined, place);
   const days = Math.ceil((Date.parse(settings.examDate) - Date.now()) / 86_400_000);
 

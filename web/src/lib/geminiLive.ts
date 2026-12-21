@@ -1,4 +1,4 @@
-import { GoogleGenAI, Modality, ThinkingLevel, type FunctionDeclaration } from '@google/genai';
+import { GoogleGenAI, Modality, type FunctionDeclaration } from '@google/genai';
 import { arrayBufferToBase64 } from './oneLinerAi';
 import { DEFAULT_LIVE_MODEL } from './storage';
 
@@ -24,16 +24,27 @@ function base64ToInt16(base64: string): Int16Array {
   return new Int16Array(bytes.buffer);
 }
 
+const MICROPHONE_ERRORS: Record<string, string> = {
+  NotAllowedError: 'The microphone is blocked. Allow it for this site in the browser, then try again.',
+  NotFoundError: 'No microphone was found on this device.',
+  NotReadableError: 'Another app is using the microphone. Close it, then try again.',
+  TypeError: 'The browser only allows the microphone on a secure (https) address.',
+};
+
+const within = <T>(seconds: number, work: Promise<T>, otherwise: string) =>
+  Promise.race([work, new Promise<never>((_, fail) => setTimeout(() => fail(new Error(otherwise)), seconds * 1000))]);
+
+/** One call. Make it inside the tap that starts it: phones keep the sound off in an AudioContext made later. */
 export class GeminiLiveVoiceClient {
   private session: Awaited<ReturnType<GoogleGenAI['live']['connect']>> | null = null;
   private inputCtx: AudioContext | null = null;
-  private outputCtx: AudioContext | null = null;
+  private outputCtx: AudioContext | null = new AudioContext({ sampleRate: 24000 });
   private stream: MediaStream | null = null;
   private workletNode: AudioWorkletNode | null = null;
   private scriptNode: ScriptProcessorNode | null = null;
   private nextPlayTime = 0;
   private activeSources: AudioBufferSourceNode[] = [];
-  private isMuted = false;
+  private muted = false;
   private stopped = false;
 
   async start(params: {
@@ -42,13 +53,12 @@ export class GeminiLiveVoiceClient {
     voiceName: string;
     systemInstruction: string;
     tools: FunctionDeclaration[];
-    /** Said for the student right after connecting, so that the call starts with a task. */
-    opening?: string;
+    /** Said for the student right after connecting, so that the assistant speaks first. */
+    opening: string;
     callbacks: LiveVoiceCallbacks;
   }) {
     const { apiKey, liveModel, voiceName, systemInstruction, tools, opening, callbacks } = params;
 
-    this.stopped = false;
     callbacks.onStatusChange('connecting', 'Connecting');
 
     // Request microphone access first
@@ -60,30 +70,31 @@ export class GeminiLiveVoiceClient {
           autoGainControl: true,
         },
       });
-    } catch {
-      callbacks.onStatusChange('error', 'The microphone is blocked. Allow it for this site in the browser, then try again.');
+    } catch (e) {
+      if (this.stopped) return;
+      this.stop();
+      const { name, message } = e as Error;
+      callbacks.onStatusChange('error', MICROPHONE_ERRORS[name] ?? message);
       return;
     }
     if (this.stopped) return this.stop(); // ended while the browser was asking for the microphone
+    this.setMuted(this.muted);
 
     const ai = new GoogleGenAI({
       apiKey,
       httpOptions: { apiVersion: 'v1beta' },
     });
 
-    this.outputCtx = new AudioContext({ sampleRate: 24000 });
-    this.nextPlayTime = this.outputCtx.currentTime;
-
-    const modelToUse = liveModel || DEFAULT_LIVE_MODEL;
-    const supportsThinkingLevel =
-      modelToUse.toLowerCase().startsWith('gemini-4') ||
-      modelToUse.toLowerCase().startsWith('gemini-3');
     let currentModelText = '';
     let currentUserText = '';
+    const cancelled = new Set<string | undefined>();
+
+    let setupDone = () => {};
+    const ready = new Promise<void>((resolve) => (setupDone = resolve));
 
     try {
-      this.session = await ai.live.connect({
-        model: modelToUse,
+      const opened = ai.live.connect({
+        model: liveModel || DEFAULT_LIVE_MODEL,
         config: {
           responseModalities: [Modality.AUDIO],
           speechConfig: {
@@ -91,9 +102,7 @@ export class GeminiLiveVoiceClient {
               prebuiltVoiceConfig: { voiceName: voiceName || 'Kore' },
             },
           },
-          ...(supportsThinkingLevel
-            ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }
-            : {}),
+          // No thinkingConfig: the default is the fastest, and not every voice model accepts one.
           inputAudioTranscription: {},
           outputAudioTranscription: {},
           systemInstruction: { parts: [{ text: systemInstruction }] },
@@ -102,13 +111,11 @@ export class GeminiLiveVoiceClient {
           contextWindowCompression: { slidingWindow: {} },
         },
         callbacks: {
-          onopen: () => {
-            if (this.stopped) return;
-            callbacks.onStatusChange('listening', 'Listening');
-          },
           onmessage: async (message: unknown) => {
             if (this.stopped) return;
             const msg = message as {
+              setupComplete?: object;
+              toolCallCancellation?: { ids?: string[] };
               serverContent?: {
                 interrupted?: boolean;
                 turnComplete?: boolean;
@@ -129,6 +136,9 @@ export class GeminiLiveVoiceClient {
                 }>;
               };
             };
+
+            if (msg.setupComplete) setupDone();
+            for (const id of msg.toolCallCancellation?.ids ?? []) cancelled.add(id);
 
             const sc = msg.serverContent;
             if (sc?.interrupted) {
@@ -168,44 +178,45 @@ export class GeminiLiveVoiceClient {
               // One after the other: a later call may build on what an earlier one changed.
               const functionResponses = [];
               for (const { id, name = '', args = {} } of msg.toolCall.functionCalls) {
+                if (cancelled.has(id)) continue; // the student spoke in between
                 functionResponses.push({ id, name, response: await callbacks.runTool(name, args) });
               }
-              this.session?.sendToolResponse({ functionResponses });
+              const wanted = functionResponses.filter((r) => !cancelled.has(r.id));
+              if (wanted.length) this.session?.sendToolResponse({ functionResponses: wanted });
             }
           },
-          onerror: (ev: unknown) => {
-            if (this.stopped) return;
-            const errMsg =
-              ev && typeof ev === 'object' && 'message' in ev
-                ? String((ev as { message: string }).message)
-                : 'The voice call was cut off. Check the internet connection, or the key and voice model in Settings.';
-            this.stop();
-            callbacks.onStatusChange('error', errMsg);
-          },
+          // A lost connection comes here as well, so there is no need for onerror.
           onclose: (ev: CloseEvent) => {
             if (this.stopped) return;
             this.stop();
             // Google gives its reason here, for example a wrong key, an unknown model or a used-up limit.
-            if (ev.reason) callbacks.onStatusChange('error', `The voice call was cut off. Google says: ${ev.reason}`);
-            else callbacks.onStatusChange('idle', 'The call has ended');
+            const why = ev.reason
+              ? `Google says: ${ev.reason}`
+              : ev.code === 1006
+                ? 'The connection was lost. Check the internet, then call again.'
+                : `Google gave no reason (code ${ev.code}). Call again, or choose another voice model in Settings.`;
+            callbacks.onStatusChange('error', `The voice call was cut off. ${why}`);
           },
         },
+      }).then((session) => {
+        this.session = session;
+        if (this.stopped) session.close(); // ended while connecting
+        return ready; // Google wants nothing sent before this
       });
+      await within(20, opened, 'Google did not answer the call. Check the internet, or choose another voice model in Settings.');
+      if (this.stopped) return;
 
-      if (this.stopped) return this.stop(); // ended while connecting
-
-      // Start mic capture pipeline
       await this.startMicCapture(callbacks);
+      const sound = Promise.all([this.inputCtx!.resume(), this.outputCtx!.resume()]);
+      await within(3, sound, 'The browser keeps the sound off. Tap the call button once more.');
+      if (this.stopped) return;
 
-      if (opening) this.sendTextTurn(opening);
+      callbacks.onStatusChange('listening', 'Listening');
+      this.sendTextTurn(opening);
     } catch (err) {
+      if (this.stopped) return;
       this.stop();
-      callbacks.onStatusChange(
-        'error',
-        err instanceof Error
-          ? err.message
-          : 'The voice call could not start. Check the voice model in Settings.'
-      );
+      callbacks.onStatusChange('error', (err as Error).message);
     }
   }
 
@@ -218,7 +229,7 @@ export class GeminiLiveVoiceClient {
       await this.inputCtx.audioWorklet.addModule('./audio-processor.js');
       this.workletNode = new AudioWorkletNode(this.inputCtx, 'pcm-capture-processor');
       this.workletNode.port.onmessage = (event) => {
-        if (this.stopped || this.isMuted || !this.session) return;
+        if (this.stopped || !this.session) return;
         const { pcm16, rms } = event.data as { pcm16: ArrayBuffer; rms: number };
         callbacks.onMicLevel(rms);
         const b64 = arrayBufferToBase64(pcm16);
@@ -237,7 +248,7 @@ export class GeminiLiveVoiceClient {
       const ratio = sr / 16000;
       this.scriptNode = this.inputCtx.createScriptProcessor(4096, 1, 1);
       this.scriptNode.onaudioprocess = (ev) => {
-        if (this.stopped || this.isMuted || !this.session) return;
+        if (this.stopped || !this.session) return;
         const input = ev.inputBuffer.getChannelData(0);
         let sum = 0;
         for (let i = 0; i < input.length; i++) sum += input[i] * input[i];
@@ -262,7 +273,7 @@ export class GeminiLiveVoiceClient {
 
   private enqueueAudio(base64Pcm: string) {
     if (!this.outputCtx) return;
-    if (this.outputCtx.state === 'suspended') {
+    if (this.outputCtx.state !== 'running') {
       this.outputCtx.resume();
     }
     const int16 = base64ToInt16(base64Pcm);
@@ -301,8 +312,10 @@ export class GeminiLiveVoiceClient {
     }
   }
 
+  /** A muted microphone sends silence. Google ends a call in which nothing arrives for two minutes. */
   setMuted(muted: boolean) {
-    this.isMuted = muted;
+    this.muted = muted;
+    this.stream?.getAudioTracks().forEach((track) => (track.enabled = !muted));
   }
 
   sendTextTurn(text: string) {

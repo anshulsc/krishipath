@@ -3,17 +3,20 @@
  * the assistant work on the same list, also when the page was never opened.
  */
 import { useSyncExternalStore } from 'react';
-import { foldersOf, loadStarterLines, mergeLines, settleTopic, sortNew, withPast, type Folder, type OneLiner, type Past } from './oneLiners';
+import {
+  foldersOf, loadStarterLines, mergeLines, settleTopic, sortNew, videoFolders, withPast,
+  type Folder, type OneLiner, type Past, type VideoFolder, type VideoInfo,
+} from './oneLiners';
 
 export const loadCloud = () => import('./cloud');
 type Cloud = Awaited<ReturnType<typeof loadCloud>>;
 type StoredLine = import('./cloud').StoredLine;
 
-/** What is open: a folder, a topic inside it, or a video, or the history. Null is the main page. `named`: just started, may be empty. */
-export type Open = { folder: string; topic?: string; named?: boolean } | { video: string } | { history: true } | null;
+/** What is open: a folder, a topic inside it, a video, a folder of videos, or the history. Null is the main page. `named`: just started, may be empty. */
+export type Open = { folder: string; topic?: string; named?: boolean } | { video: string } | { group: string } | { history: true } | null;
 
 /** Long work the assistant asks the page to do: a YouTube video, or a lesson of the book. */
-export type LineRequest = ({ videoId: string } | { leafId: string }) & {
+export type LineRequest = ({ videoId: string; playlistId?: string } | { leafId: string }) & {
   folder: string | null;
   topic?: string;
   onDone: (report: string) => void;
@@ -27,6 +30,10 @@ interface LineState {
   /** The same as the reader sees them: without the deleted ones. */
   lines: OneLiner[];
   folders: Folder[];
+  /** Null until the cloud has told. */
+  videoInfos: VideoInfo[] | null;
+  /** The videos the lines came from, newest first. */
+  videos: VideoFolder[];
   user: { uid: string; name: string } | null | undefined; // undefined: not known yet
   savedLoaded: boolean;
   error: string;
@@ -43,6 +50,8 @@ let state: LineState = {
   all: [],
   lines: [],
   folders: foldersOf([]),
+  videoInfos: null,
+  videos: [],
   user: undefined,
   savedLoaded: false,
   error: '',
@@ -54,13 +63,14 @@ let state: LineState = {
 const listeners = new Set<() => void>();
 
 export const lineState = () => state;
-export function setLineState(patch: Partial<Omit<LineState, 'all' | 'lines' | 'folders'>>) {
+export function setLineState(patch: Partial<Omit<LineState, 'all' | 'lines' | 'folders' | 'videos'>>) {
   state = { ...state, ...patch };
   if (patch.starters || patch.saved) {
     const all = mergeLines(state.starters, state.saved);
     const lines = all.filter((l) => !l.deleted);
     state = { ...state, all, lines, folders: foldersOf(lines) };
   }
+  if (patch.starters || patch.saved || patch.videoInfos) state = { ...state, videos: videoFolders(state.lines, state.videoInfos ?? []) };
   listeners.forEach((l) => l());
 }
 function subscribe(listener: () => void) {
@@ -79,16 +89,17 @@ export function startLines() {
     .catch((e) => setLineState({ error: e.message }));
   loadCloud()
     .then((c) => {
-      let unwatch: (() => void) | undefined;
+      let unwatch: (() => void)[] = [];
       c.watchUser((user) => {
-        unwatch?.();
-        setLineState({ user, saved: [], savedLoaded: false });
+        unwatch.forEach((stop) => stop());
+        unwatch = [];
+        setLineState({ user, saved: [], savedLoaded: false, videoInfos: null });
         if (!user) return;
-        unwatch = c.watchLines(
-          user.uid,
-          (saved) => setLineState({ saved, savedLoaded: true }),
-          (e) => setLineState({ error: c.cloudErrorMessage(e) })
-        );
+        const refused = (e: unknown) => setLineState({ error: c.cloudErrorMessage(e) });
+        unwatch = [
+          c.watchLines(user.uid, (saved) => setLineState({ saved, savedLoaded: true }), refused),
+          c.watchVideos(user.uid, (videoInfos) => setLineState({ videoInfos }), refused),
+        ];
       });
     })
     .catch(() => setLineState({ error: 'Could not load your saved lines. Check the internet connection and reload.' }));
@@ -140,6 +151,9 @@ export async function saveLines(changed: OneLiner[], by?: Past['by']): Promise<s
   const next = by ? changed.map((l) => withPast(l, state.all.find((x) => x.id === l.id), by)) : changed;
   return write((c, uid) => c.saveLines(uid, next.map(changesIn)));
 }
+
+/** Saves what is known of videos, such as the folder they are in. */
+export const saveVideos = (infos: VideoInfo[]) => write((c, uid) => c.saveVideos(uid, infos));
 
 /** Deleted lines leave the list but stay in the history. */
 export const removeLines = (gone: OneLiner[]) => {

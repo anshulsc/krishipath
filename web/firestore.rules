@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// One-Liners: every account reads and writes only its own lines. Anyone may create an account from
+// One-Liners: every account reads and writes only its own lines and videos. Anyone may create an account from
 // the public site, so the shape and size of a line are checked here too. Every field is optional: a change
 // to a ready-made line stores only the changed fields.
 service cloud.firestore {
@@ -26,6 +26,18 @@ service cloud.firestore {
       }
       allow read, delete: if owner();
       allow create, update: if owner() && line.size() <= 60 && validLine(request.resource.data);
+    }
+
+    // What is known of a YouTube video, under its 11-letter id: its channel, playlist and the reader's folder.
+    match /users/{uid}/videos/{video} {
+      function text(d, field, longest) {
+        return !(field in d) || (d[field] is string && d[field].size() > 0 && d[field].size() <= longest);
+      }
+      function validVideo(d) {
+        return d.keys().hasOnly(['group', 'channel', 'playlist']) && text(d, 'group', 60) && text(d, 'channel', 100) && text(d, 'playlist', 200);
+      }
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid && video.size() == 11 && validVideo(request.resource.data);
     }
   }
 }

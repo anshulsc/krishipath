@@ -205,6 +205,8 @@ export function aiErrorMessage(e: unknown): string {
 
 const VIDEO_LINK = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:\S*?&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/;
 export const youtubeId = (text: string) => VIDEO_LINK.exec(text)?.[1] ?? null;
+/** The playlist a video link was copied from. Mixes that YouTube makes up by itself (RD...) do not count. */
+export const playlistId = (text: string) => /[?&]list=(PL[\w-]+)/.exec(text)?.[1];
 export const videoUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
 /**
@@ -245,12 +247,19 @@ export function keepVideoProgress(url: string, progress: VideoProgress | undefin
   localStorage.setItem(PROGRESS_KEY, JSON.stringify({ ...allProgress(), [url]: progress }));
 }
 
-/** The title YouTube shows for a video. It gives none when the video may not be embedded. */
-export async function videoTitle(id: string): Promise<string> {
-  const page = encodeURIComponent(videoUrl(id));
-  const response = await fetch(`https://www.youtube.com/oembed?format=json&url=${page}`).catch(() => null);
-  const title: string = response?.ok ? (await response.json()).title : '';
-  return title.trim().slice(0, 200) || 'YouTube video';
+async function youtubeSays(page: string): Promise<{ title?: string; author_name?: string }> {
+  const response = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(page)}`).catch(() => null);
+  return response?.ok ? response.json() : {};
+}
+
+/** Title, channel and playlist, as far as YouTube tells them. It tells nothing when the video may not be embedded. */
+export async function videoFacts(id: string, playlist?: string) {
+  const [video, list] = await Promise.all([youtubeSays(videoUrl(id)), playlist ? youtubeSays(`https://www.youtube.com/playlist?list=${playlist}`) : undefined]);
+  return {
+    title: video.title?.trim().slice(0, 200) || 'YouTube video',
+    channel: video.author_name?.trim().slice(0, 100) || undefined,
+    playlist: list?.title?.trim().slice(0, 200) || undefined,
+  };
 }
 
 interface YtPlayer {

@@ -44,6 +44,16 @@ await denied('nameless folder', setDoc(at(me), { ...line, folder: '' }));
 await denied('unknown field', setDoc(at(me), { ...line, extra: 1 }));
 await denied('another path', setDoc(doc(me.db, 'users', me.uid), { name: 'x' }));
 
+const video = (who, id = 'dQw4w9WgXcQ', uid = who.uid) => doc(who.db, 'users', uid, 'videos', id);
+await setDoc(video(me), { group: 'Modern History', channel: 'A teacher', playlist: 'History in 30 days' });
+await setDoc(video(me), {});
+await denied('another account reading videos', getDocs(collection(other.db, 'users', me.uid, 'videos')));
+await denied('another account writing a video', setDoc(video(other, undefined, me.uid), { group: 'x' }));
+await denied('a signed-out visitor writing a video', setDoc(video(guest, undefined, me.uid), { group: 'x' }));
+await denied('something that is not a video id', setDoc(video(me, 'short'), { group: 'x' }));
+await denied('over-long folder of videos', setDoc(video(me), { group: 'x'.repeat(61) }));
+await denied('unknown field of a video', setDoc(video(me), { group: 'x', extra: 1 }));
+
 await deleteDoc(at(me));
 console.log('rules: all checks passed');
 process.exit(0);

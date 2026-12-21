@@ -24,7 +24,8 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { firebaseConfig } from './firebaseConfig';
-import type { OneLiner } from './oneLiners';
+import { videoUrl, youtubeId } from './oneLinerAi';
+import type { OneLiner, VideoInfo } from './oneLiners';
 
 const EMULATOR = !!import.meta.env.VITE_FIREBASE_EMULATOR;
 const app = initializeApp(EMULATOR ? { ...firebaseConfig, projectId: 'demo-krishipath' } : firebaseConfig);
@@ -73,6 +74,18 @@ export function saveLines(uid: string, lines: StoredLine[]) {
 export function deleteLines(uid: string, ids: string[]) {
   const batch = writeBatch(db);
   for (const id of ids) batch.delete(doc(linesOf(uid), id));
+  return batch.commit();
+}
+
+const videosOf = (uid: string) => collection(db, 'users', uid, 'videos');
+
+/** What is known of each video, stored under its YouTube id. */
+export const watchVideos = (uid: string, cb: (videos: VideoInfo[]) => void, onError: (e: unknown) => void) =>
+  onSnapshot(videosOf(uid), (snap) => cb(snap.docs.map((d) => ({ ...d.data(), url: videoUrl(d.id) }))), onError);
+
+export function saveVideos(uid: string, videos: VideoInfo[]) {
+  const batch = writeBatch(db);
+  for (const { url, group, channel, playlist } of videos) batch.set(doc(videosOf(uid), youtubeId(url)!), { group, channel, playlist });
   return batch.commit();
 }
 
