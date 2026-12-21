@@ -17,13 +17,10 @@ import {
   Highlighter,
   ListTree,
   Menu,
-  Mic,
-  Pencil,
   Pin,
   Plus,
   Search,
   SlidersHorizontal,
-  MessageSquare,
   StickyNote,
   Trash2,
   X,
@@ -35,6 +32,7 @@ import { renderInline, RichMarkdown } from '../lib/renderRichText';
 import type { Block, ChapterData, LeafData, LeafStatus, QuestionItem } from '../types';
 import { BlockRenderer } from './BlockRenderer';
 import { ChapterPdfModal } from './ChapterPdfModal';
+import { LessonHelp, LessonNotes } from './Notes';
 import { QuestionCard } from './QuestionCard';
 
 type SubTab = 'notes' | 'overview' | 'facts' | 'visuals' | 'revision' | 'practice' | 'sources';
@@ -56,15 +54,10 @@ export function SyllabusWorkbench() {
     updateSettings,
     setLeafStatus,
     recordPracticeAnswer,
-    addCustomCard,
-    addHighlight,
+    addCustomCards,
     removeHighlight,
-    addSavedNote,
-    updateSavedNote,
-    removeSavedNote,
     removePinnedUpdate,
     triggerAiChat,
-    triggerAiVoice,
     setSettingsModalOpen,
   } = useApp();
 
@@ -100,15 +93,7 @@ export function SyllabusWorkbench() {
   const [generatingMcqs, setGeneratingMcqs] = useState(false);
   const [mcqGenError, setMcqGenError] = useState('');
 
-  const [selectionBar, setSelectionBar] = useState<{ text: string; x: number; y: number } | null>(null);
-  const [noteDraft, setNoteDraft] = useState<{ quote: string; note: string } | null>(null);
-  const [editingSavedId, setEditingSavedId] = useState<string | null>(null);
-  const [editSavedDraft, setEditSavedDraft] = useState<{ question: string; answer: string }>({
-    question: '',
-    answer: '',
-  });
-  const [quickNoteOpen, setQuickNoteOpen] = useState(false);
-  const [quickNoteDraft, setQuickNoteDraft] = useState({ question: '', answer: '' });
+  const [writingNote, setWritingNote] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
   const readerRef = useRef<HTMLDivElement>(null);
 
@@ -117,6 +102,7 @@ export function SyllabusWorkbench() {
   useEffect(() => {
     setReadProgress(0);
     setShowAllLessonPractice(false);
+    setWritingNote(false);
     readerRef.current?.scrollTo({ top: 0 });
   }, [selectedLeafId, selectedUnitId, subTab]);
 
@@ -199,21 +185,6 @@ export function SyllabusWorkbench() {
       leafExcerpt: excerpt,
     });
   }, [chapter, activeLeaf, setActiveContext]);
-
-  const handleReaderMouseUp = () => {
-    const sel = window.getSelection();
-    const txt = sel?.toString().trim() || '';
-    if (txt.length >= 6 && txt.length <= 450 && sel && sel.rangeCount > 0) {
-      const rect = sel.getRangeAt(0).getBoundingClientRect();
-      setSelectionBar({
-        text: txt,
-        x: Math.min(window.innerWidth - 260, Math.max(16, rect.left + rect.width / 2 - 140)),
-        y: Math.max(58, rect.top - 48),
-      });
-    } else {
-      setSelectionBar(null);
-    }
-  };
 
   if (!manifest) {
     return (
@@ -816,7 +787,6 @@ export function SyllabusWorkbench() {
         {/* Scrollable Book Desk */}
         <main
           ref={readerRef}
-          onMouseUp={handleReaderMouseUp}
           onScroll={(e) => {
             const el = e.currentTarget;
             const max = el.scrollHeight - el.clientHeight;
@@ -902,6 +872,7 @@ export function SyllabusWorkbench() {
                             </p>
                           </nav>
                         )}
+                        <LessonHelp onNote={() => setWritingNote(true)} />
                       </header>
 
                       {/* Pinned Live Web Updates on this Lesson */}
@@ -954,7 +925,7 @@ export function SyllabusWorkbench() {
                           }
                         }}
                         onSaveTrapCard={(txt, lid) =>
-                          addCustomCard({
+                          addCustomCards([{
                             deck: 'exam-traps',
                             unitId: chapter.unitId,
                             bookId: chapter.bookId,
@@ -963,195 +934,12 @@ export function SyllabusWorkbench() {
                             front: `Exam Trap — ${activeLeaf.title}`,
                             back: txt,
                             tag: chapter.title,
-                          })
+                          }])
                         }
                         onAskAboutBlock={(prompt) => triggerAiChat(prompt, { mode: 'book' })}
                       />
 
-                      {/* Saved Q&A Study Notes for This Lesson */}
-                      {(leafSavedNotes.length > 0 || quickNoteOpen) && (
-                        <div className="pt-5 border-t border-[var(--border-subtle)] font-sans-ui space-y-2.5">
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="text-[11px] font-bold uppercase tracking-wider text-[#2E6A3E] flex items-center gap-1.5">
-                              <BookmarkPlus className="w-3.5 h-3.5" /> Your Saved Q&amp;A Notes ({leafSavedNotes.length})
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => setQuickNoteOpen((v) => !v)}
-                              className="text-[11px] font-semibold text-[var(--ink-secondary)] hover:text-[#2E6A3E] flex items-center gap-1 cursor-pointer"
-                            >
-                              <Plus className="w-3 h-3" /> {quickNoteOpen ? 'Close' : 'Add Note'}
-                            </button>
-                          </div>
-
-                          {quickNoteOpen && (
-                            <div className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] space-y-2 text-xs">
-                              <input
-                                type="text"
-                                value={quickNoteDraft.question}
-                                onChange={(e) =>
-                                  setQuickNoteDraft((d) => ({ ...d, question: e.target.value }))
-                                }
-                                placeholder="Topic / Question (e.g. Difference between Hygrometer & Hydrometer)"
-                                className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--bg-subtle)] text-[var(--ink-primary)] outline-none"
-                              />
-                              <textarea
-                                rows={3}
-                                value={quickNoteDraft.answer}
-                                onChange={(e) =>
-                                  setQuickNoteDraft((d) => ({ ...d, answer: e.target.value }))
-                                }
-                                placeholder="Write your study note…"
-                                className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--bg-subtle)] text-[var(--ink-primary)] outline-none resize-y"
-                              />
-                              <div className="flex justify-end gap-2">
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setQuickNoteOpen(false);
-                                    setQuickNoteDraft({ question: '', answer: '' });
-                                  }}
-                                  className="px-2.5 py-1 rounded-lg text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] cursor-pointer"
-                                >
-                                  Cancel
-                                </button>
-                                <button
-                                  type="button"
-                                  disabled={!quickNoteDraft.answer.trim()}
-                                  onClick={() => {
-                                    addSavedNote({
-                                      leafId: activeLeaf.id,
-                                      unitId: chapter.unitId,
-                                      sectionNum: activeLeaf.sectionNum,
-                                      lessonTitle: activeLeaf.title,
-                                      question: quickNoteDraft.question.trim() || activeLeaf.title,
-                                      answer: quickNoteDraft.answer.trim(),
-                                      mode: 'book',
-                                    });
-                                    setQuickNoteDraft({ question: '', answer: '' });
-                                    setQuickNoteOpen(false);
-                                  }}
-                                  className="px-3 py-1 rounded-lg bg-[#2E6A3E] text-white font-bold disabled:opacity-40 cursor-pointer"
-                                >
-                                  Save Note
-                                </button>
-                              </div>
-                            </div>
-                          )}
-
-                          {leafSavedNotes.map((sn) => {
-                            const isEditing = editingSavedId === sn.id;
-                            return (
-                              <div
-                                key={sn.id}
-                                className="p-3.5 rounded-xl bg-[#E8F1EA]/55 dark:bg-[#2E6A3E]/15 border border-[#2E6A3E]/30 text-xs space-y-2"
-                              >
-                                {isEditing ? (
-                                  <div className="space-y-2">
-                                    <input
-                                      type="text"
-                                      value={editSavedDraft.question}
-                                      onChange={(e) =>
-                                        setEditSavedDraft((d) => ({ ...d, question: e.target.value }))
-                                      }
-                                      className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--ink-primary)] outline-none"
-                                    />
-                                    <textarea
-                                      rows={4}
-                                      value={editSavedDraft.answer}
-                                      onChange={(e) =>
-                                        setEditSavedDraft((d) => ({ ...d, answer: e.target.value }))
-                                      }
-                                      className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--ink-primary)] outline-none resize-y"
-                                    />
-                                    <div className="flex justify-end gap-2">
-                                      <button
-                                        type="button"
-                                        onClick={() => setEditingSavedId(null)}
-                                        className="px-2.5 py-1 rounded-lg text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] cursor-pointer"
-                                      >
-                                        Cancel
-                                      </button>
-                                      <button
-                                        type="button"
-                                        onClick={() => {
-                                          updateSavedNote(sn.id, {
-                                            question: editSavedDraft.question.trim() || sn.question,
-                                            answer: editSavedDraft.answer.trim() || sn.answer,
-                                          });
-                                          setEditingSavedId(null);
-                                        }}
-                                        className="px-3 py-1 rounded-lg bg-[#2E6A3E] text-white font-bold cursor-pointer"
-                                      >
-                                        Save Changes
-                                      </button>
-                                    </div>
-                                  </div>
-                                ) : (
-                                  <>
-                                    <div className="flex items-start justify-between gap-2">
-                                      <div className="font-bold text-[var(--ink-primary)] leading-snug">
-                                        Q: {sn.question}
-                                      </div>
-                                      <div className="flex items-center gap-1 shrink-0">
-                                        <button
-                                          type="button"
-                                          title="Edit saved note"
-                                          onClick={() => {
-                                            setEditingSavedId(sn.id);
-                                            setEditSavedDraft({ question: sn.question, answer: sn.answer });
-                                          }}
-                                          className="p-1 rounded text-[var(--ink-muted)] hover:text-[#2E6A3E] cursor-pointer"
-                                        >
-                                          <Pencil className="w-3.5 h-3.5" />
-                                        </button>
-                                        <button
-                                          type="button"
-                                          title="Delete saved note"
-                                          onClick={() => removeSavedNote(sn.id)}
-                                          className="p-1 rounded text-[var(--ink-muted)] hover:text-rose-600 cursor-pointer"
-                                        >
-                                          <Trash2 className="w-3.5 h-3.5" />
-                                        </button>
-                                      </div>
-                                    </div>
-                                    <div className="text-[var(--ink-primary)] leading-relaxed">
-                                      <RichMarkdown
-                                        text={sn.answer}
-                                        options={{
-                                          hindiMode: settings.hindiMode,
-                                          onLeafClick: (lid) => navigateToLeaf(lid, { subTab: 'notes' }),
-                                        }}
-                                      />
-                                    </div>
-                                    <div className="flex items-center justify-between gap-2 text-[10.5px] text-[var(--ink-muted)] pt-1">
-                                      <span>
-                                        Saved {new Date(sn.createdAt).toLocaleDateString()} ·{' '}
-                                        {sn.mode === 'voice' ? 'Voice' : sn.mode === 'web' ? 'Web Search' : 'Study Assistant'}
-                                      </span>
-                                      {sn.webSources && sn.webSources.length > 0 && (
-                                        <div className="flex flex-wrap gap-1.5">
-                                          {sn.webSources.slice(0, 2).map((ws, i) => (
-                                            <a
-                                              key={i}
-                                              href={ws.url}
-                                              target="_blank"
-                                              rel="noreferrer"
-                                              className="text-[#2C5880] underline"
-                                            >
-                                              {ws.domain}
-                                            </a>
-                                          ))}
-                                        </div>
-                                      )}
-                                    </div>
-                                  </>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
+                      <LessonNotes key={activeLeaf.id} notes={leafSavedNotes} writing={writingNote} onWriting={setWritingNote} />
 
                       {/* Margin Notes */}
                       {leafHighlights.length > 0 && (
@@ -1279,35 +1067,8 @@ export function SyllabusWorkbench() {
                             </button>
                           </div>
 
-                          <div className="flex items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() => setQuickNoteOpen((v) => !v)}
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--border-subtle)] text-xs font-semibold text-[var(--ink-secondary)] cursor-pointer"
-                            >
-                              <StickyNote className="w-3.5 h-3.5" /> Add Note
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => triggerAiVoice('explain')}
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--border-subtle)] text-xs font-semibold text-[#2E6A3E] cursor-pointer"
-                            >
-                              <Mic className="w-3.5 h-3.5" /> Explain Aloud
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                triggerAiChat(
-                                  `Quiz me with 3 easy-to-tricky questions on "${activeLeaf.title}" assuming I just read this lesson.`,
-                                  { mode: 'book' }
-                                )
-                              }
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--border-subtle)] text-xs font-semibold text-[#3A4A9C] cursor-pointer"
-                            >
-                              <MessageSquare className="w-3.5 h-3.5" /> Ask Tutor
-                            </button>
-                          </div>
                         </div>
+                        <LessonHelp onNote={() => setWritingNote(true)} />
 
                         {/* Clear Human-Readable Prev / Next Book Pages */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -1766,7 +1527,7 @@ export function SyllabusWorkbench() {
                                     type="button"
                                     title="Save as Flashcard"
                                     onClick={() =>
-                                      addCustomCard({
+                                      addCustomCards([{
                                         deck: 'rapid-revision',
                                         unitId: chapter.unitId,
                                         bookId: chapter.bookId,
@@ -1775,7 +1536,7 @@ export function SyllabusWorkbench() {
                                         front: `${chapter.title}: ${row.focus}`,
                                         back: `${row.recall}\n\nCaution: ${row.caution}`,
                                         tag: chapter.title,
-                                      })
+                                      }])
                                     }
                                     className="p-1 text-[var(--ink-muted)] hover:text-[#2E6A3E] cursor-pointer"
                                   >
@@ -1957,130 +1718,6 @@ export function SyllabusWorkbench() {
           )}
         </main>
       </div>
-
-      {/* Floating Selection Micro-Toolbar */}
-      {selectionBar && (
-        <div
-          style={{ left: selectionBar.x, top: selectionBar.y }}
-          className="fixed z-40 flex items-center gap-1 px-2 py-1.5 rounded-xl bg-[#1C1B18] text-[#FBFAF7] shadow-xl text-[11px] font-semibold"
-          onMouseDown={(e) => e.preventDefault()}
-        >
-          <button
-            type="button"
-            onClick={() => {
-              const t = selectionBar.text;
-              setSelectionBar(null);
-              triggerAiChat(`Explain this simply from zero with an example: "${t}"`, {
-                mode: 'book',
-                selectedText: t,
-              });
-            }}
-            className="px-2 py-1 rounded-lg hover:bg-white/15 cursor-pointer flex items-center gap-1"
-          >
-            <MessageSquare className="w-3 h-3 text-emerald-400" /> Explain
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              const t = selectionBar.text;
-              setSelectionBar(null);
-              triggerAiChat(`Explain in Hinglish & give a trick to remember: "${t}"`, {
-                mode: 'book',
-                selectedText: t,
-              });
-            }}
-            className="px-2 py-1 rounded-lg hover:bg-white/15 cursor-pointer"
-          >
-            Hinglish
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              const t = selectionBar.text;
-              setSelectionBar(null);
-              triggerAiChat(`Verify the latest 2026–2027 web update for: "${t}"`, {
-                mode: 'web',
-                selectedText: t,
-              });
-            }}
-            className="px-2 py-1 rounded-lg hover:bg-white/15 cursor-pointer flex items-center gap-1"
-          >
-            <Globe className="w-3 h-3 text-sky-400" /> Latest
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              const t = selectionBar.text;
-              setSelectionBar(null);
-              setNoteDraft({ quote: t, note: '' });
-            }}
-            className="px-2 py-1 rounded-lg hover:bg-white/15 cursor-pointer"
-          >
-            Note
-          </button>
-        </div>
-      )}
-
-      {/* Save Margin Note / Flashcard Modal */}
-      {noteDraft && activeLeaf && chapter && (
-        <div
-          className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4"
-          onClick={() => setNoteDraft(null)}
-        >
-          <div
-            className="w-full max-w-md rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] p-5 space-y-3 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 className="font-editorial text-lg font-bold">Save Note or Flashcard</h3>
-            <blockquote className="text-xs italic p-2.5 rounded-lg bg-[var(--bg-subtle)] border-l-2 border-amber-500">
-              “{noteDraft.quote}”
-            </blockquote>
-            <textarea
-              rows={3}
-              value={noteDraft.note}
-              onChange={(e) => setNoteDraft({ ...noteDraft, note: e.target.value })}
-              placeholder="Write your note or memory hint…"
-              className="w-full p-2.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm outline-none"
-            />
-            <div className="flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  addCustomCard({
-                    deck: 'rapid-revision',
-                    unitId: chapter.unitId,
-                    bookId: chapter.bookId,
-                    leafId: activeLeaf.id,
-                    sectionNum: activeLeaf.sectionNum,
-                    front: noteDraft.note || `Recall from ${activeLeaf.title}`,
-                    back: noteDraft.quote,
-                    tag: chapter.title,
-                  });
-                  setNoteDraft(null);
-                }}
-                className="px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] text-xs font-semibold cursor-pointer"
-              >
-                Save Flashcard
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  addHighlight({
-                    leafId: activeLeaf.id,
-                    unitId: chapter.unitId,
-                    quote: noteDraft.quote,
-                    note: noteDraft.note,
-                  });
-                  setNoteDraft(null);
-                }}
-                className="px-3.5 py-1.5 rounded-xl bg-[#2E6A3E] text-white text-xs font-bold cursor-pointer"
-              >
-                Save Note
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Zoomable Figure Lightbox */}
       {lightboxFig && (

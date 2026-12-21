@@ -65,6 +65,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   chatModel: DEFAULT_CHAT_MODEL,
   liveVoiceModel: DEFAULT_LIVE_MODEL,
   tokenSaver: true,
+  aboutMe: '',
   voiceName: 'Kore',
   examDate: '2027-03-15',
   category: 'UR',

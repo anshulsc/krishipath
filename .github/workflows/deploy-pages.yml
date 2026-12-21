@@ -4,6 +4,8 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  schedule:
+    - cron: "30 0 * * *" # 6:00 am in India: refresh the ICAR news in the One-Liners tab
 
 permissions:
   contents: read
@@ -27,6 +29,12 @@ jobs:
           node-version: "22"
           cache: "npm"
           cache-dependency-path: web/package-lock.json
+
+      # If icar.org.in cannot be read, the site ships the last committed copy with its own "checked" date.
+      - name: Fetch ICAR research news
+        run: python3 web/compiler/fetch_icar.py
+        continue-on-error: true
+        timeout-minutes: 5
 
       - name: Install web dependencies
         working-directory: web

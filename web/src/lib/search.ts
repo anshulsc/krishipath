@@ -43,6 +43,8 @@ export function searchCorpus(
     kinds?: SearchDoc['kind'][];
     unitId?: string;
     bookId?: string;
+    /** Length of the snippets, in characters. */
+    snippet?: number;
   }
 ): SearchHit[] {
   const qClean = query.trim();
@@ -118,7 +120,7 @@ export function searchCorpus(
       results.push({
         doc,
         score,
-        snippet: makeSnippet(doc.body, tokens),
+        snippet: makeSnippet(doc.body, tokens, options?.snippet),
       });
     }
   }

@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// One-Liners: every account reads and writes only its own lines. Anyone may create an account from
+// the public site, so the shape and size of a line are checked here too. Every field is optional: a change
+// to a ready-made line stores only the changed fields.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/lines/{line} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function validLine(d) {
+        return d.keys().hasOnly(['folder', 'topic', 'q', 'a', 'leafId', 'url', 'video', 'at', 'check', 'deleted', 'also', 'past'])
+          && (!('folder' in d) || (d.folder is string && d.folder.size() > 0 && d.folder.size() <= 30))
+          && (!('topic' in d) || (d.topic is string && d.topic.size() <= 60))
+          && (!('q' in d) || (d.q is string && d.q.size() > 0 && d.q.size() <= 500))
+          && (!('a' in d) || (d.a is string && d.a.size() > 0 && d.a.size() <= 500))
+          && (!('leafId' in d) || (d.leafId is string && d.leafId.size() <= 30))
+          && (!('url' in d) || (d.url is string && d.url.size() <= 500))
+          && (!('video' in d) || (d.video is string && d.video.size() <= 200))
+          && (!('at' in d) || d.at is int)
+          && (!('check' in d) || d.check is bool)
+          && (!('also' in d) || (d.also is list && d.also.size() <= 20))
+          && (!('past' in d) || (d.past is list && d.past.size() <= 10))
+          && (!('deleted' in d) || d.deleted is bool || d.deleted is int);
+      }
+      allow read, delete: if owner();
+      allow create, update: if owner() && line.size() <= 60 && validLine(request.resource.data);
+    }
+  }
+}

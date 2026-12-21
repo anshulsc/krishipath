@@ -60,6 +60,7 @@ export function FlashcardsStudio() {
     return [...state.customCards, ...mistakeCards, ...base];
   }, [payload, state.customCards, state.mistakes]);
 
+  const hasOwnDeck = state.customCards.some((c) => c.deck === 'my-cards');
   const decks = useMemo(() => {
     const builtIn = payload?.decks || [];
     return [
@@ -70,9 +71,12 @@ export function FlashcardsStudio() {
         accent: 'food',
         icon: 'alert',
       },
+      ...(hasOwnDeck
+        ? [{ id: 'my-cards', title: 'My Cards', subtitle: 'Cards made for you by the Study Assistant', accent: 'plant', icon: 'brain' }]
+        : []),
       ...builtIn,
     ];
-  }, [payload]);
+  }, [payload, hasOwnDeck]);
 
   const activeQueue = useMemo(() => {
     if (!activeDeckId) return [];

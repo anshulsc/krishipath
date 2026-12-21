@@ -375,6 +375,16 @@ export interface SavedAiNote {
   mode: 'book' | 'web' | 'hybrid' | 'voice';
   webSources?: { title: string; url: string; domain: string }[];
   createdAt: number;
+  /** Earlier versions, oldest first. */
+  past?: PastNote[];
+}
+
+/** What a note said until the change at `at`. */
+export interface PastNote {
+  at: number;
+  by: 'you' | 'assistant';
+  question: string;
+  answer: string;
 }
 
 export interface MockAttemptRecord {
@@ -409,9 +419,11 @@ export interface UserSettings {
   chatModel: string;
   liveVoiceModel: string;
   tokenSaver: boolean;
+  /** What the assistant should keep in mind about the student, one thing per line. */
+  aboutMe: string;
   voiceName: string;
   examDate: string; // YYYY-MM-DD
   category: 'UR' | 'EWS/OBC' | 'SC/ST/PwBD';
 }
 
-export type ActiveTab = 'dashboard' | 'study' | 'mocks' | 'flashcards' | 'vaults' | 'current-affairs';
+export type ActiveTab = 'dashboard' | 'study' | 'mocks' | 'flashcards' | 'vaults' | 'current-affairs' | 'one-liners';

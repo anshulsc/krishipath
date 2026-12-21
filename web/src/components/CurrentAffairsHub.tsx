@@ -126,7 +126,7 @@ export function CurrentAffairsHub() {
 
         <button
           type="button"
-          onClick={() => triggerAiVoice('briefing')}
+          onClick={() => triggerAiVoice('news')}
           className="shrink-0 px-4 py-2 rounded-md bg-[#2E6A3E] hover:opacity-90 text-white text-xs font-semibold flex items-center gap-2 cursor-pointer"
         >
           <Mic className="w-4 h-4" /> 5-Min Audio Briefing

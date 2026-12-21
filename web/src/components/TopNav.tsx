@@ -6,6 +6,7 @@ import {
   Home,
   Layers,
   Library,
+  ListChecks,
   MessageSquare,
   Mic,
   Search,
@@ -19,6 +20,7 @@ const NAV_ITEMS: { id: ActiveTab; label: string; shortLabel: string; icon: React
   { id: 'study', label: 'Study Book', shortLabel: 'Book', icon: <BookOpen className="w-4 h-4" /> },
   { id: 'mocks', label: 'Practice Tests', shortLabel: 'Tests', icon: <ClipboardCheck className="w-4 h-4" /> },
   { id: 'flashcards', label: 'Revision Cards', shortLabel: 'Cards', icon: <Layers className="w-4 h-4" /> },
+  { id: 'one-liners', label: 'One-Liners', shortLabel: 'One-liners', icon: <ListChecks className="w-4 h-4" /> },
   { id: 'vaults', label: 'Quick Reference', shortLabel: 'Reference', icon: <Library className="w-4 h-4" /> },
   { id: 'current-affairs', label: 'Current Affairs', shortLabel: 'News', icon: <Globe className="w-4 h-4" /> },
 ];
@@ -37,7 +39,7 @@ export function TopNav() {
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] no-print">
-        <div className="max-w-[1640px] mx-auto px-3 sm:px-5 h-13 flex items-center justify-between gap-3">
+        <div className={`max-w-[1640px] mx-auto px-3 sm:px-5 h-13 flex items-center justify-between gap-3 ${aiOpen ? 'lg:pr-[422px] xl:pr-[442px]' : ''}`}>
           <button
             type="button"
             onClick={() => setActiveTab('dashboard')}
@@ -63,13 +65,13 @@ export function TopNav() {
                   type="button"
                   onClick={() => setActiveTab(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative h-full px-2 xl:px-3 flex items-center text-[13px] whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`relative h-full px-1.5 xl:px-3 flex items-center text-[13px] whitespace-nowrap transition-colors cursor-pointer ${
                     active
                       ? 'text-[var(--ink-primary)] font-semibold'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)] font-medium'
                   }`}
                 >
-                  {item.label}
+                  {aiOpen ? item.shortLabel : item.label}
                   {active && (
                     <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-[var(--accent-default)]" />
                   )}
@@ -86,17 +88,17 @@ export function TopNav() {
               className="flex items-center gap-1.5 px-2 py-1.5 rounded-md hover:bg-[var(--bg-subtle)] text-xs text-[var(--ink-secondary)] transition-colors cursor-pointer"
             >
               <Search className="w-4 h-4" />
-              <span className="hidden xl:inline">Search</span>
+              <span className={aiOpen ? 'hidden' : 'hidden xl:inline'}>Search</span>
             </button>
 
             <button
               type="button"
-              onClick={() => triggerAiVoice('doubt')}
+              onClick={() => triggerAiVoice()}
               title="Ask Tutor by Voice"
               className="hidden sm:flex items-center gap-1.5 px-2 py-1.5 rounded-md hover:bg-[var(--bg-subtle)] text-xs font-medium text-[var(--ink-secondary)] transition-colors cursor-pointer"
             >
               <Mic className="w-4 h-4" />
-              <span>Voice</span>
+              <span className={aiOpen ? 'hidden' : 'lg:hidden xl:inline'}>Voice</span>
             </button>
 
             <button

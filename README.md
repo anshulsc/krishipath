@@ -12,7 +12,8 @@ An all-in-one, clean textbook-style exam preparation site for the **ICAR Central
 - **Points & Sub-Points Notes Mode + 5-Color Semantic Highlights:** Toggleable **Pointers** (default ON) vs **Prose** view with structured nested bullet/sub-bullet rails, plus calm 5-color exam highlighting (**Sage Green** Main Facts, **Warm Amber** Years/Articles/Thresholds, **Slate Blue** Worked Examples & Formulas, **Muted Crimson** Exam Traps, **Soft Lavender** Memory Aids) across Paper, Warm Cream, and Slate Dark themes, and one-click **Chapter PDF Export** with nested lists and saved notes.
 - **100% Section-Wise Lesson Practice + 6 Full Mocks (1,393 Total Questions):** Every single one of all **338/338 lessons** includes an inline **Section Practice** self-check right below the notes (`1,183` Practice MCQs + `110` Quant Exercises + `100` Official PYQs), alongside 2 Paper-I Prelims mocks, 3 balanced Paper-II Mains mocks, the playable 2016 Official T-3 PYQ paper, and Mistake Notebook retesting.
 - **1,060 Flashcards & Reference Library:** 352-figure Picture Atlas, 822 bilingual glossary entries, 6 interactive agricultural numerical calculators, Institutions/Schemes/Dates tables, and 42 official 2026 PIB Current Affairs briefs with live Google Search refresh.
-- **Study Assistant (`gemini-3.5-flash-lite` + `gemini-4-live`):** Low-token Book Search + single-call Google Search grounding, hands-free Live Voice tutoring, and one-click **Save as Note** on every Chat & Voice answer (attached directly to lessons & Chapter PDFs). Runs 100% client-side using your own Google AI Studio key stored locally in your browser.
+- **One-Liners for last-minute reading:** 440 ready-made question/answer lines in 10 folders (Ancient, Medieval and Modern History, Polity, Geography, Economy, Culture, Current Affairs, ICAR Research, Agriculture Static GK), each linked to its lesson or source. Every folder is split into topics (BRICS, G20, Dams, 1857 Revolt), and a topic opens as its own page with everything on it. Sign in to add your own by speaking, pasting a YouTube link (each video also gets its own folder, named after it) or typing. Lines, topics and your own folders can be added, renamed, moved and deleted, each with Undo, and a History page keeps every added, edited and deleted line so it can be brought back. A fact that a second video gives too stays one line with both videos on it, and a different answer is pointed out. **Cover answers** hides them for self-testing. The page suggests where a line fits and which topics are still short. Long videos are worked through in 10-minute parts and carry on where they stopped. Any folder or topic saves as a phone-sized PDF. ICAR research news refreshes daily.
+- **Study Assistant (`gemini-3.5-flash-lite` + `gemini-4-live`):** One assistant for typing and for live voice calls that does things on the site instead of only answering: finds and explains lessons, adds, edits and tidies one-liners in the right folder, looks for similar lines first, turns videos into one-liners, quizzes with the book's own questions, makes notes, cards and PDFs, checks the web with sources, and opens or uses any page. Earlier chats stay under **Chats**, a line shows what is happening while you wait, and marked words in a lesson can be explained, noted or made into one-liners. Every change is shown with Open and Undo; deleting on a page and submitting a test stay with you. Runs 100% client-side using your own Google AI Studio key stored locally in your browser.
 
 ## Local Development
 ```bash
@@ -20,6 +21,26 @@ cd web
 npm install
 npm run dev
 ```
+
+## One-Liners
+- Ready-made lines: `web/public/data/oneliners.json`. The order in the file is the reading order. A new line takes the next free `id` of its folder; never renumber one, because a reader's edit is saved under it. `topic` is the page it appears on inside the folder; reuse an existing name exactly.
+- Sign-in and the reader's own lines: Firebase project `krishipath-icar` (Auth + Firestore), rules in `web/firestore.rules`. Test them, then deploy, from `web/`:
+  ```bash
+  npx firebase-tools emulators:exec --project demo-krishipath --only auth,firestore "node compiler/rules-test.mjs"
+  npx firebase-tools deploy --only firestore,auth
+  ```
+- To run the app against the emulators: `npx firebase-tools emulators:start --project demo-krishipath --only auth,firestore`, then `VITE_FIREBASE_EMULATOR=1 npm run dev`.
+- `sameFact` in `web/src/lib/oneLiners.ts` decides whether a new line is one the reader already has. It is strict on purpose: a wrong yes loses a fact, a wrong no only leaves a repeat.
+- Deleting marks a line with the time (`deleted`); only "Remove for good" in the History removes it.
+- ICAR news: `python3 web/compiler/fetch_icar.py` rewrites `web/public/data/icar_feed.json`. The deploy workflow runs it daily; GitHub pauses scheduled runs after 60 days without a commit.
+
+## Study Assistant
+- Chat (`web/src/lib/agent.ts`) and voice (`web/src/lib/geminiLive.ts`) share one set of tools, `web/src/lib/agentTools.ts`. A tool returns facts for Gemini and one step for the reader (label, details, open, undo). To add an ability, add one entry to `TOOLS` there; both can use it at once. Google advises at most 10 to 20 tools, and there are 20 now, so extend an existing one first.
+- Skills (`web/src/lib/agentSkills.ts`) are written instructions for longer tasks, such as filling a topic. Each is also a button in the chat.
+- The wait is mostly Gemini's answer time multiplied by the number of requests. So look-ups of one round run side by side, and a change can end the turn with `finished: true` without another request. A connection silent for 20 seconds is opened again.
+- Keep the fixed instructions first and everything that changes (student profile, date, page) in the question, so that Gemini can reuse its cache.
+- Chats (`web/src/lib/chats.ts`, the last 30), notes and what the assistant remembers are kept in this browser only. One-liners are in Firestore.
+- `web/src/lib/pageView.ts` lets the assistant read and press what is inside `#page`. Settings, with the API key, are outside it.
 
 ## GitHub Pages Deployment
 Pushes to `main` automatically run [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) to build `web/dist` and publish to GitHub Pages.

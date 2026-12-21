@@ -645,3 +645,86 @@ html, body {
   header, aside, nav, .no-print { display: none !important; }
   body { background: #fff !important; color: #000 !important; }
 }
+
+/* ---- Study Assistant ---- */
+
+/* The leaf draws itself while the assistant works. It is the only thing that moves. */
+.leaf-mark path {
+  stroke-dasharray: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .leaf-mark[data-working] path {
+    animation: leaf-draw 1.5s ease-in-out infinite alternate;
+  }
+  .leaf-mark[data-working] path + path {
+    animation-delay: 0.25s;
+  }
+  .chat-in {
+    animation: chat-in 0.22s ease-out;
+  }
+}
+@keyframes leaf-draw {
+  from {
+    stroke-dashoffset: 0.85;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* The newest question can always move to the top, with its answer growing below it. */
+.chat-feed {
+  container-type: size;
+}
+.chat-turn:last-child {
+  min-height: calc(100cqh - 2.5rem);
+}
+
+.chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.chat-card {
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: var(--bg-elevated);
+  box-shadow: 0 4px 22px rgba(17, 24, 39, 0.06);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.chat-card:focus-within {
+  border-color: var(--accent-default);
+  box-shadow: 0 6px 28px rgba(17, 24, 39, 0.1);
+}
+
+/* A text field as high as its text. Where this is not known yet, it scrolls. */
+.field-grow {
+  field-sizing: content;
+}
+
+/* ---- One-liners: the answer carries the marker stroke of the book, and the stroke can cover it ---- */
+
+.marked-answer {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0.12em 0.4em;
+  margin-left: -0.4em;
+  border-radius: 0.3em;
+  color: var(--fact-ink);
+  font-weight: 600;
+  background: linear-gradient(var(--accent-default), var(--accent-default)) no-repeat 0 0 / 0% 100%, var(--mark-bg);
+}
+.marked-answer[data-covered] {
+  color: transparent;
+  background-size: 100% 100%, auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marked-answer {
+    transition: background-size 0.28s ease-out, color 0.12s 0.1s;
+  }
+}

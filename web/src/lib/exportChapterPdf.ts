@@ -807,7 +807,11 @@ export function exportChapterAsPdf(
   pinnedUpdates: PinnedWebUpdate[] = [],
   savedNotes: SavedAiNote[] = []
 ): void {
-  const html = buildChapterPdfHtml(chapter, opts, pinnedUpdates, savedNotes);
+  printHtml(buildChapterPdfHtml(chapter, opts, pinnedUpdates, savedNotes));
+}
+
+/** Open a finished HTML document in its own tab; the document prints itself once loaded. */
+export function printHtml(html: string): void {
   const win = window.open('', '_blank');
   if (win) {
     win.document.open();

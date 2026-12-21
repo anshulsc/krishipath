@@ -76,6 +76,7 @@ export function SettingsModal() {
           <button
             type="button"
             onClick={() => setSettingsModalOpen(false)}
+            aria-label="Close settings"
             className="p-1.5 rounded-lg hover:bg-[var(--bg-subtle)] text-[var(--ink-muted)] cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -207,6 +208,24 @@ export function SettingsModal() {
                 </button>
               </div>
             </div>
+          </section>
+
+          <section>
+            <label htmlFor="about-me" className="block text-sm font-semibold text-[var(--ink-primary)]">
+              What the assistant remembers about you
+            </label>
+            <p id="about-me-help" className="text-xs text-[var(--ink-muted)] mt-0.5 mb-2">
+              One thing per line. Say &ldquo;remember that…&rdquo; in the chat and it is added here. It goes to Google with every question.
+            </p>
+            <textarea
+              id="about-me"
+              aria-describedby="about-me-help"
+              rows={3}
+              value={settings.aboutMe}
+              onChange={(e) => updateSettings({ aboutMe: e.target.value })}
+              placeholder="My subject is soil science. Give me examples from daily life."
+              className="w-full px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
+            />
           </section>
 
           {/* Language & Exam Preferences */}

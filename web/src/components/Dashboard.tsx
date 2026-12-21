@@ -107,7 +107,7 @@ export function Dashboard() {
               </button>
               <button
                 type="button"
-                onClick={() => triggerAiVoice('doubt')}
+                onClick={() => triggerAiVoice()}
                 className="px-4 py-2.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] text-sm font-medium hover:bg-[var(--bg-subtle)] flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <Mic className="w-4 h-4 text-[var(--accent-default)]" />

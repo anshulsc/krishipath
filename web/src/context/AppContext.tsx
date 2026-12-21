@@ -3,7 +3,7 @@ import type {
   ActiveTab,
   CurrentAffairsItem,
   FlashcardItem,
-  HighlightNote,
+  PastNote,
   LeafStatus,
   Manifest,
   MockAttemptRecord,
@@ -22,7 +22,6 @@ import {
   savePersistedState,
   type PersistedState,
 } from '../lib/storage';
-import type { VoicePreset } from '../lib/geminiLive';
 
 export interface ActiveReadingContext {
   bookId: 'prelims' | 'mains';
@@ -40,10 +39,11 @@ export interface PendingAiAction {
   prompt?: string;
   mode?: 'book' | 'web' | 'hybrid';
   selectedText?: string;
-  voicePreset?: VoicePreset;
+  /** Skill to start with. */
+  skill?: string;
 }
 
-interface AppContextValue {
+export interface AppContextValue {
   manifest: Manifest | null;
   searchIndex: SearchDoc[];
   state: PersistedState;
@@ -64,11 +64,12 @@ interface AppContextValue {
   // Gemini Dock & Settings
   aiOpen: boolean;
   setAiOpen: (open: boolean) => void;
-  aiDockTab: 'chat' | 'voice' | 'notes';
-  setAiDockTab: (tab: 'chat' | 'voice' | 'notes') => void;
+  aiDockTab: 'chat' | 'notes';
+  setAiDockTab: (tab: 'chat' | 'notes') => void;
   pendingAiAction: PendingAiAction | null;
-  triggerAiChat: (prompt: string, opts?: { mode?: 'book' | 'web' | 'hybrid'; selectedText?: string }) => void;
-  triggerAiVoice: (preset: VoicePreset) => void;
+  /** Asks the assistant. Without a prompt, the marked text waits in the chat for the student's own question. */
+  triggerAiChat: (prompt: string, opts?: { mode?: 'book' | 'web' | 'hybrid'; selectedText?: string; skill?: string }) => void;
+  triggerAiVoice: (skill?: string) => void;
   clearPendingAiAction: () => void;
   settingsModalOpen: boolean;
   setSettingsModalOpen: (open: boolean) => void;
@@ -80,14 +81,16 @@ interface AppContextValue {
   setLeafStatus: (leafId: string, status: LeafStatus) => void;
   recordPracticeAnswer: (q: QuestionItem, selected: string, isCorrect: boolean) => void;
   recordFlashcardReview: (cardId: string, rating: ReviewRating) => void;
-  addCustomCard: (card: Omit<FlashcardItem, 'id'>) => void;
+  addCustomCards: (cards: Omit<FlashcardItem, 'id'>[]) => FlashcardItem[];
+  removeCustomCards: (ids: string[]) => void;
   addMockAttempt: (attempt: MockAttemptRecord, wrongQuestions: QuestionItem[]) => void;
   pinWebUpdate: (update: Omit<PinnedWebUpdate, 'id'>) => void;
   removePinnedUpdate: (id: string) => void;
-  addHighlight: (hl: Omit<HighlightNote, 'id' | 'createdAt'>) => void;
   removeHighlight: (id: string) => void;
-  addSavedNote: (note: Omit<SavedAiNote, 'id' | 'createdAt'>) => SavedAiNote;
-  updateSavedNote: (id: string, patch: Partial<Pick<SavedAiNote, 'question' | 'answer'>>) => void;
+  /** A deleted note comes back as it was when it is added again with its id and date. */
+  addSavedNote: (note: Omit<SavedAiNote, 'id' | 'createdAt'> & Partial<SavedAiNote>) => SavedAiNote;
+  /** With `by`, the old words are kept in the note's history. */
+  updateSavedNote: (id: string, patch: Partial<Pick<SavedAiNote, 'question' | 'answer' | 'past'>>, by?: PastNote['by']) => void;
   removeSavedNote: (id: string) => void;
   addLiveCurrentAffairs: (items: CurrentAffairsItem[]) => void;
   clearMistake: (qId: string) => void;
@@ -111,7 +114,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [activeContext, setActiveContext] = useState<ActiveReadingContext | null>(null);
 
   const [aiOpen, setAiOpen] = useState<boolean>(false);
-  const [aiDockTab, setAiDockTab] = useState<'chat' | 'voice' | 'notes'>('chat');
+  const [aiDockTab, setAiDockTab] = useState<'chat' | 'notes'>('chat');
   const [pendingAiAction, setPendingAiAction] = useState<PendingAiAction | null>(null);
   const [settingsModalOpen, setSettingsModalOpen] = useState<boolean>(false);
   const [cmdPaletteOpen, setCmdPaletteOpen] = useState<boolean>(false);
@@ -201,7 +204,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   const triggerAiChat = useCallback(
-    (prompt: string, opts?: { mode?: 'book' | 'web' | 'hybrid'; selectedText?: string }) => {
+    (prompt: string, opts?: { mode?: 'book' | 'web' | 'hybrid'; selectedText?: string; skill?: string }) => {
       setAiDockTab('chat');
       setAiOpen(true);
       setPendingAiAction({
@@ -210,18 +213,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         prompt,
         mode: opts?.mode || 'hybrid',
         selectedText: opts?.selectedText,
+        skill: opts?.skill,
       });
     },
     []
   );
 
-  const triggerAiVoice = useCallback((preset: VoicePreset) => {
-    setAiDockTab('voice');
+  const triggerAiVoice = useCallback((skill?: string) => {
+    setAiDockTab('chat');
     setAiOpen(true);
     setPendingAiAction({
       id: Date.now(),
       kind: 'voice',
-      voicePreset: preset,
+      skill,
     });
   }, []);
 
@@ -278,13 +282,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [updateState]
   );
 
-  const addCustomCard = useCallback(
-    (card: Omit<FlashcardItem, 'id'>) => {
-      const full: FlashcardItem = { ...card, id: `custom-${Date.now()}` };
-      updateState((prev) => ({
-        ...prev,
-        customCards: [full, ...prev.customCards],
-      }));
+  const addCustomCards = useCallback(
+    (cards: Omit<FlashcardItem, 'id'>[]) => {
+      const full = cards.map((card) => ({ ...card, id: `custom-${crypto.randomUUID()}` }));
+      updateState((prev) => ({ ...prev, customCards: [...full, ...prev.customCards] }));
+      return full;
+    },
+    [updateState]
+  );
+  const removeCustomCards = useCallback(
+    (ids: string[]) => {
+      updateState((prev) => ({ ...prev, customCards: prev.customCards.filter((c) => !ids.includes(c.id)) }));
     },
     [updateState]
   );
@@ -333,17 +341,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [updateState]
   );
 
-  const addHighlight = useCallback(
-    (hl: Omit<HighlightNote, 'id' | 'createdAt'>) => {
-      const full: HighlightNote = { ...hl, id: `hl-${Date.now()}`, createdAt: Date.now() };
-      updateState((prev) => ({
-        ...prev,
-        highlights: [full, ...prev.highlights],
-      }));
-    },
-    [updateState]
-  );
-
   const removeHighlight = useCallback(
     (id: string) => {
       updateState((prev) => ({
@@ -355,11 +352,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   const addSavedNote = useCallback(
-    (note: Omit<SavedAiNote, 'id' | 'createdAt'>): SavedAiNote => {
+    (note: Omit<SavedAiNote, 'id' | 'createdAt'> & Partial<SavedAiNote>): SavedAiNote => {
       const full: SavedAiNote = {
-        ...note,
         id: `snote-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         createdAt: Date.now(),
+        ...note,
       };
       updateState((prev) => ({
         ...prev,
@@ -371,10 +368,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   const updateSavedNote = useCallback(
-    (id: string, patch: Partial<Pick<SavedAiNote, 'question' | 'answer'>>) => {
+    (id: string, patch: Partial<Pick<SavedAiNote, 'question' | 'answer' | 'past'>>, by?: PastNote['by']) => {
+      const change = (n: SavedAiNote): SavedAiNote => {
+        const next = { ...n, ...patch };
+        if (!by || (next.question === n.question && next.answer === n.answer)) return next;
+        return { ...next, past: [...(n.past ?? []), { at: Date.now(), by, question: n.question, answer: n.answer }].slice(-10) };
+      };
       updateState((prev) => ({
         ...prev,
-        savedNotes: prev.savedNotes.map((n) => (n.id === id ? { ...n, ...patch } : n)),
+        savedNotes: prev.savedNotes.map((n) => (n.id === id ? change(n) : n)),
       }));
     },
     [updateState]
@@ -454,11 +456,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setLeafStatus,
         recordPracticeAnswer,
         recordFlashcardReview,
-        addCustomCard,
+        addCustomCards,
+        removeCustomCards,
         addMockAttempt,
         pinWebUpdate,
         removePinnedUpdate,
-        addHighlight,
         removeHighlight,
         addSavedNote,
         updateSavedNote,

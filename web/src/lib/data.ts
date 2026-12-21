@@ -10,13 +10,14 @@ import type {
 
 const cache = new Map<string, Promise<unknown>>();
 
-function fetchJson<T>(url: string): Promise<T> {
+export function fetchJson<T>(url: string): Promise<T> {
   if (!cache.has(url)) {
     const p = fetch(url).then((res) => {
       if (!res.ok) throw new Error(`Failed to load ${url} (${res.status})`);
       return res.json();
     });
     cache.set(url, p);
+    p.catch(() => cache.delete(url)); // so that a lost connection can be tried again
   }
   return cache.get(url) as Promise<T>;
 }

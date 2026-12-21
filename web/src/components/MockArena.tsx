@@ -636,7 +636,7 @@ export function MockArena() {
             </button>
             <button
               type="button"
-              onClick={() => triggerAiVoice('viva')}
+              onClick={() => triggerAiVoice('fix-weak')}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#2E6A3E] text-white text-xs font-semibold cursor-pointer"
             >
               <Mic className="w-3.5 h-3.5" /> Voice Review

@@ -546,6 +546,37 @@ function renderProseParagraph(
   );
 }
 
+function renderTable(lines: string[], options: RichTextOptions | undefined, key: string): React.ReactNode {
+  const cells = (line: string) => line.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+  const [head, , ...rows] = lines;
+  return (
+    <div key={key} className="my-4 overflow-x-auto rounded-lg border border-[var(--border-subtle)] font-sans-ui">
+      <table className="book-table w-full text-left border-collapse text-sm">
+        <thead>
+          <tr className="book-table-head border-b border-[var(--border-strong)]">
+            {cells(head).map((c, i) => (
+              <th key={i} className="px-3 py-2 font-semibold text-xs text-[var(--ink-secondary)]">
+                {renderInline(c, options)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-[var(--border-subtle)]">
+          {rows.map((row, r) => (
+            <tr key={r}>
+              {cells(row).map((c, i) => (
+                <td key={i} className="px-3 py-2 align-top leading-snug">
+                  {renderInline(c, options)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function RichMarkdown({
   text,
   options,
@@ -556,7 +587,12 @@ export function RichMarkdown({
   className?: string;
 }) {
   if (!text) return null;
-  const paragraphs = text.split(/\n{2,}/);
+  const paragraphs = text
+    // Gemini often leaves out the blank line around headings and tables.
+    .replace(/^(#{1,6} .*)\n(?!\n)/gm, '$1\n\n')
+    .replace(/^(?![ \t]*\|)(.*\S.*)\n(?=[ \t]*\|)/gm, '$1\n\n')
+    .replace(/^([ \t]*\|.*)\n(?![ \t]*\||\n)/gm, '$1\n\n')
+    .split(/\n{2,}/);
 
   return (
     <div className={className}>
@@ -572,6 +608,12 @@ export function RichMarkdown({
 
         if (lines.every((line) => /^\s*>/.test(line))) {
           return renderQuote(lines, options, `p-${idx}`);
+        }
+
+        if (/^-{3,}$/.test(trimmed)) return <hr key={`p-${idx}`} className="my-5 border-[var(--border-subtle)]" />;
+
+        if (lines.length > 1 && /^\s*\|?[\s:|-]+$/.test(lines[1]) && lines.every((line) => line.includes('|'))) {
+          return renderTable(lines, options, `p-${idx}`);
         }
 
         // True nested bullet / numbered list (including bold-lead + list)
@@ -590,17 +632,16 @@ export function RichMarkdown({
         }
 
         // Heading inside markdown
-        if (trimmed.startsWith('### ')) {
-          return (
+        const heading = /^(#{1,6}) (.*)$/.exec(trimmed);
+        if (heading) {
+          const content = renderInline(heading[2], options);
+          return heading[1].length > 2 ? (
             <h4 key={`p-${idx}`} className="font-semibold text-base mt-3 mb-1.5">
-              {renderInline(trimmed.slice(4), options)}
+              {content}
             </h4>
-          );
-        }
-        if (trimmed.startsWith('## ')) {
-          return (
+          ) : (
             <h3 key={`p-${idx}`} className="font-semibold text-lg mt-4 mb-2">
-              {renderInline(trimmed.slice(3), options)}
+              {content}
             </h3>
           );
         }
