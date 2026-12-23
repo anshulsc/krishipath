@@ -82,7 +82,6 @@ import afo_food
 import afo_more_1
 import afo_more_2
 import afo_more_3
-import afo_more_4
 import afo_more_5
 import afo_more_6
 import afo_more_7
@@ -107,6 +106,11 @@ import full_biotech
 import full_crops
 import full_engineering
 import full_postharvest
+import full_water
+import full_agribiz
+import full_institutions
+import full_laws
+import afo_oneliners
 import full_weeds
 from main_facts_highlights import FLAGSHIP_MAIN_FACTS
 from section_practice_part1 import SECTION_PRACTICE_MCQS_PART1
@@ -126,8 +130,8 @@ SVG_BY_LEAF: Dict[str, List[Dict[str, Any]]] = {}
 for svg_spec in ALL_SVG_DIAGRAMS:
     SVG_BY_LEAF.setdefault(svg_spec["leafId"], []).append(svg_spec)
 
-AFO_MODULES = (full_diseases, afo_u01_u02, afo_u03, afo_u05_u06, afo_u10, afo_u11, afo_u12_u14, afo_u15_u16, afo_food, afo_social_engg, full_tissue, full_propagation, full_seed, full_weeds, full_agronomy, full_weather, full_breeding, full_soilfert, full_biotech, full_crops, full_engineering, full_postharvest)
-AFO_MORE_MODULES = (afo_more_1, afo_more_2, afo_more_3, afo_more_4, afo_more_5, afo_more_6, afo_more_7, afo_more_8)
+AFO_MODULES = (full_diseases, afo_u01_u02, afo_u03, afo_u05_u06, afo_u10, afo_u11, afo_u12_u14, afo_u15_u16, afo_food, afo_social_engg, full_tissue, full_propagation, full_seed, full_weeds, full_agronomy, full_weather, full_breeding, full_soilfert, full_biotech, full_crops, full_engineering, full_postharvest, full_water, full_agribiz, full_institutions, full_laws, afo_oneliners)
+AFO_MORE_MODULES = (afo_more_1, afo_more_2, afo_more_3, afo_more_5, afo_more_6, afo_more_7, afo_more_8)
 AFO_REPLACE: Dict[str, str] = {k: v for m in AFO_MODULES for k, v in m.AFO_REPLACE.items()}
 AFO_APPEND: Dict[str, str] = {}
 for _m in AFO_MODULES:
@@ -1094,6 +1098,10 @@ class Compiler:
                         split_blocks(DEEP_CHAPTER_ELABORATIONS[lid]), uid, lid, chapter_figs
                     )
                     parsed_blocks.extend(deep_blocks)
+                if lid in AFO_APPEND and lid not in AFO_REPLACE:
+                    parsed_blocks.extend(
+                        self.parse_flow_blocks(split_blocks(AFO_APPEND[lid]), uid, lid, chapter_figs)
+                    )
                 next_svg_fig_num = self.inject_svg_diagrams_for_leaf(
                     meta, uid, lid, parsed_blocks, chapter_figs, next_svg_fig_num
                 )

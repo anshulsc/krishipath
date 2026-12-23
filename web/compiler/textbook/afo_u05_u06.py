@@ -279,95 +279,6 @@ GHG_SOIL = r"""
 - Methane leaves through the **rice plant**.
 """
 
-WATERSHED = r"""
-### Watershed
-
-A **watershed (जलसंभर)** is an area from which all rain water drains to one common outlet.
-
-| Unit | Area (ha) |
-|---|---|
-| **Mini-watershed** | 1 to 100 |
-| **Micro-watershed** | 100 to 1,000 |
-| **Milli-watershed** | 1,000 to 10,000 |
-| Sub-watershed | 10,000 to 50,000 |
-| Watershed | 50,000 to 2,00,000 |
-
-- The aim is to work from **ridge to valley**: treat the top first.
-- Parts: land treatment, water harvesting, crop plan, trees and people's groups.
-
-| Structure | Use |
-|---|---|
-| **Contour bund** | Slopes up to **6%**, rain **below 600 to 800 mm**, light soil |
-| **Graded bund** | Slopes of 2 to 10% (often up to 8%), rain **above 700 to 800 mm**, clay soil |
-| **Bench terrace** | Slopes of **16 to 33%** |
-| **Check dam, gabion** | Slows water in gullies |
-| **Percolation tank** | Recharges groundwater |
-| **Grassed waterway** | Safe outlet |
-
-| Programme | Year |
-|---|---|
-| Drought Prone Areas Programme (DPAP) | 1973-74 |
-| Desert Development Programme (DDP) | 1977-78 |
-| **NWDPRA** (National Watershed Development Project for Rainfed Areas) | 1990-91 |
-| Integrated Watershed Management Programme | 2009-10 |
-| Watershed part of **PMKSY** | 2015-16 |
-
-- Famous village models: **Sukhomajri** (Haryana), **Ralegan Siddhi** and **Hiware Bazar** (Maharashtra).
-
-### One-liners: watershed
-
-- Watershed work goes from **ridge to valley**.
-- Bench terraces are for slopes of **16 to 33%**.
-- Ralegan Siddhi is linked with **Anna Hazare**.
-- Indian Institute of Soil and Water Conservation: **Dehradun**.
-"""
-
-EROSION = r"""
-### Soil erosion
-
-**Soil erosion (मृदा अपरदन)** is the wearing away of topsoil by water or wind.
-
-| Stage of water erosion | Point |
-|---|---|
-| **Splash (raindrop)** | First stage; a drop breaks the soil |
-| **Sheet** | Thin even layer is lost; hard to notice, **most harmful to fields** |
-| **Rill** | Small channels; ordinary ploughing removes them |
-| **Gully** | Large channels; ploughing cannot remove them |
-| **Ravine** | Network of deep gullies, as in the **Chambal** |
-
-| Wind erosion | Particle size | Share |
-|---|---|---|
-| **Saltation** | 0.1 to 0.5 mm, jumps | **50 to 70%** |
-| **Suspension** | Below 0.1 mm, carried in air | 30 to 40% |
-| **Surface creep** | 0.5 to 1.0 mm, rolls | 5 to 25% |
-
-$$A = R \times K \times LS \times C \times P$$
-
-- This is the **Universal Soil Loss Equation (USLE)** of **Wischmeier and Smith**. R is rain, K is soil erodibility, LS is slope length and steepness, C is crop cover and P is conservation practice.
-- India loses about **16.35 t of soil per ha per year**.
-- Permissible soil loss is about **4.5 to 11.2 t/ha/year**.
-
-### Control
-
-| Agronomic | Mechanical |
-|---|---|
-| **Contour farming**: plough across the slope | Contour bund, graded bund |
-| **Strip cropping**: erosion-permitting and resisting crops in strips | Bench terrace |
-| **Cover crops**: cowpea, groundnut | Check dam, gully plug |
-| **Mulching** | Contour trench |
-| **Shelterbelts** against wind | Sand-dune fixing |
-
-- Close-growing legumes and grasses **resist** erosion. Maize, cotton and tobacco **permit** it.
-
-### One-liners: erosion
-
-- First stage of water erosion: **splash**.
-- Most of the soil blown by wind moves by **saltation**.
-- USLE was given by **Wischmeier and Smith**.
-- Chambal valley is known for **ravines**.
-- Universal agronomic control: **contour farming**.
-"""
-
 WATER_USE = r"""
 ### Water-use terms
 
@@ -481,82 +392,6 @@ $$CPE = \frac{60}{0.75} = 80 \text{ mm}$$
 - IW/CPE is a **climate-based** approach.
 """
 
-RUNOFF = r"""
-### Surface irrigation methods
-
-| Method | Point |
-|---|---|
-| **Flood** | Cheap, most waste; rice, pasture |
-| **Check basin** | **Most common in India** |
-| **Border strip** | Long strips with a gentle slope |
-| **Furrow** | Only **1/5 to 1/2** of the surface gets wet |
-| **Alternate furrow** | Saves about **25 to 35%** water; cotton, maize |
-| **Ring basin** | Water around the tree only |
-| **Surge** | Water in on-off pulses in long furrows |
-| **Corrugation** | Small shallow furrows on rolling land |
-
-### Cutting run-off and seepage
-
-[[fig]]
-
-| Loss | How to cut |
-|---|---|
-| **Seepage**, 20 to 40% in unlined channels | Brick, concrete or plastic lining; underground pipe |
-| **Run-off at the tail** | Cut the stream back when water reaches three-fourths of the length; recycle tail water |
-| **Deep percolation** | Shorter runs, bigger stream, puddling in rice |
-| **Evaporation** | Mulch, night irrigation, drip |
-| **Uneven wetting** | **Laser land levelling** |
-
-### One-liners: surface irrigation
-
-- Most common surface method in India: **check basin**.
-- **Furrow** method suits row crops.
-- Lining a channel cuts **seepage**.
-- Laser levelling makes water spread **evenly**.
-"""
-
-HARVESTING = r"""
-### Rainwater harvesting
-
-**Rainwater harvesting (वर्षा जल संचयन)** collects rain where it falls or from a catchment and stores it for later use.
-
-| Type | Example |
-|---|---|
-| **In situ** (in the field) | Contour bund, ridge and furrow, **broad bed and furrow**, compartmental bund |
-| **Ex situ** (stored elsewhere) | **Farm pond**, check dam, percolation tank, roof tank |
-
-| Local system | State |
-|---|---|
-| **Tanka, kund, khadin, johad** | **Rajasthan** |
-| **Baoli, stepwell (vav)** | Rajasthan, Delhi, Gujarat |
-| **Ahar-pyne** | **Bihar** |
-| **Zing** | **Ladakh** |
-| **Kul (kuhl)** | Himachal Pradesh, Spiti |
-| **Zabo** | **Nagaland** |
-| **Bamboo drip** | **Meghalaya** |
-| **Eri (tank)** | **Tamil Nadu** |
-| **Surangam** | Kerala, Karnataka |
-| **Phad** | Maharashtra |
-
-$$\text{Water collected (litres)} = \text{roof area (m}^2) \times \text{rainfall (mm)} \times \text{run-off coefficient}$$
-
-**Worked example (Roof water):** A roof of 100 m² gets 800 mm of rain. The run-off coefficient is 0.8.
-
-$$100 \times 800 \times 0.8 = 64000 \text{ litres}$$
-
-[[end]]
-
-- **Life-saving (supplemental) irrigation** of about 5 cm from a farm pond at a critical stage saves a dryland crop.
-- Farm ponds are lined with 500 micron plastic film to stop seepage.
-
-### One-liners: rainwater harvesting
-
-- Khadin and tanka belong to **Rajasthan**; ahar-pyne to **Bihar**; zabo to **Nagaland**.
-- Bamboo drip irrigation is from **Meghalaya**.
-- One mm of rain on one m² gives **1 litre**.
-- Broad bed and furrow is **in situ** harvesting.
-"""
-
 MICRO_IRRIGATION = r"""
 ### Exam facts: drip and sprinkler
 
@@ -574,45 +409,6 @@ MICRO_IRRIGATION = r"""
 - Clogging by salts is cleaned with **acid**; by algae with **chlorine**.
 - **Fertigation** gives fertiliser with the water. Use fully soluble grades such as 19:19:19. It saves about 25% fertiliser or more.
 - A centrifugal pump works for a suction lift of up to about **6 m**.
-"""
-
-DRAINAGE = r"""
-### Waterlogging and drainage
-
-A field is **waterlogged (जलभराव)** when the root zone is full of water and short of oxygen.
-
-| Effect | Detail |
-|---|---|
-| Air | Oxygen falls; roots stop respiring |
-| Nitrogen | **Denitrification**; leaves turn yellow |
-| Toxic ions | Fe²⁺, Mn²⁺ and H₂S increase |
-| Hormone | **Ethylene** builds up and leaves droop |
-| Salt | Salts rise to the surface |
-
-| Drainage | Type | Point |
-|---|---|---|
-| **Surface** | Open ditches, bedding, field drains | Cheap; takes some land |
-| **Subsurface** | **Tile drains, perforated pipes, mole drains** | No land lost; costly |
-| **Vertical** | Tube wells | Lowers the water table |
-| **Bio-drainage** | *Eucalyptus*, poplar | Trees pump water out |
-
-[[fig]]
-
-- **Drainage coefficient** is the depth of water to be removed in **24 hours**.
-- **Hooghoudt's equation** gives the spacing of drains.
-- **Mole drains** suit **clay** soil.
-
-| Crop | Stand against waterlogging |
-|---|---|
-| **Tolerant** | **Rice, jute** (*capsularis*), sugarcane, dhaincha |
-| **Sensitive** | **Maize, cotton, tobacco**, pulses, sesame |
-
-### One-liners: drainage
-
-- Mole drainage suits **clay** soil.
-- Tree for bio-drainage: **Eucalyptus**.
-- Drainage coefficient is for **24 hours**.
-- Maize and pulses **cannot** stand waterlogging.
 """
 
 WATER_QUALITY = r"""
@@ -737,13 +533,8 @@ AFO_REPLACE = {
     "U05.T01.S03": SOILS_INDIA,
     "U05.T01.S04": ORGANIC_MATTER,
     "U05.T03.S02": GHG_SOIL,
-    "U05.T03.S03": WATERSHED,
-    "U05.T03.S04": EROSION,
     "U06.T01.S01": WATER_USE,
     "U06.T01.S02": SCHEDULING,
-    "U06.T01.S03": RUNOFF,
-    "U06.T01.S04": HARVESTING,
-    "U06.T02.S02": DRAINAGE,
     "U06.T02.S03": WATER_QUALITY,
     "U06.T02.S04": PROJECTS,
 }
