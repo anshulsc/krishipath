@@ -746,6 +746,8 @@ $$\text{Price spread} = \text{Consumer's price} - \text{Farmer's net price}$$
 
 **Worked example (price spread):** farmer sells at ₹2,000/q and pays ₹100 for transport. The eater pays ₹2,500. Farmer's net price = ₹1,900. Share = 1,900 ÷ 2,500 × 100 = **76%**. Spread = **₹600**: ₹300 is cost and ₹300 is the trader's margin.
 
+[[end]]
+
 - Share of the farmer is high in **milk and grain** and low in **vegetables and fruits** (often 30 to 40%).
 
 ### Market efficiency

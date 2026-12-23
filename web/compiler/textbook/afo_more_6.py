@@ -74,6 +74,8 @@ This is the **Michaelis-Menten equation (1913)**. $K_m$ is the **substrate level
 
 **Worked example (Michaelis-Menten):** $V_{max}$ = 120, $K_m$ = 4, [S] = 12. v = 120 × 12 ÷ (4 + 12) = **90**. When [S] = 4, v = **60**, half of $V_{max}$.
 
+[[end]]
+
 - **Q₁₀ is about 2**: speed doubles for each 10 °C rise in the usual range.
 
 ### Inhibitors
@@ -351,6 +353,8 @@ $$pH = pK_a + \log\frac{[A^-]}{[HA]}$$
 The second is the **Henderson-Hasselbalch equation**.
 
 **Worked example (buffer):** pKa 7.2 and ratio 10. pH = 7.2 + 1 = **8.2**. **[H⁺] = 10⁻⁵ M** means pH **5**.
+
+[[end]]
 
 - Buffer works best within **pKa ± 1**. **Phosphate** is the main buffer inside cells.
 - Acid soil solution harms roots by **Al and Mn**; alkali soil hides **Fe, Zn, Mn, P**.
@@ -782,6 +786,8 @@ $$\text{Vigour index I} = \text{germination \%} \times \text{seedling length}$$
 **Worked example (relative water content):** fresh 5 g, turgid 6 g, dry 1 g. (5 − 1) ÷ (6 − 1) × 100 = **80%**.
 
 **Worked example (CTD):** air 32 °C, canopy 29 °C: CTD = **+3 °C**.
+
+[[end]]
 
 - **Critical stage:** flowering and grain setting. In maize, dry weather widens the **gap between tassel and silk**.
 

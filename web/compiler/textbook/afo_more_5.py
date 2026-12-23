@@ -820,6 +820,8 @@ $$AMS = (\text{Support price} - \text{External reference price}) \times \text{El
 
 **Worked example (AMS):** support price ₹2,000/q, reference price ₹1,500/q, eligible grain 100 lakh q. AMS = 500 × 100 lakh = ₹500 crore. If the crop is worth ₹6,000 crore, this is **8.3%**, below India's **10%** limit.
 
+[[end]]
+
 - India says the 1986–88 reference price is **too old**. India told the WTO that it crossed 10% for **rice**, and used the **peace clause**.
 
 ### Safety and standards

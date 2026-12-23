@@ -428,6 +428,8 @@ Sole crops would need 30% more land.
 
 **Worked example (Rice equivalent yield):** Wheat gives 3,000 kg at ₹20 per kg; rice sells at ₹30. 3,000 × 20 ÷ 30 = **2,000 kg** of rice.
 
+[[end]]
+
 $$\text{Land use efficiency (\%)} = \frac{\text{days the field carries crops}}{365} \times 100$$
 
 **Worked example (Land use efficiency):** Rice 120 days, wheat 140 days and green gram 65 days cover the field for 325 days. 325 ÷ 365 × 100 = **89%**.

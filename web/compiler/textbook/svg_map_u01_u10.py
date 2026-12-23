@@ -113,7 +113,7 @@ SVG_DIAGRAMS_U01_U10: List[Dict[str, Any]] = [
         "figId": "SVG-U09-01",
         "unitId": "U09",
         "leafId": "U09.T01.S01",
-        "afterHeading": "Internal Combustion",
+        "afterHeading": "The four strokes",
         "filename": "u09-4stroke-diesel-powertrain.svg",
         "width": 920,
         "height": 580,

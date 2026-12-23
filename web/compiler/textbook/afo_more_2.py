@@ -50,6 +50,8 @@ AFO_MORE = {
 
 **Worked example (NPP):** GPP is 18 and respiration is 7 kg/m² a year. NPP = 18 − 7 = **11 kg/m² a year**.
 
+[[end]]
+
 - **Productivity** is a rate (per area, per time). **Standing crop** is the living mass at one time.
 
 ### Steps of decomposition
@@ -153,6 +155,8 @@ Phytoplankton → submerged plants → floating plants → **reed swamp** → ma
 $$\text{Sustainable yield index} = \frac{\bar{Y} - \sigma}{Y_{max}}$$
 
 **Worked example (SYI):** mean yield 5.2, standard deviation 0.6, highest yield 6.5 t/ha. SYI = 4.6 ÷ 6.5 = **0.71**. The nearer to 1, the steadier the yield.
+
+[[end]]
 
 - **Sustainable development** was defined in the **Brundtland report** (*Our Common Future*, **1987**). The UN has **17 Sustainable Development Goals** for 2030.
 - **Chipko movement**: Uttarakhand, 1973, **Chandi Prasad Bhatt, Sunderlal Bahuguna**. **Appiko**: Karnataka, 1983.
@@ -662,6 +666,8 @@ $$NDVI = \frac{NIR - Red}{NIR + Red}$$
 
 **Worked example (ginning):** 1.2 t seed cotton at 34% gives 1.2 × 0.34 = **0.408 t** of lint.
 
+[[end]]
+
 - **One bale is 170 kg** of lint.
 - **Square** is the flower bud; **boll** is the fruit. **Square and boll shedding** is cut by **NAA 40 ppm** (10 to 20 ppm in some guides).
 - Red leaf comes from lack of **magnesium** (1% MgSO₄ spray).
@@ -778,6 +784,8 @@ $$NDVI = \frac{NIR - Red}{NIR + Red}$$
 $$\text{Sugar (t/ha)} = \text{cane yield} \times \frac{CCS\%}{100}$$
 
 **Worked example (sugar):** 142 t/ha with CCS 13.1% gives 142 × 0.131 = **18.6 t/ha**.
+
+[[end]]
 
 - Cut **close to the ground** and crush within **24 hours**. Later, sucrose changes to glucose and fructose (**inversion**).
 

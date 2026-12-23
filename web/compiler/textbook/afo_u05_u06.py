@@ -544,6 +544,8 @@ $$\text{Water collected (litres)} = \text{roof area (m}^2) \times \text{rainfall
 
 $$100 \times 800 \times 0.8 = 64000 \text{ litres}$$
 
+[[end]]
+
 - **Life-saving (supplemental) irrigation** of about 5 cm from a farm pond at a critical stage saves a dryland crop.
 - Farm ponds are lined with 500 micron plastic film to stop seepage.
 
@@ -642,6 +644,8 @@ $$RSC = (CO_3^{2-} + HCO_3^{-}) - (Ca^{2+} + Mg^{2+})$$
 **Worked example (RSC):** Water has CO₃ 1.0, HCO₃ 5.0, Ca 2.0 and Mg 1.5 me/L.
 
 $$(1.0 + 5.0) - (2.0 + 1.5) = 2.5 \text{ me/L}$$
+
+[[end]]
 
 - **Eaton** gave RSC in **1950**. Water with high RSC is treated with **gypsum**.
 - Boron above **2 mg/L** harms most crops; sensitive crops such as citrus suffer above about 0.5 to 1 mg/L.

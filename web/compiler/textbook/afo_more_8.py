@@ -21,6 +21,8 @@ $$\text{Use (\%)} = \frac{IPU}{IPC} \times 100$$
 
 **Worked example (use of potential):** IPC 8,000 ha and IPU 6,000 ha: **75%**.
 
+[[end]]
+
 $$\Delta\,(\text{m}) = \frac{8.64\,B}{D}$$
 
 B is the base period in days and D is the duty in ha per m³/s.
@@ -338,6 +340,8 @@ $$\text{Growth (\%)} = \frac{\text{new} - \text{old}}{\text{old}} \times 100$$
 
 **Worked example (subsidy):** economic cost ₹40/kg and issue price ₹0. For 5 kg a person a month the subsidy is **₹200**.
 
+[[end]]
+
 - Food subsidy in the 2026-27 budget is about **₹2.28 lakh crore**.
 
 ### Errors in lists
@@ -419,6 +423,8 @@ $$\text{Food a wage can buy} = \frac{\text{daily wage}}{\text{price per kg}}$$
 
 **Worked example (wage):** ₹400 at ₹20/kg buys 20 kg. At ₹440 and ₹24/kg it buys **18.3 kg**. The wage rose 10%, but the family is **poorer in food**.
 
+[[end]]
+
 - **Availability** (a national mean) doesn't show **who** eats. **HCES** shows homes. **NFHS** shows bodies.
 %%
 - If stocks rise, availability **falls** by that amount.
@@ -465,6 +471,8 @@ $$\text{Food a wage can buy} = \frac{\text{daily wage}}{\text{price per kg}}$$
 | **Living** | Cooking fuel, toilet, water, power, house, things, **bank account** |
 
 **Worked example (MPI):** H = 25.01%, A = 47.13%. MPI = 0.2501 × 0.4713 = **0.118**.
+
+[[end]]
 
 - The national index has **12 signs**; the world one (UNDP, OPHI) has **10**.
 
@@ -579,6 +587,8 @@ $$\text{Food a wage can buy} = \frac{\text{daily wage}}{\text{price per kg}}$$
 $$\text{Energy} = 4 \times \text{carbohydrate} + 4 \times \text{protein} + 9 \times \text{fat}$$
 
 **Worked example (energy):** 60 g carbohydrate, 10 g protein, 5 g fat. 240 + 40 + 45 = **325 kcal**.
+
+[[end]]
 
 $$BMI = \frac{\text{weight (kg)}}{\text{height (m)}^2}$$
 
@@ -907,6 +917,8 @@ $$Z = \frac{\text{child's value} - \text{median}}{\text{SD}}$$
 $$a_w = \frac{p}{p_0} = \frac{\text{ERH}}{100}$$
 
 **Worked example (water activity):** p = 6.5 kPa and p₀ = 10 kPa: $a_w$ = **0.65**; ERH = **65%**.
+
+[[end]]
 
 - **Sorption isotherm**: moisture against water activity at one temperature; S-shaped. The gap between drying and wetting curves is **hysteresis**. **BET layer** is the safest moisture for dry food.
 
@@ -1239,6 +1251,8 @@ $$\text{Attack rate (\%)} = \frac{\text{sick among those who ate}}{\text{all who
 $$\text{Relative risk} = \frac{\text{attack rate in eaters}}{\text{attack rate in non-eaters}}$$
 
 **Worked example (relative risk):** 36 of 80 eaters fell sick (45%). 5 of 100 non-eaters fell sick (5%). RR = 45 ÷ 5 = **9**. The food is strongly linked.
+
+[[end]]
 
 $$\text{Odds ratio} = \frac{a \times d}{b \times c}$$
 

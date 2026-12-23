@@ -161,6 +161,8 @@ U and D are weights of good and damaged grains; $N_u$ and $N_d$ are their number
 
 **Worked example (weight loss):** 450 good grains weigh 18 g and 50 damaged weigh 1.5 g. Loss = (18 × 50 − 1.5 × 450) ÷ (18 × 500) × 100 = (900 − 675) ÷ 9,000 × 100 = **2.5%**.
 
+[[end]]
+
 - Store loss in India is often put near **10%**, of which **insects take 2 to 5%, rats about 2.5%** (old Panse Committee figure 9.33% in all, 1967).
 
 ### Ways to keep grain safe
@@ -531,6 +533,8 @@ $$V_1 = \frac{C_2 \times V_2}{C_1}$$
 $$\text{Overrun (\%)} = \frac{\text{volume of ice-cream} - \text{volume of mix}}{\text{volume of mix}} \times 100$$
 
 **Worked example (overrun):** 5 L mix gives 8 L. (8 − 5) ÷ 5 × 100 = **60%**.
+
+[[end]]
 
 - **Fermented foods:** curd, idli, dosa, dhokla, bread, pickle, vinegar, wine, **tempeh, soy sauce, natto**.
 - **Schemes:** **PM Kisan SAMPADA (2017), PMFME (2020-21; ₹10,000 crore; 35% help up to ₹10 lakh), PLI for food (₹10,900 crore)**. **Mega Food Parks** began in 2008. Institutes: **CFTRI Mysuru, NIFTEM Kundli and Thanjavur**.
@@ -917,6 +921,8 @@ $$GI = \frac{\text{blood sugar area of the food}}{\text{blood sugar area of gluc
 $$\text{Accuracy (\%)} = \frac{\text{right calls}}{\text{all calls}} \times 100$$
 
 **Worked example (accuracy):** 200 mangoes, 184 graded right: **92%**. But if 10 bad fruits were passed as good, check **sensitivity** too.
+
+[[end]]
 
 - **AI flags; the laboratory proves.** It can't replace a legal food test.
 %%

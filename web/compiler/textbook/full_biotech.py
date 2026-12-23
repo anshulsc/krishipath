@@ -242,6 +242,8 @@ $$\text{Recombination (\%)} = \frac{\text{recombinants}}{\text{total}} \times 10
 
 **Worked example (map distance):** 2 recombinants in 50 plants is 4%, so the marker is about **4 cM** from the gene.
 
+[[end]]
+
 - Linkage is accepted when the **LOD** score is **3 or more**. This means odds of 1,000 to 1.
 - A marker within **5 cM** is useful; **1 cM** or a marker inside the gene is best.
 

@@ -350,6 +350,8 @@ $$\text{Fertiliser (kg/ha)} = \frac{\text{nutrient dose (kg/ha)} \times 100}{\te
 - DAP for 60 kg P₂O₅: 60 × 100 ÷ 46 = **130 kg**. It also gives 130 × 0.18 = 23.5 kg N.
 - Left: 120 − 23.5 = 96.5 kg N. Urea: 96.5 × 100 ÷ 46 = **210 kg**.
 
+[[end]]
+
 $$P = P_2O_5 \times 0.44 \qquad K = K_2O \times 0.83$$
 
 $$P_2O_5 = P \times 2.29 \qquad K_2O = K \times 1.20$$

@@ -184,6 +184,8 @@ $$A = R \times K \times LS \times C \times P$$
 
 **Worked example (USLE):** R = 400, K = 0.03, LS = 1.2, C = 0.20, P = 0.50. A = 400 × 0.03 × 1.2 × 0.20 × 0.50 = **1.44 t/ha a year**.
 
+[[end]]
+
 - **Wischmeier and Smith** gave the USLE.
 %%
 - Land capability classes are **eight**; **I to IV** are for crops.
@@ -464,6 +466,8 @@ $$L^2 = \frac{8K_1dh + 4K_2h^2}{q}$$
 This is **Hooghoudt's equation**: L is spacing, K is hydraulic conductivity, h is water height midway, q is the drainage coefficient.
 
 **Worked example (pump):** 2 ha block, coefficient 2 mm/day. Water = 2 × 10 × 2 = **40 m³ a day**. If the pump runs 8 hours, it must lift 40 ÷ (8 × 3,600) = 0.00139 m³/s = **1.39 L/s**.
+
+[[end]]
 
 - **Bio-drainage** trees: *Eucalyptus*, *Casuarina*, *Acacia nilotica*, bamboo.
 %%
