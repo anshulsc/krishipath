@@ -5,7 +5,6 @@ Same conventions as full_diseases.py. Main sources: ICAR e-Course texts PPHY261,
 SSAC222 (www.eagri.org) and U12*, U13*, U14*, U19* in book_build/01_sources/text.
 """
 from afo_u10 import CELL, CELL_CYCLE, CHROMOSOME, GENETIC_MATERIAL, GENETICS_HISTORY, LINKAGE, REPLICATION
-from afo_u11 import OMICS, RDNA
 
 FINGERPRINT = r"""
 ### DNA fingerprinting
@@ -1120,30 +1119,6 @@ STRESS = r"""
 - Salt stress is a **physiological drought**.
 """
 
-GENE_THERAPY = r"""
-### Uses of genetic engineering
-
-| Field | Use |
-|---|---|
-| **Medicine** | **Human insulin** (Humulin, **1982**), hepatitis B vaccine, **gene therapy** |
-| **Farm** | Bt cotton, Golden Rice |
-| **Industry** | **Chymosin** for cheese, enzymes |
-| **Environment** | **Superbug** for oil: *Pseudomonas*, **Ananda Mohan Chakrabarty**, 1980 patent |
-
-- **Gene therapy** puts a good gene in place of a faulty one. The first case was **ADA deficiency** in **1990**.
-- **PCR** was made by **Kary Mullis (1983)**; Nobel Prize **1993**.
-
-| PCR step | Temperature |
-|---|---|
-| **Denaturation** | **94 to 95 °C** |
-| **Annealing** | **50 to 65 °C** |
-| **Extension** | **72 °C** |
-
-$$\text{Copies after } n \text{ cycles} = 2^n$$
-
-**Worked example (PCR):** One DNA molecule after 10 cycles gives 2¹⁰ = 1,024 copies.
-"""
-
 AFO_REPLACE = {
     "U12.T01.S04": FINGERPRINT,
     "U12.T02.S01": SEED_SECTOR,
@@ -1167,10 +1142,8 @@ AFO_REPLACE = {
     "U19.T01.S01": CELL + CELL_CYCLE,
     "U19.T01.S02": GENETICS_HISTORY + LINKAGE + CHROMOSOME,
     "U19.T01.S03": GENETIC_MATERIAL + REPLICATION,
-    "U19.T01.S04": OMICS,
 }
 AFO_APPEND = {
     "U13.T01.S04": WATER_RELATIONS,
     "U14.T01.S02": PHOTOSYNTHESIS,
-    "U19.T01.S05": RDNA.replace("### Recombinant DNA technology", "### Exam facts: recombinant DNA technology").replace("[[fig]]\n\n", "") + GENE_THERAPY,
 }

@@ -78,7 +78,6 @@ from deep_u01_u05 import DEEP_U01_U05
 from deep_u06_u10 import DEEP_U06_U10
 from deep_u11_u15 import DEEP_U11_U15
 from deep_u16_u20 import DEEP_U16_U20
-import afo_agronomy
 import afo_food
 import afo_more_1
 import afo_more_2
@@ -96,10 +95,17 @@ import afo_u10
 import afo_u11
 import afo_u12_u14
 import afo_u15_u16
+import full_agronomy
 import full_diseases
 import full_propagation
 import full_seed
 import full_tissue
+import full_weather
+import full_breeding
+import full_soilfert
+import full_biotech
+import full_crops
+import full_weeds
 from main_facts_highlights import FLAGSHIP_MAIN_FACTS
 from section_practice_part1 import SECTION_PRACTICE_MCQS_PART1
 from section_practice_part2 import SECTION_PRACTICE_MCQS_PART2
@@ -118,7 +124,7 @@ SVG_BY_LEAF: Dict[str, List[Dict[str, Any]]] = {}
 for svg_spec in ALL_SVG_DIAGRAMS:
     SVG_BY_LEAF.setdefault(svg_spec["leafId"], []).append(svg_spec)
 
-AFO_MODULES = (full_diseases, afo_agronomy, afo_u01_u02, afo_u03, afo_u05_u06, afo_u10, afo_u11, afo_u12_u14, afo_u15_u16, afo_food, afo_social_engg, full_tissue, full_propagation, full_seed)
+AFO_MODULES = (full_diseases, afo_u01_u02, afo_u03, afo_u05_u06, afo_u10, afo_u11, afo_u12_u14, afo_u15_u16, afo_food, afo_social_engg, full_tissue, full_propagation, full_seed, full_weeds, full_agronomy, full_weather, full_breeding, full_soilfert, full_biotech, full_crops)
 AFO_MORE_MODULES = (afo_more_1, afo_more_2, afo_more_3, afo_more_4, afo_more_5, afo_more_6, afo_more_7, afo_more_8)
 AFO_REPLACE: Dict[str, str] = {k: v for m in AFO_MODULES for k, v in m.AFO_REPLACE.items()}
 AFO_APPEND: Dict[str, str] = {}
@@ -863,13 +869,18 @@ class Compiler:
             if lid in AFO_REPLACE:
                 # The book-style chapter replaces the general text. Each [[fig]] keeps one of the
                 # lesson's figures, in order; figures without a place go before the last section.
-                figs = [b for b in parsed_blocks if b["type"] == "figure"]
+                # [[fig:3]] takes the third figure of the lesson.
+                all_figs = [b for b in parsed_blocks if b["type"] == "figure"]
+                figs = list(all_figs)
                 parsed_blocks = []
                 for b in self.parse_flow_blocks(split_blocks(AFO_REPLACE[lid]), uid, lid, chapter_figs):
-                    if b.get("content") != "[[fig]]":
+                    slot = re.fullmatch(r"\[\[fig(?::(\d+))?\]\]", b.get("content") or "")
+                    if not slot:
                         parsed_blocks.append(b)
                     elif figs:
-                        parsed_blocks.append(figs.pop(0))
+                        fig = all_figs[int(slot[1]) - 1] if slot[1] else figs[0]
+                        figs.remove(fig)
+                        parsed_blocks.append(fig)
                 last = max(i for i, b in enumerate(parsed_blocks) if b["type"] == "heading")
                 parsed_blocks[last:last] = figs
             elif lid in AFO_APPEND:

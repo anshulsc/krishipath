@@ -6,7 +6,6 @@ AECO342, FMP211, AEXT191, AEXT391, AEXT392, AENG151, AENG252, AENG352 (www.eagri
 GH* in book_build/01_sources/text, and for current official numbers the sourced figures of
 book_build/04_chapters (support prices: PIB, 13 May 2026 and the RMS 2027-28 release).
 """
-from afo_agronomy import FARMING_SYSTEMS
 
 ECON_BASE = r"""
 ### Exam facts: farm management
@@ -1995,7 +1994,6 @@ CGIAR = r"""
 AFO_REPLACE = {
     "U07.T01.S02": PLANNING,
     "U07.T01.S03": SYSTEM_ECON,
-    "U07.T01.S04": FARMING_SYSTEMS,
     "U07.T02.S01": MARKETING,
     "U07.T02.S02": INTELLIGENCE,
     "U07.T02.S03": PRICE_CHANGE,
@@ -2018,7 +2016,6 @@ AFO_REPLACE = {
     "P04.T03.S03": PHT,
     "P04.T03.S04": ICT,
     "P04.T03.S05": AGRIBUSINESS,
-    "P04.T03.S06": FARMING_SYSTEMS,
     "P04.T03.S07": PRICE_POLICY + INSURANCE,
     "P04.T04.S01": ICAR,
     "P04.T04.S02": ITK,

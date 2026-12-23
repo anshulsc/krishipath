@@ -4,7 +4,6 @@ Same conventions as full_diseases.py. Main sources: ICAR e-Course texts (www.eag
 AGRO302, AGRO303, ENVS302; Punjab, Tamil Nadu and Assam packages of practices and NCERT chapters in
 book_build/01_sources/text.
 """
-from afo_agronomy import CLIMATE, CROPPING, FARMING_SYSTEMS, ZONES
 
 ECOLOGY = r"""
 ### Ecology: terms and founders
@@ -833,26 +832,12 @@ FODDER_CROPS = r"""
 - Silage is made **without air**; hay is **dried**.
 """
 
-CROPPING_ONE_LINERS = r"""
-### One-liners: cropping systems
-
-- Relay crop is sown **before** the first crop is harvested.
-- LER above 1 means intercropping is **better**.
-- Multi-storey cropping is common in **coconut** gardens.
-- Cropping intensity above 100% means more than one crop a year.
-- Rice-wheat is the largest cropping system of India, on about **10 million ha**.
-- ICAR-Indian Institute of Farming Systems Research: **Modipuram, Meerut**.
-"""
-
 AFO_REPLACE = {
     "U01.T01.S01": ECOLOGY,
     "U01.T01.S02": RESOURCES,
     "U01.T01.S03": CROP_ENVIRONMENT,
     "U01.T02.S01": POLLUTION,
-    "U01.T02.S03": CLIMATE,
     "U02.T01.S02": VARIETIES,
-    "U02.T01.S03": CROPPING + CROPPING_ONE_LINERS,
-    "U02.T01.S04": FARMING_SYSTEMS,
     "U02.T01.S05": ORGANIC,
     "U02.T01.S06": PRECISION,
     "U02.T02.S02": PULSES,
@@ -864,5 +849,4 @@ AFO_REPLACE = {
 }
 AFO_APPEND = {
     "U01.T03.S01": REMOTE_SENSING,
-    "U02.T01.S01": ZONES,
 }

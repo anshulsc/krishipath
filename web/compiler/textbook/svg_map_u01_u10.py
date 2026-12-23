@@ -41,7 +41,7 @@ SVG_DIAGRAMS_U01_U10: List[Dict[str, Any]] = [
         "figId": "SVG-U04-01",
         "unitId": "U04",
         "leafId": "U04.T02.S03",
-        "afterHeading": "Five-Way Classification",
+        "afterHeading": "Five ways to classify",
         "filename": "u04-herbicide-timing-hrac.svg",
         "width": 920,
         "height": 580,
