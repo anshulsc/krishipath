@@ -83,8 +83,8 @@ Under India's **Generation System** (limited generations prevent genetic drift a
 |---|---|---|---|---|
 | **1. Nucleus Seed** | Originating Plant Breeder at ICAR / SAU | **No tag** (pedigree certificate issued by breeder) | **100%** | Handful of genetically pure original seed from selected true-to-type earheads/plants. |
 | **2. Breeder Seed** | Originating Breeder / ICAR / SAU (monitored by Joint Inspection Team — NSC, SSCA, Breeder!) | **Golden Yellow** (`12 × 6 cm`, signed by breeder) | **100%** | Direct progeny of Nucleus seed; **NOT certified by SSCA** (monitored directly by breeder/ICAR!). |
-| **3. Foundation Seed** *(Stage I & Stage II)* | **NSC, SFCI, State Seed Corporations, SAUs** — certified by **SSCA** | **White** (`15 × 7.5 cm`) | **99.5%** | Mother seed for commercial certified production; strict isolation & field inspections! |
-| **4. Certified Seed** | Registered seed growers / Seed Corporations — certified by **SSCA** | **Azure Blue** (`15 × 7.5 cm`) | **99.0%** | Commercial bag sold to farmers for general grain production! |
+| **3. Foundation Seed** *(Stage I & Stage II)* | **NSC, SFCI, State Seed Corporations, SAUs** — certified by **SSCA** | **White** (`15 × 7.5 cm`) | **99%** | Mother seed for commercial certified production; strict isolation & field inspections! |
+| **4. Certified Seed** | Registered seed growers / Seed Corporations — certified by **SSCA** | **Azure Blue** (`15 × 7.5 cm`) | **98%** (hybrids **95%**; cotton hybrid **90%**; castor hybrid **85%**) | Commercial bag sold to farmers for general grain production! |
 | **Truthfully Labelled (TL) Seed** *(Not certified!)* | Any private or public seed company | **Opal Green** (`15 × 10 cm`) | Must meet IMSCS | **Voluntary certification vs Mandatory labelling!** Under Section 7 of Seeds Act 1966, **Certification is VOLUNTARY**, whereas **Truthful Labelling** of notified varieties is **COMPULSORY**! |
 
 *(Note: **Registered Seed** — **Purple tag** — exists in OECD / US schemes between Foundation and Certified, though India normally omits it and uses Foundation Stage-I → Stage-II instead!)*
@@ -100,25 +100,7 @@ Under India's **Generation System** (limited generations prevent genetic drift a
 5. **Seed Sampling & Laboratory Testing (ISTA Standards):** Seed Inspector draws a representative composite sample and sends it to the **Notified State Seed Testing Laboratory (SSTL)** for physical purity, germination, moisture, and ODV (Other Distinguishable Varieties) checks.
 6. **Grant of Certificate, Tagging & Sealing:** Only lots clearing *both* field standards AND laboratory standards receive tamper-proof **Azure Blue / White** certification tags showing **Lot Number, Date of Test, and Validity Period** (**9 months initially**, extendable by **6 months** upon re-testing!).
 
-##### 3. Indian Minimum Seed Certification Standards (IMSCS) — Complete Comparative Reference Table
-
-| Crop | Mode of Pollination | Isolation Distance: Foundation / Certified (m) | Min. Physical Purity (%) | Min. Germination (%) | Max. Moisture % (Ordinary / Vapour-Proof Pack) |
-|---|---|---|---|---|---|
-| **Rice (Self-pollinated OPV)** | Self | **3 / 3** *(Hybrid Rice: **200 / 100**!)* | **98%** | **80%** | **13% / 8%** |
-| **Wheat & Barley** | Self | **3 / 3** *(150 m if Loose Smut >0.5%!)* | **98%** | **85%** | **12% / 8%** |
-| **Maize (Hybrid / Inbred)** | Cross | **400 / 200** *(Inbred: 400 m!)* | **98%** | **90%** *(Inbred: 80%)* | **12% / 8%** |
-| **Sorghum (OPV / Hybrid)** | Often cross | OPV: **200 / 100**; Hybrid: **300 / 200** | **98%** | **75%** | **12% / 8%** |
-| **Pearl Millet (OPV / Hybrid)** | Cross | OPV: **400 / 200**; Hybrid: **1,000 / 200** | **98%** | **75%** | **12% / 8%** |
-| **Cotton (OPV / Hybrid)** | Often cross | **50 / 30** | **98%** | **65%** | **10% / 6%** |
-| **Groundnut** | Self | **3 / 3** | **96%** | **70%** | **9% / 5%** |
-| **Soybean** | Self | **3 / 3** | **98%** | **70%** *(fragile coat!)* | **12% / 7%** |
-| **Pigeonpea (Arhar)** | Often cross | **250 / 100** | **98%** | **75%** | **9% / 7%** |
-| **Chickpea, Mung, Urd, Pea** | Self | **10 / 5** | **98%** | **75–85%** | **9% / 7%** |
-| **Mustard / Rapeseed** | Often cross / Cross | **50 / 25** (Self-compat) · **100 / 50** (Self-incompat) | **97%** | **85%** | **8% / 5%** |
-| **Okra (Bhindi)** | Often cross | **400 / 200** | **99%** | **65%** | **10% / 6%** |
-| **Onion / Cole Crops (Cabbage, Cauliflower)** | Cross | **1,000–1,600 / 500–1,000** (highest!) | **98%** | **70%** | **8% / 6%** |
-
-##### 4. ISTA Seed Testing Laboratory Methods & Key Calculations
+##### 3. ISTA Seed Testing Laboratory Methods & Key Calculations
 1. **Sampling Equipment:** **Nobbe Trier** (single tube for bagged free-flowing seeds) and **Sleeve-Type Stick Trier** (compartmentalized for bulk bins) draw **Primary Samples** → combined into **Composite Sample** → reduced via **Boerner Divider** or **Gamet Divider** to **Submitted Sample** → split into **Working Sample** in the lab!
 2. **Physical Purity Analysis:** Separates Working Sample into three exact fractions: **(i) Pure Seed**, **(ii) Other Crop/Weed Seed**, and **(iii) Inert Matter** (chaff, stones, broken seeds $\le$ half original size).
    $$\text{Pure Live Seed (PLS \%)} = \frac{\text{Physical Purity \%} \times \text{Germination \%}}{100}$$

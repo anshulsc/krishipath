@@ -17,7 +17,7 @@ SVG_DIAGRAMS_U11_U20: List[Dict[str, Any]] = [
         "figId": "SVG-U12-01",
         "unitId": "U12",
         "leafId": "U12.T01.S02",
-        "afterHeading": "Four-Generation",
+        "afterHeading": "Why seed is multiplied",
         "filename": "u12-seed-classes-tags.svg",
         "width": 920,
         "height": 580,

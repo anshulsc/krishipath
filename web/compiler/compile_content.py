@@ -78,6 +78,28 @@ from deep_u01_u05 import DEEP_U01_U05
 from deep_u06_u10 import DEEP_U06_U10
 from deep_u11_u15 import DEEP_U11_U15
 from deep_u16_u20 import DEEP_U16_U20
+import afo_agronomy
+import afo_food
+import afo_more_1
+import afo_more_2
+import afo_more_3
+import afo_more_4
+import afo_more_5
+import afo_more_6
+import afo_more_7
+import afo_more_8
+import afo_social_engg
+import afo_u01_u02
+import afo_u03
+import afo_u05_u06
+import afo_u10
+import afo_u11
+import afo_u12_u14
+import afo_u15_u16
+import full_diseases
+import full_propagation
+import full_seed
+import full_tissue
 from main_facts_highlights import FLAGSHIP_MAIN_FACTS
 from section_practice_part1 import SECTION_PRACTICE_MCQS_PART1
 from section_practice_part2 import SECTION_PRACTICE_MCQS_PART2
@@ -95,6 +117,23 @@ ALL_SVG_DIAGRAMS: List[Dict[str, Any]] = (
 SVG_BY_LEAF: Dict[str, List[Dict[str, Any]]] = {}
 for svg_spec in ALL_SVG_DIAGRAMS:
     SVG_BY_LEAF.setdefault(svg_spec["leafId"], []).append(svg_spec)
+
+AFO_MODULES = (full_diseases, afo_agronomy, afo_u01_u02, afo_u03, afo_u05_u06, afo_u10, afo_u11, afo_u12_u14, afo_u15_u16, afo_food, afo_social_engg, full_tissue, full_propagation, full_seed)
+AFO_MORE_MODULES = (afo_more_1, afo_more_2, afo_more_3, afo_more_4, afo_more_5, afo_more_6, afo_more_7, afo_more_8)
+AFO_REPLACE: Dict[str, str] = {k: v for m in AFO_MODULES for k, v in m.AFO_REPLACE.items()}
+AFO_APPEND: Dict[str, str] = {}
+for _m in AFO_MODULES:
+    for _lid, _text in _m.AFO_APPEND.items():
+        AFO_APPEND[_lid] = AFO_APPEND.get(_lid, "") + _text
+# More book material for a lesson: goes in before its one-liners; text after "%%" joins the one-liners.
+for _m in AFO_MORE_MODULES:
+    for _ids, _text in _m.AFO_MORE.items():
+        _body, _, _lines = _text.partition("\n%%\n")
+        for _lid in _ids:
+            _head, _mark, _tail = AFO_REPLACE[_lid].rpartition("\n### One-liners")
+            if not _mark:
+                _head, _mark, _tail = _tail, "\n### One-liners", "\n"
+            AFO_REPLACE[_lid] = f"{_head.rstrip()}\n\n{_body.strip()}\n{_mark}{_tail.rstrip()}\n{_lines.strip()}\n"
 
 DEEP_CHAPTER_ELABORATIONS: Dict[str, str] = {
     **DEEP_P01_P02,
@@ -821,6 +860,22 @@ class Compiler:
                     split_blocks(DEEP_CHAPTER_ELABORATIONS[lid]), uid, lid, chapter_figs
                 )
                 parsed_blocks.extend(deep_blocks)
+            if lid in AFO_REPLACE:
+                # The book-style chapter replaces the general text. Each [[fig]] keeps one of the
+                # lesson's figures, in order; figures without a place go before the last section.
+                figs = [b for b in parsed_blocks if b["type"] == "figure"]
+                parsed_blocks = []
+                for b in self.parse_flow_blocks(split_blocks(AFO_REPLACE[lid]), uid, lid, chapter_figs):
+                    if b.get("content") != "[[fig]]":
+                        parsed_blocks.append(b)
+                    elif figs:
+                        parsed_blocks.append(figs.pop(0))
+                last = max(i for i, b in enumerate(parsed_blocks) if b["type"] == "heading")
+                parsed_blocks[last:last] = figs
+            elif lid in AFO_APPEND:
+                parsed_blocks.extend(
+                    self.parse_flow_blocks(split_blocks(AFO_APPEND[lid]), uid, lid, chapter_figs)
+                )
             next_svg_fig_num = self.inject_svg_diagrams_for_leaf(
                 meta, uid, lid, parsed_blocks, chapter_figs, next_svg_fig_num
             )
@@ -1017,9 +1072,9 @@ class Compiler:
             by_id = {lf["id"]: lf for lf in leaves_data}
             extra_spec_dict = extra_leaves_map[uid]
             for lid, spec in extra_spec_dict.items():
-                raw_blocks = split_blocks(spec["markdown"])
+                raw_blocks = split_blocks(AFO_REPLACE.get(lid, spec["markdown"]))
                 parsed_blocks = self.parse_flow_blocks(raw_blocks, uid, lid, chapter_figs)
-                if lid in DEEP_CHAPTER_ELABORATIONS:
+                if lid in DEEP_CHAPTER_ELABORATIONS and lid not in AFO_REPLACE:
                     deep_blocks = self.parse_flow_blocks(
                         split_blocks(DEEP_CHAPTER_ELABORATIONS[lid]), uid, lid, chapter_figs
                     )

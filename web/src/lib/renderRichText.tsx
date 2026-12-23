@@ -35,7 +35,7 @@ const MEMO_CUE_RE = /^(?:Also\s+)?Remember\b/;
 
 // Abbreviations that must NEVER trigger a sentence split
 const ABBREV_END_RE =
-  /(?:\b(?:Dr|Mr|Mrs|Ms|Prof|Fr|St|Sr|Jr|Fig|Figs|No|Nos|Art|Arts|Sec|Vol|Ch|p|pp|e\.g|i\.e|etc|vs|sp|spp|var|cv|subsp|f|et\s+al|Rs|U\.S|U\.K|U\.P|M\.P|A\.P|H\.P|A\.D|B\.C|Ltd|Pvt|Dept|Govt|Approx|Min|Max|Ref|Sq|Est|Co|Inc)|(?:^|[\s(*_])[A-Z](?:\.[A-Z])*)\s*\.$/;
+  /(?:\b(?:Dr|Mr|Mrs|Ms|Prof|Fr|St|Sr|Jr|Fig|Figs|No|Nos|Art|Arts|Sec|Vol|Ch|p|pp|e\.g|i\.e|etc|vs|sp|spp|var|cv|subsp|pv|f|et\s+al|Rs|U\.S|U\.K|U\.P|M\.P|A\.P|H\.P|A\.D|B\.C|Ltd|Pvt|Dept|Govt|Approx|Min|Max|Ref|Sq|Est|Co|Inc)|(?:^|[\s(*_])[A-Z](?:\.[A-Z])*)\s*\.$/;
 
 function renderPlainSlice(
   text: string,
@@ -519,6 +519,24 @@ function renderProseParagraph(
     const points = (lead ? lines.slice(1) : lines).flatMap((line) =>
       splitIntoNotePoints(line.trim())
     );
+
+    // "**Name of the method.** Step. Step." keeps its steps nested under the name
+    if (!lead && points.length > 2 && /^\*\*[^*]+\*\*$/.test(points[0])) {
+      return (
+        <div key={key} className="notes-pointer-group">
+          <ul className="notes-list list-disc">
+            <li>
+              <span>{renderPoint(points[0], options)}</span>
+              <ul className="notes-sublist">
+                {points.slice(1).map((point, pointIdx) => (
+                  <li key={pointIdx}>{renderPoint(point, options)}</li>
+                ))}
+              </ul>
+            </li>
+          </ul>
+        </div>
+      );
+    }
 
     if (points.length > 0 && (points.length > 1 || !text.endsWith(':'))) {
       return (

@@ -21,13 +21,13 @@
   <rect x="24" y="270" width="596" height="79" rx="6" class="panel"/>
   <rect x="38" y="272" width="150" height="75" rx="3" fill="#FFFFFF" stroke="#6E756F" stroke-width="1.5"/>
   <circle cx="49" cy="283" r="3" fill="#E4DFD3"/><text x="113" y="294" text-anchor="middle" class="small" font-weight="700">FOUNDATION</text><text x="113" y="312" text-anchor="middle" class="small">White tag</text><text x="113" y="330" text-anchor="middle" class="small">15 × 7.5 cm</text>
-  <text x="206" y="292" class="label">3 · FOUNDATION SEED</text><text x="206" y="312" class="small">Certification agency inspection · genetic purity 99.5%</text><text x="206" y="331" class="small muted">Stage I / II multiplies Breeder seed under certification</text>
+  <text x="206" y="292" class="label">3 · FOUNDATION SEED</text><text x="206" y="312" class="small">Certification agency inspection · genetic purity 99%</text><text x="206" y="331" class="small muted">Stage I / II multiplies Breeder seed under certification</text>
   <path d="M322 349V361" stroke="#2E6A3E" stroke-width="1.5" marker-end="url(#a)"/>
 
   <rect x="24" y="367" width="596" height="79" rx="6" class="panel"/>
   <rect x="38" y="369" width="150" height="75" rx="3" fill="#0EA5E9" stroke="#03658D"/>
   <circle cx="49" cy="380" r="3" fill="#FFFFFF"/><text x="113" y="391" text-anchor="middle" class="small" font-weight="700">CERTIFIED</text><text x="113" y="409" text-anchor="middle" class="small" fill="#FFFFFF">Azure Blue</text><text x="113" y="427" text-anchor="middle" class="small" fill="#FFFFFF">15 × 7.5 cm</text>
-  <text x="206" y="389" class="label">4 · CERTIFIED SEED</text><text x="206" y="409" class="small">Sold to farmers · genetic purity 99.0%</text><text x="206" y="428" class="small muted">Field + seed standards verified; blue tag is the certification mark</text>
+  <text x="206" y="389" class="label">4 · CERTIFIED SEED</text><text x="206" y="409" class="small">Sold to farmers · genetic purity 98%</text><text x="206" y="428" class="small muted">Field + seed standards verified; blue tag is the certification mark</text>
 
   <rect x="636" y="80" width="260" height="366" rx="7" fill="#E9F3EC" stroke="#10B981"/>
   <text x="652" y="105" class="label" fill="#087653">SIDE ROUTE · TRUTHFULLY LABELLED</text>
@@ -45,7 +45,7 @@
   <line x1="360" y1="500" x2="856" y2="500" stroke="#D6D0C4" stroke-width="5"/>
   <line x1="360" y1="500" x2="363" y2="500" stroke="#2E6A3E" stroke-width="8"/><text x="374" y="504" class="small">Rice / Wheat 3 m</text>
   <line x1="548" y1="500" x2="558" y2="500" stroke="#8B4724" stroke-width="8"/><text x="569" y="504" class="small">Maize 400 m (foundation) / 200 m (certified)</text>
-  <line x1="810" y1="500" x2="820" y2="500" stroke="#A02E4E" stroke-width="8"/><text x="856" y="486" text-anchor="end" class="small">Onion 1000 m</text>
+  <line x1="810" y1="500" x2="820" y2="500" stroke="#A02E4E" stroke-width="8"/><text x="856" y="486" text-anchor="end" class="small">Onion 500 m</text>
   <rect x="24" y="536" width="872" height="30" rx="5" fill="#E9F3EC"/>
   <text x="40" y="556" class="label" fill="#2E6A3E">KEY EXAM TAKEAWAY</text><text x="190" y="556" class="small">Golden Yellow → White → Azure Blue marks Breeder → Foundation → Certified; TL uses Opal Green without certification.</text>
 </svg>
